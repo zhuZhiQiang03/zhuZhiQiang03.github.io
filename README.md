@@ -12,6 +12,8 @@
 | `data.js` | 由 `update-data.mjs` 生成的站点数据（账号、粉丝、351 条视频、封面） |
 | `update-data.mjs` | 从麦田工作台同步 B站/抖音视频与粉丝数，合并小红书快照、B站日期与封面映射 |
 | `assets/avatar.jpg` | 头像（来自 B站公开头像） |
+| `assets/icons/` | 平台应用图标（B站 / 抖音 / 小红书 / 视频号 / 公众号，SVG） |
+| `assets/wechat-qr.jpg` | 微信公众号二维码 |
 | `assets/xhs-notes.json` | 小红书 36 篇笔记快照（2026-12-15 从创作平台读取，含封面 URL） |
 | `assets/bilibili-dates.json` | B站 23 条视频的发布日期映射（来自创作中心接口） |
 | `assets/*-covers.json` | B站/抖音/小红书封面 URL 快照（用于下载封面） |

@@ -89,14 +89,21 @@
   $('#aboutBio').textContent = profile.bio || '';
 
   // ---------- 自媒体矩阵 ----------
-  const MARKS = { bilibili: 'B', douyin: '抖', xhs: '书', channels: '视', wechat: '公' };
+  const PLATFORM_ICONS = {
+    bilibili: 'assets/icons/bilibili.svg',
+    douyin: 'assets/icons/douyin.svg',
+    xhs: 'assets/icons/xiaohongshu.svg',
+    channels: 'assets/icons/channels.svg',
+    wechat: 'assets/icons/wechat.svg',
+  };
   $('#accountGrid').innerHTML = accounts.map(function (a) {
     const followers = a.followers == null ? '—' : kfmt(a.followers);
     const action = a.url
       ? '<a class="account-link" href="' + esc(a.url) + '" target="_blank" rel="noopener">打开主页 ↗</a>'
       : '<button class="account-copy" type="button" data-copy="' + esc(a.copy || a.handle || a.name) + '">复制名称 · 微信内搜索</button>';
+    const icon = PLATFORM_ICONS[a.id];
     return '<div class="account-card" style="--ac:' + esc(a.accent || '#ffb02e') + '">' +
-      '<div class="account-top"><div class="account-mark">' + (MARKS[a.id] || esc(a.short || a.name)) + '</div>' +
+      '<div class="account-top"><div class="account-mark">' + (icon ? '<img src="' + icon + '" alt="">' : esc(a.short || a.name)) + '</div>' +
       '<div><div class="account-name">' + esc(a.name) + '</div><div class="account-handle">' + esc(a.handle || '') + '</div></div></div>' +
       '<div class="account-followers"><b>' + followers + '</b><span>' + esc(a.label || '') + '</span></div>' +
       '<div class="account-desc">' + esc(a.desc || '') + '</div>' + action + '</div>';
@@ -118,13 +125,13 @@
 
   // ---------- 视频合集 ----------
   const PF = {
-    bilibili: { label: 'B站', color: '#00a1d6' },
-    douyin: { label: '抖音', color: '#fe2c55' },
-    xhs: { label: '小红书', color: '#ff2442' },
+    bilibili: { label: 'B站', color: '#00a1d6', icon: PLATFORM_ICONS.bilibili },
+    douyin: { label: '抖音', color: '#fe2c55', icon: PLATFORM_ICONS.douyin },
+    xhs: { label: '小红书', color: '#ff2442', icon: PLATFORM_ICONS.xhs },
   };
   const allVideos = videos.map(function (v) {
-    const p = PF[v.platform] || { label: v.platform, color: '#ffb02e' };
-    return Object.assign({}, v, { pLabel: p.label, pColor: p.color, ts: Date.parse(v.date || '') || 0 });
+    const p = PF[v.platform] || { label: v.platform, color: '#ffb02e', icon: '' };
+    return Object.assign({}, v, { pLabel: p.label, pColor: p.color, pIcon: p.icon, ts: Date.parse(v.date || '') || 0 });
   });
   const vState = { platform: 'all', q: '', sort: 'views', shown: 24 };
   $('#videoCount').textContent = fmt(allVideos.length);
@@ -136,7 +143,7 @@
       '<a class="featured" href="' + esc(featured.url) + '" target="_blank" rel="noopener" style="--ac:' + featured.pColor + '">' +
       '<div class="featured-cover">' +
       (featured.cover ? '<img src="' + esc(featured.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(featured.pLabel) + '</span>') +
-      '<span class="v-platform">' + esc(featured.pLabel) + ' · 播放最多</span></div>' +
+      '<span class="v-platform">' + (featured.pIcon ? '<img src="' + featured.pIcon + '" alt="">' : '') + esc(featured.pLabel) + ' · 播放最多</span></div>' +
       '<div class="featured-info"><span class="sec-no">FEATURED / 最受欢迎</span><h3>' + esc(featured.title) + '</h3>' +
       '<div class="featured-meta"><span><b>' + esc(kfmt(featured.views)) + '</b> 播放</span><span><b>' + esc(fmt(featured.likes)) + '</b> 赞</span>' +
       (featured.date ? '<span>' + esc(featured.date) + '</span>' : '') + '</div>' +
@@ -179,10 +186,11 @@
   function renderFilters() {
     const counts = {};
     allVideos.forEach(function (v) { counts[v.platform] = (counts[v.platform] || 0) + 1; });
-    const items = [['all', '全部']].concat(Object.keys(PF).filter(function (k) { return counts[k]; }).map(function (k) { return [k, PF[k].label]; }));
+    const items = [['all', '全部']].concat(Object.keys(PF).filter(function (k) { return counts[k]; }).map(function (k) { return [k, PF[k].label, PF[k].icon]; }));
     $('#videoFilters').innerHTML = items.map(function (it) {
-      const key = it[0], label = it[1], on = vState.platform === key;
-      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-platform="' + key + '" role="tab" aria-selected="' + on + '">' + label +
+      const key = it[0], label = it[1], icon = it[2], on = vState.platform === key;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-platform="' + key + '" role="tab" aria-selected="' + on + '">' +
+        (icon ? '<img class="chip-icon" src="' + icon + '" alt="">' : '') + label +
         ' <span style="opacity:.65">' + (key === 'all' ? allVideos.length : counts[key]) + '</span></button>';
     }).join('');
   }
@@ -209,7 +217,7 @@
         return '<a class="video-card" href="' + esc(v.url) + '" target="_blank" rel="noopener" style="--ac:' + v.pColor + '">' +
           '<div class="v-thumb">' +
           (v.cover ? '<img src="' + esc(v.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(v.pLabel) + '</span>') +
-          '<span class="v-platform">' + esc(v.pLabel) + '</span><span class="v-views">▶ ' + esc(kfmt(v.views)) + '</span></div>' +
+          '<span class="v-platform">' + (v.pIcon ? '<img src="' + v.pIcon + '" alt="">' : '') + esc(v.pLabel) + '</span><span class="v-views">▶ ' + esc(kfmt(v.views)) + '</span></div>' +
           '<div class="v-body"><div class="v-title">' + esc(v.title) + '</div>' +
           '<div class="v-foot"><span>' + (v.date ? esc(v.date) : '发布信息见平台') + '</span><span>赞 ' + esc(fmt(v.likes)) + ' ↗</span></div></div></a>';
       }).join('');
@@ -576,7 +584,7 @@
   // ---------- 公众号 ----------
   const wechat = accounts.find(function (a) { return a.id === 'wechat'; }) || { name: '微信公众号', copy: '朱同学的工控笔记' };
   $('#wechatCard').innerHTML =
-    '<div class="wechat-mark">公</div>' +
+    '<div class="wechat-mark"><img src="' + PLATFORM_ICONS.wechat + '" alt=""></div>' +
     '<div class="wechat-copy"><h3>微信公众号 · ' + esc(profile.name || '朱同学的工控笔记') + '</h3>' +
     '<p>微信扫一扫右侧二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容，会整理成能反复查阅的图文；扫码后可在公众号查看历史文章。</p>' +
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
