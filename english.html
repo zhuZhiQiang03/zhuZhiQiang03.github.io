@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语专栏 · 工控电气英语词汇 | 朱同学的工控笔记</title>
+<meta name="description" content="工控电气英语词汇专栏：按 PLC、HMI、传感器、电机与驱动、工业通信、机器人等分类整理，支持中英文搜索，点击词条即可复制英文单词。">
+<meta name="theme-color" content="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="英语专栏 · 工控电气英语词汇">
+<meta property="og:description" content="按工控电气场景分类整理的英语词汇，支持中英文搜索与一键复制。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/english.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/english.html">
+<link rel="icon" href="assets/avatar.jpg">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261215d">
+<link rel="stylesheet" href="english.css?v=20261215a">
+</head>
+<body class="english-page">
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回个人主页">
+      <img class="brand-avatar" src="assets/avatar.jpg" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>工业自动化 · 电气 · PLC</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">个人主页</a>
+      <a href="english.html" class="on">英语专栏</a>
+      <a href="index.html#tools">电气工具库</a>
+      <a href="index.html#videos">视频合集</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="en-main" id="top">
+  <section class="en-hero">
+    <div class="eyebrow">ENGLISH / INDUSTRIAL VOCABULARY</div>
+    <h1>工控电气<span>英语词汇</span></h1>
+    <p class="en-lead">按工控电气场景分类整理：PLC、HMI、控制理论、传感器、电机与驱动、工业通信、机器人……支持中英文搜索，点任意词条一键复制英文。</p>
+    <div class="en-stats">
+      <div><b id="wordTotal">—</b><span>个词条</span></div>
+      <div><b id="catTotal">—</b><span>个分类</span></div>
+      <div><b>EN → 中文</b><span>点词条复制</span></div>
+    </div>
+  </section>
+
+  <section class="en-panel" aria-label="词汇搜索与筛选">
+    <div class="en-toolbar">
+      <input id="wordSearch" class="en-search" type="search" placeholder="搜索英文 / 中文，例如 servo、限位、PLC…" aria-label="搜索英文或中文词汇" autocomplete="off">
+      <select id="wordCat" class="en-select" aria-label="按分类筛选"></select>
+      <button id="wordReset" class="btn en-reset" type="button">重置</button>
+    </div>
+    <div class="en-meta-row">
+      <span id="wordMeta" aria-live="polite"></span>
+      <span class="en-copy-hint">点击任意词条即可复制英文</span>
+    </div>
+  </section>
+
+  <section class="en-list-wrap" aria-label="英语词汇列表">
+    <div id="wordList" class="word-list"></div>
+    <div id="wordEmpty" class="en-empty" hidden>没有找到匹配的词条，换个关键词或分类试试。</div>
+    <div class="en-more-wrap"><button id="loadMoreWords" class="btn" type="button" hidden>加载更多</button></div>
+  </section>
+
+  <p class="en-footnote">词汇按工控电气场景整理并持续校正；更多学习功能开发中。</p>
+  <div class="en-back"><a class="btn" href="index.html">← 返回个人主页</a></div>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <span>工控电气英语词汇 · 持续补充与校正</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="english-data.js?v=20261215a"></script>
+<script src="english.js?v=20261215a"></script>
+</body>
+</html>
