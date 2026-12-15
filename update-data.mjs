@@ -78,6 +78,12 @@ const accounts = [
     desc: '微信内搜索关注 · 同步更新', accent: '#fa9d3b' },
 ];
 
+let wechatArticles = [];
+try {
+  const af = path.join(DIR, 'assets', 'wechat-articles.json');
+  if (fs.existsSync(af)) wechatArticles = JSON.parse(fs.readFileSync(af, 'utf8'));
+} catch (e) { console.warn('读取公众号文章列表失败：' + e.message); }
+
 const data = {
   updatedAt: new Date().toISOString().slice(0, 10),
   profile: {
@@ -90,6 +96,7 @@ const data = {
   },
   accounts,
   videos,
+  wechatArticles,
 };
 
 const out = path.join(DIR, 'data.js');

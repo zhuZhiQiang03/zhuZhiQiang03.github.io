@@ -60,7 +60,7 @@
     toast(ok ? '已复制：' + text : '复制失败，请手动复制');
   });
 
-  $('#shareBtn').addEventListener('click', async function () {
+  async function sharePage() {
     if (location.protocol === 'file:') {
       toast('当前是本地预览；部署到网上后，分享按钮可复制 / 分享公网链接');
       return;
@@ -71,7 +71,10 @@
     } catch (e) { if (e && e.name === 'AbortError') return; }
     const ok = await copyText(location.href);
     toast(ok ? '已复制主页链接，去微信里粘贴发送' : '复制失败，请手动复制地址栏链接');
-  });
+  }
+  $('#shareBtn').addEventListener('click', sharePage);
+  const dockShare = $('#dockShare');
+  if (dockShare) dockShare.addEventListener('click', sharePage);
 
   // ---------- 基础数据 ----------
   const profile = DATA.profile || {};
@@ -150,19 +153,30 @@
   const vState = { platform: 'all', q: '', sort: 'views', shown: 24 };
   $('#videoCount').textContent = fmt(allVideos.length);
 
-  // 最受欢迎的视频
-  const featured = allVideos.slice().sort(function (a, b) { return (b.views || 0) - (a.views || 0); })[0];
-  if (featured) {
+  // 精选视频：桌面端看最受欢迎，手机端看最新发布
+  const mobileMq = window.matchMedia('(max-width: 760px)');
+  function renderFeatured() {
+    const byNew = mobileMq.matches;
+    const list = allVideos.slice().sort(function (a, b) {
+      if (byNew) return (b.ts || 0) - (a.ts || 0) || (b.views || 0) - (a.views || 0);
+      return (b.views || 0) - (a.views || 0) || (b.likes || 0) - (a.likes || 0);
+    });
+    const featured = list[0];
+    if (!featured) { $('#featuredVideo').innerHTML = ''; return; }
+    const kind = byNew ? '最新发布' : '最受欢迎';
     $('#featuredVideo').innerHTML =
       '<a class="featured" href="' + esc(featured.url) + '" target="_blank" rel="noopener" style="--ac:' + featured.pColor + '">' +
       '<div class="featured-cover">' +
       (featured.cover ? '<img src="' + esc(featured.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(featured.pLabel) + '</span>') +
-      '<span class="v-platform">' + (featured.pIcon ? '<img src="' + featured.pIcon + '" alt="">' : '') + esc(featured.pLabel) + ' · 播放最多</span></div>' +
-      '<div class="featured-info"><span class="sec-no">FEATURED / 最受欢迎</span><h3>' + esc(featured.title) + '</h3>' +
+      '<span class="v-platform">' + (featured.pIcon ? '<img src="' + featured.pIcon + '" alt="">' : '') + esc(featured.pLabel) + ' · ' + (byNew ? '最新发布' : '播放最多') + '</span></div>' +
+      '<div class="featured-info"><span class="sec-no">FEATURED / ' + kind + '</span><h3>' + esc(featured.title) + '</h3>' +
       '<div class="featured-meta"><span><b>' + esc(kfmt(featured.views)) + '</b> 播放</span><span><b>' + esc(fmt(featured.likes)) + '</b> 赞</span>' +
       (featured.date ? '<span>' + esc(featured.date) + '</span>' : '') + '</div>' +
       '<span class="featured-cta">去' + esc(featured.pLabel) + '看这个视频 ↗</span></div></a>';
   }
+  renderFeatured();
+  if (mobileMq.addEventListener) mobileMq.addEventListener('change', renderFeatured);
+  else if (mobileMq.addListener) mobileMq.addListener(renderFeatured);
 
   // 学习路径：点一下直接筛出对应内容
   const PATHS = [
@@ -634,6 +648,33 @@
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
     '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy"><span>微信扫一扫关注</span></button>';
+
+  // ---------- 公众号文章列表（wechatArticles 由 update-data.mjs 从 assets/wechat-articles.json 合并） ----------
+  const articles = Array.isArray(DATA.wechatArticles) ? DATA.wechatArticles : [];
+  const artBox = $('#wechatArticles');
+  if (artBox) {
+    const head = '<span class="sec-no">近期文章</span>';
+    if (articles.length) {
+      artBox.innerHTML = head + '<div class="article-list">' + articles.map(function (a) {
+        return '<a class="article-item" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
+          (a.date ? '<span class="article-meta">' + esc(a.date) + '</span>' : '') +
+          '<span class="article-title">' + esc(a.title || '') + '</span><span class="article-go">阅读 ↗</span></a>';
+      }).join('') + '</div>';
+    } else {
+      artBox.innerHTML = head + '<p class="wechat-articles-empty">公众号文章列表整理中；扫码关注后可在公众号查看历史文章，后续会把精选文章链接同步到这里。</p>';
+    }
+  }
+
+  // ---------- 手机底部快捷栏高亮 ----------
+  const dockLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-dock a[href^="#"]'));
+  window.addEventListener('scroll', function () {
+    let current = '';
+    ['accounts', 'videos', 'tools'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 140) current = id;
+    });
+    dockLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + current); });
+  }, { passive: true });
 
   // ---------- 回到顶部 ----------
   const toTop = $('#toTop');

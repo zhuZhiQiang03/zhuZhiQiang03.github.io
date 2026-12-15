@@ -91,6 +91,7 @@
       <p>按你遇到的问题选一个方向，点一下直接筛出对应内容。</p>
     </div>
     <div class="path-grid" id="pathGrid"></div>
+    <div class="hscroll-hint">左右滑动查看更多方向 →</div>
     <div class="resource-strip">
       <div>
         <span class="sec-no">FREE RESOURCES</span>
@@ -142,6 +143,7 @@
       <p>视频之外，把问题写成能反复查的图文；微信扫一扫右侧二维码即可关注。</p>
     </div>
     <div class="wechat-card" id="wechatCard"></div>
+    <div class="wechat-articles" id="wechatArticles"></div>
   </section>
 
   <section id="about" class="section">
@@ -227,6 +229,25 @@
     <p class="tool-note" id="toolNote"></p>
   </div>
 </div>
+
+<nav class="mobile-dock" aria-label="手机快捷操作">
+  <a class="dock-item" href="#accounts">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><path d="M4 12h16"/></svg>
+    <span>扫码</span>
+  </a>
+  <a class="dock-item" href="#videos">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    <span>视频</span>
+  </a>
+  <a class="dock-item" href="#tools">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/></svg>
+    <span>工具</span>
+  </a>
+  <button class="dock-item" type="button" id="dockShare">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+    <span>分享</span>
+  </button>
+</nav>
 
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 

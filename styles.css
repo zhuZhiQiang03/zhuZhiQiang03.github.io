@@ -222,6 +222,17 @@ html[data-theme="light"] .chip.on{color:#fff}
 .wechat-qr span{display:block;margin-top:6px;font-size:11px;color:#475569}
 .wechat-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 .wechat-actions .muted{color:var(--dim);font-size:11.5px}
+.wechat-articles{margin-top:16px}
+.wechat-articles .sec-no{display:block;margin-bottom:8px}
+.article-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.article-item{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--text);transition:.18s}
+.article-item:hover{border-color:var(--line2);transform:translateY(-1px)}
+.article-meta{font-size:11px;color:var(--dim);font-family:Consolas,monospace}
+.article-title{font-size:13.5px;line-height:1.6;font-weight:600}
+.article-go{font-size:11.5px;color:var(--accent2);font-weight:600}
+.wechat-articles-empty{margin:0;background:var(--panel2);border:1px dashed var(--line2);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.hscroll-hint{display:none}
+.mobile-dock{display:none}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
@@ -318,7 +329,17 @@ html[data-theme="light"] .chip.on{color:#fff}
   .account-name{font-size:13px}
   .account-grid > .account-card:last-child{grid-column:1 / -1}
   .account-grid > .account-card:last-child .account-qrbox-empty{display:none}
-  .video-grid,.tool-grid,.path-grid{grid-template-columns:1fr}
+  .video-grid,.tool-grid{grid-template-columns:1fr}
+  .path-grid{display:flex;overflow-x:auto;gap:10px;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .path-grid::-webkit-scrollbar{display:none}
+  .path-card{flex:0 0 76%;min-width:230px;scroll-snap-align:start}
+  .hscroll-hint{display:block;color:var(--dim);font-size:11px;margin:2px 0 0 2px}
+  .mobile-dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--header);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+  .dock-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;background:none;border:0;border-radius:12px;color:var(--muted);text-decoration:none;font:inherit;font-size:10.5px;cursor:pointer;padding:2px 0}
+  .dock-item svg{width:20px;height:20px}
+  .dock-item.on{color:var(--accent2)}
+  .dock-item:active{background:rgba(255,255,255,.06)}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   .modal-body{grid-template-columns:1fr}
   .wechat-card{align-items:flex-start;flex-wrap:wrap}
   .wechat-qr{margin-left:0}
@@ -326,7 +347,8 @@ html[data-theme="light"] .chip.on{color:#fff}
   .footer-in{padding:22px 16px calc(32px + env(safe-area-inset-bottom))}
   .toolbar-right{width:100%}
   .control.search{flex:1;min-width:120px}
-  .to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .to-top{right:16px;bottom:calc(76px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
   .btn,.chip,.path-card,.tool-card,.account-card,.account-mini,.wechat-qr{min-height:40px}
 }
 @media (prefers-reduced-motion: reduce){
