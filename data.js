@@ -66,7 +66,7 @@ window.SITE_DATA = {
       "followers": 593,
       "label": "关注者",
       "url": "",
-      "desc": "微信内搜索关注 · 同步更新",
+      "desc": "微信扫码关注 · 同步更新",
       "accent": "#fa9d3b"
     }
   ],
@@ -3582,5 +3582,11 @@ window.SITE_DATA = {
       "cover": "assets/covers/xhs-68084fc9000000001d0016a9.jpg"
     }
   ],
-  "wechatArticles": []
+  "wechatArticles": [
+    {
+      "title": "无偿分享各类电工电气仿真学习软件包含虚拟机文件",
+      "url": "https://mp.weixin.qq.com/s/AtpP4lMGs2mIeLNm1RpZ2Q",
+      "date": "2025-04-27"
+    }
+  ]
 };

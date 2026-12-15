@@ -103,12 +103,13 @@
     douyin: 'assets/qr/douyin.png',
     xhs: 'assets/qr/xiaohongshu.png',
     wechat: 'assets/wechat-qr.jpg',
+    channels: 'assets/qr/channels.jpg',
   };
   $('#accountGrid').innerHTML = accounts.map(function (a) {
     const icon = PLATFORM_ICONS[a.id];
     const qr = PLATFORM_QR[a.id];
     const followers = a.followers == null ? '' : '<span class="acct-followers"><b>' + kfmt(a.followers) + '</b> ' + esc(a.label || '粉丝') + '</span>';
-    const sub = !a.url ? (a.id === 'wechat' ? '微信扫码关注' : a.id === 'channels' ? '微信搜一搜同名' : (a.handle || '')) : '';
+    const sub = !a.url ? ((a.id === 'wechat' || a.id === 'channels') ? '微信扫码关注' : (a.handle || '')) : '';
     const head = '<div class="account-top"><div class="account-mark">' + (icon ? '<img src="' + icon + '" alt="">' : '') + '</div>' +
       '<div class="account-titles"><div class="account-name">' + esc(a.name) + '</div>' +
       (sub ? '<div class="account-handle">' + esc(sub) + '</div>' : '') + '</div></div>';
@@ -173,8 +174,13 @@
       '<span class="featured-cta">去' + esc(featured.pLabel) + '看这个视频 ↗</span></div></a>';
   }
   renderFeatured();
-  if (mobileMq.addEventListener) mobileMq.addEventListener('change', renderFeatured);
-  else if (mobileMq.addListener) mobileMq.addListener(renderFeatured);
+  function onBreakpointChange() {
+    vState.shown = pageSize();
+    renderVideos();
+    renderFeatured();
+  }
+  if (mobileMq.addEventListener) mobileMq.addEventListener('change', onBreakpointChange);
+  else if (mobileMq.addListener) mobileMq.addListener(onBreakpointChange);
 
   // 学习路径：点一下直接筛出对应内容
   const PATHS = [
@@ -611,8 +617,11 @@
     if (!src) return;
     $('#qrImg').src = src;
     $('#qrImg').alt = (name || '微信公众号') + '二维码';
+    const isWechat = name === '微信公众号';
+    const isChannels = name === '微信视频号';
     $('#qrTitle').textContent = (name || '微信公众号') + ' · 二维码';
-    $('#qrDesc').textContent = name === '微信公众号' ? '微信扫一扫，或长按识别二维码关注公众号' : '用手机或微信扫一扫，点击下方卡片可直接打开主页';
+    $('#qrDesc').textContent = isWechat ? '微信扫一扫，或长按识别二维码关注公众号' : isChannels ? '用微信扫一扫二维码，关注视频号' : '用手机或微信扫一扫，点击下方卡片可直接打开主页';
+    $('#qrCopy').textContent = isWechat ? '复制公众号名称' : '复制账号名称';
     $('#qrCopy').dataset.copy = copy || '朱同学的工控笔记';
     $('#qrModal').hidden = false;
     document.body.classList.add('no-scroll');

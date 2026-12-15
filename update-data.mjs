@@ -75,7 +75,7 @@ const accounts = [
     desc: '微信扫码关注 · 图文长文', accent: '#07c160' },
   { id: 'channels', name: '微信视频号', short: '视频号', handle: '微信搜索：朱同学的工控笔记', copy: '朱同学的工控笔记',
     followers: followers.channels, label: '关注者', url: '',
-    desc: '微信内搜索关注 · 同步更新', accent: '#fa9d3b' },
+    desc: '微信扫码关注 · 同步更新', accent: '#fa9d3b' },
 ];
 
 let wechatArticles = [];

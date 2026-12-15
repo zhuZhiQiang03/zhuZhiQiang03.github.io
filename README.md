@@ -13,7 +13,7 @@
 | `update-data.mjs` | 从麦田工作台同步 B站/抖音视频与粉丝数，合并小红书快照、B站日期与封面映射 |
 | `assets/avatar.jpg` | 头像（来自 B站公开头像） |
 | `assets/icons/` | 平台应用图标（B站 / 抖音 / 小红书 / 视频号 / 公众号，SVG） |
-| `assets/qr/` | B站 / 抖音 / 小红书主页二维码（PNG，扫描打开对应账号主页） |
+| `assets/qr/` | B站 / 抖音 / 小红书 / 视频号二维码（PNG/JPG，扫描打开对应平台） |
 | `assets/wechat-qr.jpg` | 微信公众号二维码 |
 | `assets/xhs-notes.json` | 小红书 36 篇笔记快照（2026-12-15 从创作平台读取，含封面 URL） |
 | `assets/bilibili-dates.json` | B站 23 条视频的发布日期映射（来自创作中心接口） |
@@ -41,7 +41,7 @@ node "C:\Users\Administrator\Documents\朱同学个人主页\update-data.mjs"
 - `assets/bilibili-dates.json`（B站发布日期快照）
 - `assets/covers.json`（本地封面映射，缺失时卡片自动回退为平台色块）
 
-账号链接/抖音号/小红书号等信息在 `update-data.mjs` 顶部维护。账号区已改成二维码优先布局：B站 / 抖音 / 小红书扫码打开主页，点击卡片也能直接跳转；公众号扫码关注（点击可看大图）；视频号请微信搜一搜同名账号（视频号主页二维码需要在微信里「视频号主页 → 我的二维码」导出，当前暂未提供）。`mp.weixin.qq.com/cgi-bin/settingpage?...token=...` 是公众号后台设置页（需要登录且带 token），不要放到公开网站上。
+账号链接/抖音号/小红书号等信息在 `update-data.mjs` 顶部维护。账号区已改成二维码优先布局：B站 / 抖音 / 小红书扫码打开主页，点击卡片也能直接跳转；公众号和视频号扫码关注（点击卡片可看大图）。`mp.weixin.qq.com/cgi-bin/settingpage?...token=...` 是公众号后台设置页（需要登录且带 token），不要放到公开网站上。
 
 ## 网站数据怎么更新、依赖什么
 
@@ -62,7 +62,7 @@ node "C:\Users\Administrator\Documents\朱同学个人主页\update-data.mjs"
 
 ### 公众号文章列表
 
-`assets/wechat-articles.json` 目前为空数组，对应页面「近期文章」会显示「整理中」。把文章链接发给我，或自行填入：
+`assets/wechat-articles.json` 当前已收录 1 篇文章（《无偿分享各类电工电气仿真学习软件包含虚拟机文件》）。把更多文章链接发给我，或自行按下面格式追加：
 
 ```json
 [
