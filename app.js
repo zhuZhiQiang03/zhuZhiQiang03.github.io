@@ -6,6 +6,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => n == null || !Number.isFinite(Number(n)) ? '—' : Math.round(Number(n)).toLocaleString('en-US');
   const kfmt = n => Number(n) >= 10000 ? (Number(n) / 10000).toFixed(1).replace(/\.0$/, '') + ' 万' : fmt(n);
+  const mobileMq = window.matchMedia('(max-width: 760px)');
+  const pageSize = () => mobileMq.matches ? 12 : 24;
 
   // ---------- 主题 ----------
   const root = document.documentElement;
@@ -80,15 +82,12 @@
   const profile = DATA.profile || {};
   const accounts = Array.isArray(DATA.accounts) ? DATA.accounts : [];
   const videos = Array.isArray(DATA.videos) ? DATA.videos : [];
-  const updated = DATA.updatedAt || '';
   const totalFollowers = accounts.reduce(function (n, a) { return n + (Number(a.followers) || 0); }, 0);
 
   $('#heroStats').innerHTML =
     '<div class="stat"><b>' + fmt(totalFollowers) + '</b><span>全平台粉丝</span></div>' +
     '<div class="stat"><b>' + fmt(videos.length) + '</b><span>视频与笔记</span></div>' +
     '<div class="stat"><b>' + accounts.length + '</b><span>账号 / 平台</span></div>';
-  $('#heroUpdated').textContent = updated ? '数据更新于 ' + updated + ' · 来源：麦田工作台' : '';
-  $('#footerUpdated').textContent = updated ? '数据更新：' + updated : '';
   $('#aboutBio').textContent = profile.bio || '';
 
   // ---------- 自媒体矩阵 ----------
@@ -114,7 +113,7 @@
       '<div class="account-titles"><div class="account-name">' + esc(a.name) + '</div>' +
       (sub ? '<div class="account-handle">' + esc(sub) + '</div>' : '') + '</div></div>';
     const qrBlock = qr
-      ? '<div class="account-qrbox"><img src="' + qr + '" alt="' + esc(a.name) + '二维码" width="180" height="180" loading="lazy" decoding="async"></div>'
+      ? '<div class="account-qrbox"><img src="' + qr + '" alt="' + esc(a.name) + '二维码" width="180" height="180" decoding="async"></div>'
       : '<div class="account-qrbox account-qrbox-empty"><img src="' + (icon || '') + '" alt=""><span>微信搜一搜</span><small>复制名称去微信搜索</small></div>';
     const foot = '<div class="account-foot">' + followers +
       (a.url ? '<span class="account-go">点击直达 ↗</span>' :
@@ -150,11 +149,10 @@
     const p = PF[v.platform] || { label: v.platform, color: '#ffb02e', icon: '' };
     return Object.assign({}, v, { pLabel: p.label, pColor: p.color, pIcon: p.icon, ts: Date.parse(v.date || '') || 0 });
   });
-  const vState = { platform: 'all', q: '', sort: 'views', shown: 24 };
+  const vState = { platform: 'all', q: '', sort: 'views', shown: pageSize() };
   $('#videoCount').textContent = fmt(allVideos.length);
 
   // 精选视频：桌面端看最受欢迎，手机端看最新发布
-  const mobileMq = window.matchMedia('(max-width: 760px)');
   function renderFeatured() {
     const byNew = mobileMq.matches;
     const list = allVideos.slice().sort(function (a, b) {
@@ -202,7 +200,7 @@
     if (!b) return;
     vState.platform = 'all';
     vState.q = b.dataset.search || '';
-    vState.shown = 24;
+    vState.shown = pageSize();
     const input = $('#videoSearch');
     if (input) input.value = vState.q;
     renderFilters();
@@ -258,22 +256,22 @@
     const b = e.target.closest('[data-platform]');
     if (!b) return;
     vState.platform = b.dataset.platform;
-    vState.shown = 24;
+    vState.shown = pageSize();
     renderFilters();
     renderVideos();
   });
   $('#videoSearch').addEventListener('input', function (e) {
     vState.q = e.target.value || '';
-    vState.shown = 24;
+    vState.shown = pageSize();
     renderVideos();
   });
   $('#videoSort').addEventListener('change', function (e) {
     vState.sort = e.target.value || 'views';
-    vState.shown = 24;
+    vState.shown = pageSize();
     renderVideos();
   });
   $('#loadMore').addEventListener('click', function () {
-    vState.shown += 24;
+    vState.shown += pageSize();
     renderVideos();
   });
 
@@ -647,7 +645,7 @@
     '<p>微信扫一扫右侧二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容，会整理成能反复查阅的图文；扫码后可在公众号查看历史文章。</p>' +
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
-    '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy"><span>微信扫一扫关注</span></button>';
+    '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" decoding="async"><span>微信扫一扫关注</span></button>';
 
   // ---------- 公众号文章列表（wechatArticles 由 update-data.mjs 从 assets/wechat-articles.json 合并） ----------
   const articles = Array.isArray(DATA.wechatArticles) ? DATA.wechatArticles : [];
