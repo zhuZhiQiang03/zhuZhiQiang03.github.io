@@ -61,12 +61,12 @@ window.SITE_DATA = {
       "id": "wechat",
       "name": "微信公众号",
       "short": "公众号",
-      "handle": "微信搜索：朱同学的工控笔记",
+      "handle": "微信搜索 / 扫一扫：朱同学的工控笔记",
       "copy": "朱同学的工控笔记",
       "followers": null,
       "label": "",
       "url": "",
-      "desc": "图文长文 · 链接待补充",
+      "desc": "微信扫码关注 · 图文长文",
       "accent": "#07c160"
     }
   ],

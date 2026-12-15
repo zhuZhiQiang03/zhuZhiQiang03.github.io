@@ -38,7 +38,7 @@ node "C:\Users\Administrator\Documents\朱同学个人主页\update-data.mjs"
 - `assets/bilibili-dates.json`（B站发布日期快照）
 - `assets/covers.json`（本地封面映射，缺失时卡片自动回退为平台色块）
 
-账号链接/抖音号/小红书号等信息在 `update-data.mjs` 顶部维护。公众号链接 / 二维码尚未提供，页面中使用「微信内搜索」占位。
+账号链接/抖音号/小红书号等信息在 `update-data.mjs` 顶部维护。公众号二维码已放在 `assets/wechat-qr.jpg`，页面「微信公众号」板块展示扫码关注入口；`mp.weixin.qq.com/cgi-bin/settingpage?...token=...` 是公众号后台设置页（需要登录且带 token），不要放到公开网站上。
 
 ## 手机 / 朋友访问（临时公网链接）
 

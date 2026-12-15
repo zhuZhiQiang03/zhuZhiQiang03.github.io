@@ -203,8 +203,12 @@ html[data-theme="light"] .chip.on{color:#fff}
 .wechat-card{display:flex;align-items:center;gap:20px;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
 .wechat-card::before{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(7,193,96,.18),transparent 68%)}
 .wechat-mark{width:54px;height:54px;border-radius:16px;background:#07c160;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
+.wechat-copy{flex:1;min-width:0}
 .wechat-card h3{margin:0 0 5px;font-size:16px}
 .wechat-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7;max-width:680px}
+.wechat-qr{flex:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.wechat-qr img{display:block;width:150px;height:150px;object-fit:contain}
+.wechat-qr span{display:block;margin-top:6px;font-size:11px;color:#475569}
 .wechat-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 .wechat-actions .muted{color:var(--dim);font-size:11.5px}
 
@@ -281,7 +285,8 @@ html[data-theme="light"] .chip.on{color:#fff}
   .stats{gap:22px}
   .video-grid,.tool-grid,.path-grid{grid-template-columns:1fr}
   .modal-body{grid-template-columns:1fr}
-  .wechat-card{align-items:flex-start}
+  .wechat-card{align-items:flex-start;flex-wrap:wrap}
+  .wechat-qr{margin-left:0}
   .resource-strip{padding:16px}
   .footer-in{padding:22px 16px calc(32px + env(safe-area-inset-bottom))}
   .toolbar-right{width:100%}

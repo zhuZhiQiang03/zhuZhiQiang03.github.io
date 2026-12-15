@@ -73,9 +73,9 @@ const accounts = [
   { id: 'channels', name: '微信视频号', short: '视频号', handle: '微信搜索：朱同学的工控笔记', copy: '朱同学的工控笔记',
     followers: followers.channels, label: '关注者', url: '',
     desc: '微信内搜索关注 · 同步更新', accent: '#07c160' },
-  { id: 'wechat', name: '微信公众号', short: '公众号', handle: '微信搜索：朱同学的工控笔记', copy: '朱同学的工控笔记',
+  { id: 'wechat', name: '微信公众号', short: '公众号', handle: '微信搜索 / 扫一扫：朱同学的工控笔记', copy: '朱同学的工控笔记',
     followers: null, label: '', url: '',
-    desc: '图文长文 · 链接待补充', accent: '#07c160' },
+    desc: '微信扫码关注 · 图文长文', accent: '#07c160' },
 ];
 
 const data = {

@@ -574,13 +574,14 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#toolModal').hidden) closeTool(); });
 
   // ---------- 公众号 ----------
-  const wechat = accounts.find(function (a) { return a.id === 'wechat'; }) || { name: '微信公众号', handle: '微信搜索：朱同学的工控笔记', copy: '朱同学的工控笔记' };
+  const wechat = accounts.find(function (a) { return a.id === 'wechat'; }) || { name: '微信公众号', copy: '朱同学的工控笔记' };
   $('#wechatCard').innerHTML =
-    '<div class="wechat-mark">公</div><div>' +
-    '<h3>微信公众号 · ' + esc(profile.name || '朱同学的工控笔记') + '</h3>' +
-    '<p>在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容，后续会整理成能反复查阅的图文。公众号主页链接 / 二维码待补充，补充后这里会直接给出入口。</p>' +
+    '<div class="wechat-mark">公</div>' +
+    '<div class="wechat-copy"><h3>微信公众号 · ' + esc(profile.name || '朱同学的工控笔记') + '</h3>' +
+    '<p>微信扫一扫右侧二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容，会整理成能反复查阅的图文；扫码后可在公众号查看历史文章。</p>' +
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
-    '<span class="muted">链接 / 二维码待补充</span></div></div>';
+    '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
+    '<div class="wechat-qr"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy"><span>微信扫一扫关注</span></div>';
 
   // ---------- 回到顶部 ----------
   const toTop = $('#toTop');
