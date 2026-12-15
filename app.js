@@ -96,17 +96,31 @@
     channels: 'assets/icons/channels.svg',
     wechat: 'assets/icons/wechat.svg',
   };
+  const PLATFORM_QR = {
+    bilibili: 'assets/qr/bilibili.png',
+    douyin: 'assets/qr/douyin.png',
+    xhs: 'assets/qr/xiaohongshu.png',
+    wechat: 'assets/wechat-qr.jpg',
+  };
   $('#accountGrid').innerHTML = accounts.map(function (a) {
-    const followers = a.followers == null ? '—' : kfmt(a.followers);
-    const action = a.url
-      ? '<a class="account-link" href="' + esc(a.url) + '" target="_blank" rel="noopener">打开主页 ↗</a>'
-      : '<button class="account-copy" type="button" data-copy="' + esc(a.copy || a.handle || a.name) + '">复制名称 · 微信内搜索</button>';
     const icon = PLATFORM_ICONS[a.id];
-    return '<div class="account-card" style="--ac:' + esc(a.accent || '#ffb02e') + '">' +
-      '<div class="account-top"><div class="account-mark">' + (icon ? '<img src="' + icon + '" alt="">' : esc(a.short || a.name)) + '</div>' +
-      '<div><div class="account-name">' + esc(a.name) + '</div><div class="account-handle">' + esc(a.handle || '') + '</div></div></div>' +
-      '<div class="account-followers"><b>' + followers + '</b><span>' + esc(a.label || '') + '</span></div>' +
-      '<div class="account-desc">' + esc(a.desc || '') + '</div>' + action + '</div>';
+    const qr = PLATFORM_QR[a.id];
+    const followers = a.followers == null ? '' : '<span class="acct-followers"><b>' + kfmt(a.followers) + '</b> ' + esc(a.label || '粉丝') + '</span>';
+    const sub = !a.url ? (a.id === 'wechat' ? '微信扫码关注' : a.id === 'channels' ? '微信搜一搜同名' : (a.handle || '')) : '';
+    const head = '<div class="account-top"><div class="account-mark">' + (icon ? '<img src="' + icon + '" alt="">' : '') + '</div>' +
+      '<div class="account-titles"><div class="account-name">' + esc(a.name) + '</div>' +
+      (sub ? '<div class="account-handle">' + esc(sub) + '</div>' : '') + '</div></div>';
+    const qrBlock = qr
+      ? '<div class="account-qrbox"><img src="' + qr + '" alt="' + esc(a.name) + '二维码" width="180" height="180" loading="lazy" decoding="async"></div>'
+      : '<div class="account-qrbox account-qrbox-empty"><img src="' + (icon || '') + '" alt=""><span>微信搜一搜</span><small>复制名称去微信搜索</small></div>';
+    const foot = '<div class="account-foot">' + followers +
+      (a.url ? '<span class="account-go">点击直达 ↗</span>' :
+        qr ? '<span class="account-go">扫码 / 点开大图</span>' :
+          '<button class="account-mini" type="button" data-copy="' + esc(a.copy || '朱同学的工控笔记') + '">复制名称</button>') + '</div>';
+    const style = ' style="--ac:' + esc(a.accent || '#ffb02e') + '"';
+    if (a.url) return '<a class="account-card" href="' + esc(a.url) + '" target="_blank" rel="noopener"' + style + '>' + head + qrBlock + foot + '</a>';
+    if (qr) return '<button type="button" class="account-card account-card-btn" data-qr="' + qr + '" data-qr-name="' + esc(a.name) + '" data-qr-copy="' + esc(a.copy || '朱同学的工控笔记') + '"' + style + '>' + head + qrBlock + foot + '</button>';
+    return '<div class="account-card"' + style + '>' + head + qrBlock + foot + '</div>';
   }).join('');
 
   // 粉丝构成条
@@ -579,7 +593,37 @@
     toast(ok ? '已复制计算结果' : '复制失败，请手动复制');
   });
   $('#toolModal').addEventListener('click', function (e) { if (e.target === $('#toolModal')) closeTool(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#toolModal').hidden) closeTool(); });
+
+  // ---------- 二维码大图弹窗 ----------
+  function openQrModal(src, name, copy) {
+    if (!src) return;
+    $('#qrImg').src = src;
+    $('#qrImg').alt = (name || '微信公众号') + '二维码';
+    $('#qrTitle').textContent = (name || '微信公众号') + ' · 二维码';
+    $('#qrDesc').textContent = name === '微信公众号' ? '微信扫一扫，或长按识别二维码关注公众号' : '用手机或微信扫一扫，点击下方卡片可直接打开主页';
+    $('#qrCopy').dataset.copy = copy || '朱同学的工控笔记';
+    $('#qrModal').hidden = false;
+    document.body.classList.add('no-scroll');
+    $('#qrClose').focus();
+  }
+  function closeQrModal() {
+    $('#qrModal').hidden = true;
+    if ($('#toolModal').hidden) document.body.classList.remove('no-scroll');
+  }
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-qr]');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openQrModal(b.dataset.qr, b.dataset.qrName || '微信公众号', b.dataset.qrCopy);
+  });
+  $('#qrClose').addEventListener('click', closeQrModal);
+  $('#qrModal').addEventListener('click', function (e) { if (e.target === $('#qrModal')) closeQrModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('#qrModal').hidden) closeQrModal();
+    if (!$('#toolModal').hidden) closeTool();
+  });
 
   // ---------- 公众号 ----------
   const wechat = accounts.find(function (a) { return a.id === 'wechat'; }) || { name: '微信公众号', copy: '朱同学的工控笔记' };
@@ -589,7 +633,7 @@
     '<p>微信扫一扫右侧二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容，会整理成能反复查阅的图文；扫码后可在公众号查看历史文章。</p>' +
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
-    '<div class="wechat-qr"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy"><span>微信扫一扫关注</span></div>';
+    '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy"><span>微信扫一扫关注</span></button>';
 
   // ---------- 回到顶部 ----------
   const toTop = $('#toTop');

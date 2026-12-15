@@ -32,7 +32,7 @@
       <span class="brand-text"><b>朱同学的工控笔记</b><small>工业自动化 · 电气 · PLC</small></span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a href="#accounts">自媒体矩阵</a>
+      <a href="#accounts">扫码直达</a>
       <a href="#start">学习路径</a>
       <a href="#videos">视频合集</a>
       <a href="#tools">电气工具库</a>
@@ -48,13 +48,14 @@
     <div class="hero-copy">
       <div class="eyebrow">ZHU · INDUSTRIAL AUTOMATION NOTES</div>
       <h1>把工厂里踩过的坑，<br><span>整理成能直接用的笔记。</span></h1>
-      <p class="lead">一线电气自动化从业者的实战笔记：专注 PLC、变频器、数控机床与维修电工，把选型、接线、调试、排故里的关键细节讲清楚，让你少走弯路、少花冤枉钱。</p>
+      <p class="lead"><span class="lead-d">一线电气自动化从业者的实战笔记：专注 PLC、变频器、数控机床与维修电工，把选型、接线、调试、排故里的关键细节讲清楚，让你少走弯路、少花冤枉钱。</span><span class="lead-m">电气自动化一线笔记：PLC、变频器、数控、维修电工。扫码或点卡片直达我的账号。</span></p>
       <div class="hero-tags" aria-label="内容方向">
         <span>PLC</span><span>变频器</span><span>数控机床</span><span>维修电工</span><span>EPLAN</span><span>工业自动化</span>
       </div>
       <div class="hero-actions">
-        <a class="btn primary" href="#videos">看视频 →</a>
-        <a class="btn" href="#tools">打开电气工具库</a>
+        <a class="btn primary" href="#accounts">扫码直达账号 →</a>
+        <a class="btn" href="#videos">看视频</a>
+        <a class="btn" href="#tools">电气工具库</a>
         <button class="btn" id="shareBtn" type="button">分享主页</button>
       </div>
       <div class="stats" id="heroStats"></div>
@@ -63,11 +64,14 @@
       <div class="hero-photo"><img src="assets/avatar.jpg" alt="朱同学的工控笔记"></div>
       <div class="hero-name">朱同学的工控笔记</div>
       <div class="hero-role">电气自动化 · 数控 · 工业机器人</div>
-      <ul class="hero-list">
-        <li><span>抖音号</span><b>139601q</b></li>
-        <li><span>B站 UID</span><b>329544614</b></li>
-        <li><span>小红书号</span><b>5234118957</b></li>
-      </ul>
+      <div class="hero-platforms" aria-label="自媒体平台">
+        <img src="assets/icons/bilibili.svg" alt="B站">
+        <img src="assets/icons/douyin.svg" alt="抖音">
+        <img src="assets/icons/xiaohongshu.svg" alt="小红书">
+        <img src="assets/icons/channels.svg" alt="视频号">
+        <img src="assets/icons/wechat.svg" alt="公众号">
+      </div>
+      <div class="hero-tip">全平台同名 · 扫码或点击下方卡片直达</div>
       <div class="hero-foot" id="heroUpdated"></div>
     </aside>
   </section>
@@ -75,7 +79,7 @@
   <section id="accounts" class="section">
     <div class="section-head">
       <div><span class="sec-no">01 / SOCIAL</span><h2>自媒体矩阵</h2></div>
-      <p>全平台同名「朱同学的工控笔记」，点卡片直达主页；视频号和公众号可在微信里搜索关注。</p>
+      <p>全平台同名「朱同学的工控笔记」：扫码或点击卡片，直接打开对应平台主页 / 关注页。</p>
     </div>
     <div class="account-grid" id="accountGrid"></div>
     <div class="share-panel" id="shareBar"></div>
@@ -192,6 +196,18 @@
     <span>个人学习笔记整理，工具结果不构成工程安全依据。</span>
   </div>
 </footer>
+
+<div class="modal" id="qrModal" hidden>
+  <div class="modal-panel qr-panel" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <button class="modal-close" id="qrClose" type="button" aria-label="关闭二维码">×</button>
+    <h3 id="qrTitle">微信公众号</h3>
+    <p class="qr-desc" id="qrDesc">微信扫一扫，或长按识别二维码</p>
+    <img class="qr-big" id="qrImg" src="" alt="">
+    <div class="qr-actions">
+      <button class="btn pri" id="qrCopy" type="button" data-copy="朱同学的工控笔记">复制公众号名称</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="toolModal" hidden>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="toolTitle">

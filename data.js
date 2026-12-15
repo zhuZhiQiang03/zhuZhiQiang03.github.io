@@ -46,18 +46,6 @@ window.SITE_DATA = {
       "accent": "#ff2442"
     },
     {
-      "id": "channels",
-      "name": "微信视频号",
-      "short": "视频号",
-      "handle": "微信搜索：朱同学的工控笔记",
-      "copy": "朱同学的工控笔记",
-      "followers": 593,
-      "label": "关注者",
-      "url": "",
-      "desc": "微信内搜索关注 · 同步更新",
-      "accent": "#07c160"
-    },
-    {
       "id": "wechat",
       "name": "微信公众号",
       "short": "公众号",
@@ -68,6 +56,18 @@ window.SITE_DATA = {
       "url": "",
       "desc": "微信扫码关注 · 图文长文",
       "accent": "#07c160"
+    },
+    {
+      "id": "channels",
+      "name": "微信视频号",
+      "short": "视频号",
+      "handle": "微信搜索：朱同学的工控笔记",
+      "copy": "朱同学的工控笔记",
+      "followers": 593,
+      "label": "关注者",
+      "url": "",
+      "desc": "微信内搜索关注 · 同步更新",
+      "accent": "#fa9d3b"
     }
   ],
   "videos": [

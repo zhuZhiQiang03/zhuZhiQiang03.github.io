@@ -8,11 +8,12 @@
 |---|---|
 | `index.html` | 页面入口 |
 | `styles.css` | 深/浅色主题与响应式样式 |
-| `app.js` | 账号卡片、粉丝构成、学习路径、精选视频、视频筛选/搜索/分页、11 个电气工具的计算逻辑 |
+| `app.js` | 账号二维码卡片（点击直达 / 点开大图）、粉丝构成、学习路径、精选视频、视频筛选/搜索/分页、11 个电气工具的计算逻辑 |
 | `data.js` | 由 `update-data.mjs` 生成的站点数据（账号、粉丝、351 条视频、封面） |
 | `update-data.mjs` | 从麦田工作台同步 B站/抖音视频与粉丝数，合并小红书快照、B站日期与封面映射 |
 | `assets/avatar.jpg` | 头像（来自 B站公开头像） |
 | `assets/icons/` | 平台应用图标（B站 / 抖音 / 小红书 / 视频号 / 公众号，SVG） |
+| `assets/qr/` | B站 / 抖音 / 小红书主页二维码（PNG，扫描打开对应账号主页） |
 | `assets/wechat-qr.jpg` | 微信公众号二维码 |
 | `assets/xhs-notes.json` | 小红书 36 篇笔记快照（2026-12-15 从创作平台读取，含封面 URL） |
 | `assets/bilibili-dates.json` | B站 23 条视频的发布日期映射（来自创作中心接口） |
@@ -40,7 +41,7 @@ node "C:\Users\Administrator\Documents\朱同学个人主页\update-data.mjs"
 - `assets/bilibili-dates.json`（B站发布日期快照）
 - `assets/covers.json`（本地封面映射，缺失时卡片自动回退为平台色块）
 
-账号链接/抖音号/小红书号等信息在 `update-data.mjs` 顶部维护。公众号二维码已放在 `assets/wechat-qr.jpg`，页面「微信公众号」板块展示扫码关注入口；`mp.weixin.qq.com/cgi-bin/settingpage?...token=...` 是公众号后台设置页（需要登录且带 token），不要放到公开网站上。
+账号链接/抖音号/小红书号等信息在 `update-data.mjs` 顶部维护。账号区已改成二维码优先布局：B站 / 抖音 / 小红书扫码打开主页，点击卡片也能直接跳转；公众号扫码关注（点击可看大图）；视频号请微信搜一搜同名账号（视频号主页二维码需要在微信里「视频号主页 → 我的二维码」导出，当前暂未提供）。`mp.weixin.qq.com/cgi-bin/settingpage?...token=...` 是公众号后台设置页（需要登录且带 token），不要放到公开网站上。
 
 ## 手机 / 朋友访问（临时公网链接）
 
