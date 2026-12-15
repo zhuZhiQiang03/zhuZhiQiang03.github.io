@@ -1,0 +1,73 @@
+# 朱同学的工控笔记 · 个人主页
+
+静态个人主页：全平台账号入口、已发布视频 / 笔记合集、电气工具库。纯 HTML/CSS/JS，无构建、无外部依赖，双击 `index.html` 即可离线打开。
+
+## 目录
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | 页面入口 |
+| `styles.css` | 深/浅色主题与响应式样式 |
+| `app.js` | 账号卡片、粉丝构成、学习路径、精选视频、视频筛选/搜索/分页、11 个电气工具的计算逻辑 |
+| `data.js` | 由 `update-data.mjs` 生成的站点数据（账号、粉丝、351 条视频、封面） |
+| `update-data.mjs` | 从麦田工作台同步 B站/抖音视频与粉丝数，合并小红书快照、B站日期与封面映射 |
+| `assets/avatar.jpg` | 头像（来自 B站公开头像） |
+| `assets/xhs-notes.json` | 小红书 36 篇笔记快照（2026-12-15 从创作平台读取，含封面 URL） |
+| `assets/bilibili-dates.json` | B站 23 条视频的发布日期映射（来自创作中心接口） |
+| `assets/*-covers.json` | B站/抖音/小红书封面 URL 快照（用于下载封面） |
+| `assets/covers/` | 本地视频封面（351 张 480×270 JPEG，约 8 MB；离线可用、不依赖平台图床过期时间） |
+| `assets/covers.json` | 封面映射（`平台:id` → 本地封面路径） |
+| `assets/preview.png` | 主页预览截图 |
+
+## 打开
+
+- 桌面快捷方式：`C:\Users\Administrator\Desktop\朱同学个人主页.lnk`
+- 或直接双击 `C:\Users\Administrator\Documents\朱同学个人主页\index.html`
+
+## 更新数据
+
+在麦田工作台采集完最新数据后运行：
+
+```powershell
+node "C:\Users\Administrator\Documents\朱同学个人主页\update-data.mjs"
+```
+
+会重新生成 `data.js`。数据来源：
+- `C:\Users\Administrator\maitian\mdldm-maitian\data\hub.db` 的 `account_videos` 与 `followers`
+- `assets/xhs-notes.json`（小红书快照，需重新抓取）
+- `assets/bilibili-dates.json`（B站发布日期快照）
+- `assets/covers.json`（本地封面映射，缺失时卡片自动回退为平台色块）
+
+账号链接/抖音号/小红书号等信息在 `update-data.mjs` 顶部维护。公众号链接 / 二维码尚未提供，页面中使用「微信内搜索」占位。
+
+## 手机 / 朋友访问（临时公网链接）
+
+这台电脑目前没有 GitHub 登录凭据。立刻可用。直接双击 `公网访问.bat`：
+
+1. 它会启动本地静态服务（`serve.mjs`，端口 8790）和 Cloudflare 临时隧道；
+2. 窗口里出现 `https://……trycloudflare.com` 就是公网地址，手机浏览器打开或微信发给朋友即可；
+3. **电脑保持开机、这个窗口不要关**；重启后重新双击会得到新地址（旧链接失效）。
+
+手机端已做适配：导航横向滑动、账号/学习路径/视频/工具单列或双列自适应、工具弹窗单列、最小 40px 点击区域、分享按钮（手机浏览器支持系统分享）。
+`分享主页` 按钮在公网地址下会调用系统分享或复制当前链接；本地 `file://` 预览时会提示先上线。
+
+## 发布到网上（固定链接）
+
+已发布到 GitHub Pages（用户站点仓库 `zhuzhiqiang03.github.io`）：
+
+**固定地址：https://zhuzhiqiang03.github.io/**
+
+更新流程（在站点目录执行）：
+
+```powershell
+git add -A
+git commit -m "更新个人主页"
+git push
+```
+
+GitHub Pages 会自动重新构建，通常 1 分钟内生效。临时公网隧道仍保留作备用（电脑开着才有效，地址会变）。
+
+## 说明
+
+- 工具结果为快速估算与学习参考，工程设计、选型和安全校验请以设备手册、现场条件和现行规范为准。
+- 视频标题/播放数来自 2026-12-15 麦田工作台采集快照；更新请运行上面的同步命令。
