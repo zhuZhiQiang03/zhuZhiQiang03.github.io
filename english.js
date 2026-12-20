@@ -183,26 +183,100 @@
     try { localStorage.setItem('zhu-english-voice', JSON.stringify(voiceState)); } catch (e) {}
   }
 
-  // ---------- 导出 CSV（当前筛选结果） ----------
+  // ---------- 导出：桌面 Chrome/Edge 优先弹出「另存为」，其他浏览器回退到默认下载 ----------
   function csvCell(v) {
     const s = String(v == null ? '' : v).replace(/"/g, '""');
     return /[",\r\n]/.test(s) ? '"' + s + '"' : s;
   }
+  function safeFileName(name) {
+    return String(name).replace(/[\\/:*?"<>|]/g, '_');
+  }
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function downloadUrl(url, filename) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  async function saveBlobWithPicker(blob, filename, types) {
+    if (typeof window.showSaveFilePicker === 'function') {
+      try {
+        const handle = await window.showSaveFilePicker({ suggestedName: filename, types });
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        toast('已保存：' + handle.name);
+        return true;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          toast('已取消保存');
+          return false;
+        }
+        // 旧版浏览器 / 安全策略不允许时，退回默认下载
+      }
+    }
+    downloadBlob(blob, filename);
+    toast('当前浏览器不支持选择保存位置，已存到默认下载目录');
+    return true;
+  }
   if ($('exportCsv')) {
-    $('exportCsv').addEventListener('click', () => {
+    $('exportCsv').addEventListener('click', async () => {
       const list = filtered();
       const lines = ['分类,英文,中文'];
       list.forEach((w) => lines.push([w.cat, w.en, w.zh].map(csvCell).join(',')));
       const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '工控电气英语词汇_' + list.length + '条.csv';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('已导出 CSV：' + list.length + ' 个词条');
+      const filename = safeFileName('工控电气英语词汇_' + list.length + '条.csv');
+      await saveBlobWithPicker(blob, filename, [{ description: 'CSV 表格', accept: { 'text/csv': ['.csv'] } }]);
+    });
+  }
+  if ($('exportWord')) {
+    $('exportWord').addEventListener('click', async () => {
+      const filename = '工控电气英语词汇.docx';
+      const url = 'assets/english-words.docx?v=20261220b';
+      // 先弹系统另存为，再读取本地文件，避免下载直接落到默认目录
+      if (typeof window.showSaveFilePicker === 'function') {
+        let handle = null;
+        try {
+          handle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [{ description: 'Word 文档', accept: { 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'] } }],
+          });
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            toast('已取消保存');
+            return;
+          }
+        }
+        if (handle) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const blob = await res.blob();
+            const writable = await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            toast('已保存：' + handle.name);
+            return;
+          } catch (err) {
+            downloadUrl(url, filename);
+            toast('无法写入所选位置，已改为保存到默认下载目录');
+            return;
+          }
+        }
+      }
+      downloadUrl(url, filename);
+      toast('当前浏览器不支持选择保存位置，已存到默认下载目录');
     });
   }
 

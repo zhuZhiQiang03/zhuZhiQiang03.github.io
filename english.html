@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/avatar.jpg">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="styles.css?v=20261220a">
-<link rel="stylesheet" href="english.css?v=20261220a">
+<link rel="stylesheet" href="english.css?v=20261220b">
 </head>
 <body class="english-page">
 <div class="bg-grid" aria-hidden="true"></div>
@@ -74,8 +74,9 @@
         <span class="en-tts-note" id="ttsNote">浏览器语音，音色随设备不同</span>
       </div>
       <div class="en-export">
-        <a class="btn en-export-btn" href="assets/english-words.docx?v=20261220a" download="工控电气英语词汇.docx">导出 Word</a>
-        <button class="btn en-export-btn" id="exportCsv" type="button">导出 CSV（当前筛选）</button>
+        <button class="btn en-export-btn" id="exportWord" type="button" title="选择保存位置并导出完整 Word">导出 Word（全部）</button>
+        <button class="btn en-export-btn" id="exportCsv" type="button" title="选择保存位置并导出当前筛选结果">导出 CSV（当前筛选）</button>
+        <span class="en-export-note">桌面 Chrome / Edge 可选择保存位置；手机等浏览器会存到默认下载目录</span>
       </div>
     </div>
     <div class="en-meta-row">
@@ -104,7 +105,7 @@
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="english-data.js?v=20261220a"></script>
-<script src="english.js?v=20261220a"></script>
+<script src="english-data.js?v=20261220b"></script>
+<script src="english.js?v=20261220b"></script>
 </body>
 </html>
