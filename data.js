@@ -1,5 +1,5 @@
 window.SITE_DATA = {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-20",
   "profile": {
     "name": "朱同学的工控笔记",
     "en": "ZHU · INDUSTRIAL AUTOMATION NOTES",
@@ -15,7 +15,7 @@ window.SITE_DATA = {
       "short": "B站",
       "handle": "UID 329544614",
       "copy": "329544614",
-      "followers": 5090,
+      "followers": 5099,
       "label": "粉丝",
       "url": "https://space.bilibili.com/329544614",
       "desc": "系统教程 · PLC 实战 · 免费资料",
@@ -27,7 +27,7 @@ window.SITE_DATA = {
       "short": "抖音",
       "handle": "抖音号 139601q",
       "copy": "139601q",
-      "followers": 7343,
+      "followers": 7344,
       "label": "粉丝",
       "url": "https://www.douyin.com/user/MS4wLjABAAAAxtUsOK5WuanQC9FNxSVNSYXwWqqQ0eHN4RfAlA6qz_o",
       "desc": "短视频速览 · 现场实操",
@@ -3584,9 +3584,178 @@ window.SITE_DATA = {
   ],
   "wechatArticles": [
     {
+      "title": "想要加入自动化学习分享群聊的朋友可以看一下",
+      "url": "https://mp.weixin.qq.com/s/An3SBcyZz0GgVa1m6Wl89Q",
+      "date": "2025-07-10",
+      "cover": "assets/wechat-covers/fd46727e80f5.jpg"
+    },
+    {
+      "title": "西门子1200PLC如何组态分布式IO ET200SP 方法演示内容详细细节多",
+      "url": "https://mp.weixin.qq.com/s/NfBkpoJpaNUm0TlLL479sg",
+      "date": "2025-07-10",
+      "cover": "assets/wechat-covers/7c20ee94a847.jpg"
+    },
+    {
+      "title": "1200和ET200SP通讯后使用方法演示",
+      "url": "https://mp.weixin.qq.com/s/R3dQjIGmxJvdWps8PY1yNg",
+      "date": "2025-07-10",
+      "cover": "assets/wechat-covers/302714a244e0.jpg"
+    },
+    {
+      "title": "无实物PLC练习三菱PLC指令和简单的编程方法只需电脑即可免费分享FXTRN软件",
+      "url": "https://mp.weixin.qq.com/s/W0tCeYSjhPmIPyHFTpnefA",
+      "date": "2025-07-02",
+      "cover": "assets/wechat-covers/04ef88d60759.jpg"
+    },
+    {
+      "title": "03年小伙是怎么0基础学习电工不报培训班自学靠自己工作横跨2年的时间一步步积攒设备学习进步的",
+      "url": "https://mp.weixin.qq.com/s/E_2jj9LpAnAxgaqxAjfZPQ",
+      "date": "2025-05-06",
+      "cover": "assets/wechat-covers/cbcaa835add7.jpg"
+    },
+    {
+      "title": "由于目前群聊已经超过200人，微信现在群聊只能由群主手动邀请，想要加群的朋友请加博主微信好友，我来邀你入群！",
+      "url": "https://mp.weixin.qq.com/s/vfJ531ky3Zsl29RRSZYqkA",
+      "date": "2025-05-06",
+      "cover": "assets/wechat-covers/3a17a7624d18.jpg"
+    },
+    {
+      "title": "自动化学习资料电气电路模拟仿真软件免费分享",
+      "url": "https://mp.weixin.qq.com/s/-n1WjJLh_NLm_eeB6qiqEg",
+      "date": "2025-04-27",
+      "cover": "assets/wechat-covers/1fffdd5bd5d1.jpg"
+    },
+    {
       "title": "无偿分享各类电工电气仿真学习软件包含虚拟机文件",
       "url": "https://mp.weixin.qq.com/s/AtpP4lMGs2mIeLNm1RpZ2Q",
-      "date": "2025-04-27"
+      "date": "2025-04-27",
+      "cover": "assets/wechat-covers/4ef095ed644a.jpg"
+    },
+    {
+      "title": "自动化学习分享1群",
+      "url": "https://mp.weixin.qq.com/s/nuCaok4pEU5dGHFhrYgtJg",
+      "date": "2025-04-27",
+      "cover": "assets/wechat-covers/746e547b462d.jpg"
+    },
+    {
+      "title": "电气电路仿真软件资源分享预告今晚发布",
+      "url": "https://mp.weixin.qq.com/s/fXK4SDWZfVBXvHiYVQmnkA",
+      "date": "2025-04-27",
+      "cover": "assets/wechat-covers/d8c6b16e4b09.jpg"
+    },
+    {
+      "title": "无偿分享各类电工电气仿真学习软件",
+      "url": "https://mp.weixin.qq.com/s/NoxNM3_6wS8gWWVk-nK3UQ",
+      "date": "2025-04-22",
+      "cover": "assets/wechat-covers/0aaba435341d.jpg"
+    },
+    {
+      "title": "自学PLC如何购买设备第2集",
+      "url": "https://mp.weixin.qq.com/s/pNsyJY22Lo0L9WRtzjygVA",
+      "date": "2025-04-21",
+      "cover": "assets/wechat-covers/cc0c68a9dbc1.jpg"
+    },
+    {
+      "title": "200smart购买推荐自学PLC如何购买设备第3集",
+      "url": "https://mp.weixin.qq.com/s/CsbFngOBPuXxCH8UYLHl_w",
+      "date": "2025-04-21",
+      "cover": "assets/wechat-covers/4014057a1f38.jpg"
+    },
+    {
+      "title": "自学PLC不知道怎么购买设备可以参考我的经历详细介绍无基础也能听明白",
+      "url": "https://mp.weixin.qq.com/s/ZDSgrSgD5dzmNt3ecPpk0A",
+      "date": "2025-04-20",
+      "cover": "assets/wechat-covers/64d2242a456b.jpg"
+    },
+    {
+      "title": "工控分享技术交流群",
+      "url": "https://mp.weixin.qq.com/s/rByYFnXRIWbCDSytyrUkXA",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/a79710f7f2c8.jpg"
+    },
+    {
+      "title": "PLC模块兼容问题",
+      "url": "https://mp.weixin.qq.com/s/JrU0BTzmY7cbQU6RjoO0Jg",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/b84bbe30d398.jpg"
+    },
+    {
+      "title": "200smart接线调试板",
+      "url": "https://mp.weixin.qq.com/s/rWYM8kL9zYzpQpSOHTxjzA",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/1538754b9aba.jpg"
+    },
+    {
+      "title": "第1集接线概览",
+      "url": "https://mp.weixin.qq.com/s/K3vV66Ncj1P8bCGXxYCUbw",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/ad0c192f705c.jpg"
+    },
+    {
+      "title": "第2集步进驱动器简单介绍",
+      "url": "https://mp.weixin.qq.com/s/dlM0NP8oW8ukeZYo73WbMA",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/18d24b01c6e7.jpg"
+    },
+    {
+      "title": "三菱PLC使用PLSY指令基本运行步进电机",
+      "url": "https://mp.weixin.qq.com/s/wWrwr01-6Cd6aLxsUploRw",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/3e4d4992b411.jpg"
+    },
+    {
+      "title": "3款数控仿真软件简单介绍",
+      "url": "https://mp.weixin.qq.com/s/B_czDqt2gp8CXGYzUSFjAA",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/813529d8ec09.jpg"
+    },
+    {
+      "title": "SinuTrain西门子数控模拟器第1集报警菜单",
+      "url": "https://mp.weixin.qq.com/s/QST9TRgbpJVlE3ZA1lT2bg",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/7cfec0a7614f.jpg"
+    },
+    {
+      "title": "SinuTrain西门子数控模拟器第2集进给手动介绍",
+      "url": "https://mp.weixin.qq.com/s/iWAFQkqnPY4yuvS_I3CCPA",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/766d3257f5b4.jpg"
+    },
+    {
+      "title": "200smart最新款软件下载方式",
+      "url": "https://mp.weixin.qq.com/s/iQM6W04NiPxrObFnGNU1xQ",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/126fadfc4cc7.jpg"
+    },
+    {
+      "title": "朱志强学电工控常用软件分享",
+      "url": "https://mp.weixin.qq.com/s/QzmapHta3FI4n4WLTrTxbw",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/6c28aaed5a93.jpg"
+    },
+    {
+      "title": "西门子博途百度网盘资源分享",
+      "url": "https://mp.weixin.qq.com/s/ps99iYEQWijYvAHM34pasw",
+      "date": "2025-04-15",
+      "cover": "assets/wechat-covers/4015b8f97012.jpg"
+    },
+    {
+      "title": "EPLAN简单教程极速入门",
+      "url": "https://mp.weixin.qq.com/s/YeeG0wQn2TwpFJevLG428w",
+      "date": "2025-04-14",
+      "cover": "assets/wechat-covers/e78cae98287e.jpg"
+    },
+    {
+      "title": "虚拟机博途V18 EPLAN2022 SW2022分享",
+      "url": "https://mp.weixin.qq.com/s/wv5kjfIOOZKR5TDf8hsCkg",
+      "date": "2025-04-14",
+      "cover": "assets/wechat-covers/dcad0e9b4587.jpg"
+    },
+    {
+      "title": "工控学习资料分享",
+      "url": "https://mp.weixin.qq.com/s/6fX_JEvM1qiwB8E5JMqz3A",
+      "date": "2025-04-08",
+      "cover": "assets/wechat-covers/d7aa17e031a9.jpg"
     }
   ]
 };

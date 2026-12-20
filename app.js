@@ -686,21 +686,48 @@
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
     '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" decoding="async"><span>微信扫一扫关注</span></button>';
 
-  // ---------- 公众号文章列表（wechatArticles 由 update-data.mjs 从 assets/wechat-articles.json 合并） ----------
+  // ---------- 公众号文章：封面卡片（与视频卡片同款布局） ----------
   const articles = Array.isArray(DATA.wechatArticles) ? DATA.wechatArticles : [];
+  const articleState = { shown: mobileMq.matches ? 6 : 12 };
+  function articlePageSize() { return mobileMq.matches ? 6 : 12; }
+  function articleCard(a) {
+    return '<a class="article-card" href="' + esc(a.url || '') + '" target="_blank" rel="noopener">' +
+      '<div class="article-cover">' +
+      (a.cover ? '<img src="' + esc(a.cover) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">公众号</span>') +
+      '<span class="v-platform">公众号</span></div>' +
+      '<div class="article-body"><div class="article-title">' + esc(a.title || '公众号文章') + '</div>' +
+      '<div class="article-foot"><span>' + esc(a.date || '') + '</span><span>阅读原文 ↗</span></div></div></a>';
+  }
+  function renderArticles() {
+    const artBox = $('#wechatArticles');
+    if (!artBox) return;
+    if (!articles.length) {
+      artBox.innerHTML = '<p class="wechat-articles-empty">公众号文章列表整理中；扫码关注后可在公众号查看历史文章，后续会把精选文章链接同步到这里。</p>';
+      return;
+    }
+    const visible = articles.slice(0, articleState.shown);
+    artBox.innerHTML =
+      '<div class="article-head"><span class="sec-no">公众号文章</span><span class="article-count">共 ' + fmt(articles.length) + ' 篇 · 点击封面阅读原文</span></div>' +
+      '<div class="article-grid">' + visible.map(articleCard).join('') + '</div>' +
+      (articles.length > visible.length
+        ? '<div class="article-more"><button class="btn" id="loadMoreArticles" type="button">加载更多文章（还有 ' + fmt(articles.length - visible.length) + ' 篇）</button></div>'
+        : '');
+  }
   const artBox = $('#wechatArticles');
   if (artBox) {
-    const head = '<span class="sec-no">近期文章</span>';
-    if (articles.length) {
-      artBox.innerHTML = head + '<div class="article-list">' + articles.map(function (a) {
-        return '<a class="article-item" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
-          (a.date ? '<span class="article-meta">' + esc(a.date) + '</span>' : '') +
-          '<span class="article-title">' + esc(a.title || '') + '</span><span class="article-go">阅读 ↗</span></a>';
-      }).join('') + '</div>';
-    } else {
-      artBox.innerHTML = head + '<p class="wechat-articles-empty">公众号文章列表整理中；扫码关注后可在公众号查看历史文章，后续会把精选文章链接同步到这里。</p>';
-    }
+    artBox.addEventListener('click', function (e) {
+      if (!e.target.closest('#loadMoreArticles')) return;
+      articleState.shown += articlePageSize();
+      renderArticles();
+    });
   }
+  function onArticleBreakpoint() {
+    articleState.shown = articlePageSize();
+    renderArticles();
+  }
+  if (mobileMq.addEventListener) mobileMq.addEventListener('change', onArticleBreakpoint);
+  else if (mobileMq.addListener) mobileMq.addListener(onArticleBreakpoint);
+  renderArticles();
 
   // ---------- 手机底部快捷栏高亮 ----------
   const dockLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-dock a[href^="#"]'));

@@ -8,8 +8,8 @@
 |---|---|
 | `index.html` | 页面入口 |
 | `styles.css` | 深/浅色主题与响应式样式 |
-| `app.js` | 账号二维码卡片（点击直达 / 点开大图）、粉丝构成、学习路径、精选视频、视频筛选/搜索/分页、11 个电气工具的计算逻辑 |
-| `data.js` | 由 `update-data.mjs` 生成的站点数据（账号、粉丝、351 条视频、封面） |
+| `app.js` | 账号二维码卡片（点击直达 / 点开大图）、粉丝构成、学习路径、精选视频、视频筛选/搜索/分页与视图切换、公众号文章封面卡片、11 个电气工具的计算逻辑 |
+| `data.js` | 由 `update-data.mjs` 生成的站点数据（账号、粉丝、351 条视频、29 篇公众号文章与封面映射） |
 | `english.html` | 英语专栏页面入口 |
 | `english.css` / `english.js` | 英语专栏样式、中英文搜索、分类筛选、分页、点击复制 |
 | `english-data.js` | 英语专栏词库（1,238 个词条、14 个分类，由三份工控资料去重校正生成） |
@@ -22,6 +22,8 @@
 | `assets/icons/` | 平台应用图标（B站 / 抖音 / 小红书 / 视频号 / 公众号，SVG） |
 | `assets/qr/` | B站 / 抖音 / 小红书 / 视频号二维码（PNG/JPG，扫描打开对应平台） |
 | `assets/wechat-qr.jpg` | 微信公众号二维码 |
+| `assets/wechat-articles.json` | 公众号文章列表（29 篇，含标题、链接、日期、本地封面路径） |
+| `assets/wechat-covers/` | 公众号文章封面（29 张 480×270 JPEG，约 0.9 MB） |
 | `assets/xhs-notes.json` | 小红书 36 篇笔记快照（2026-12-15 从创作平台读取，含封面 URL） |
 | `assets/bilibili-dates.json` | B站 23 条视频的发布日期映射（来自创作中心接口） |
 | `assets/*-covers.json` | B站/抖音/小红书封面 URL 快照（用于下载封面） |
@@ -114,15 +116,22 @@ node "C:\Users\Administrator\Documents\朱同学个人主页\update-data.mjs"
 
 ### 公众号文章列表
 
-`assets/wechat-articles.json` 当前已收录 1 篇文章（《无偿分享各类电工电气仿真学习软件包含虚拟机文件》）。把更多文章链接发给我，或自行按下面格式追加：
+公众号后台授权登录后，已导入全部 **29 篇** 公众号文章（后台共 31 条链接，其中 2 条是同一文章的群发副本，已按“发表记录优先、同标题同封面只留一篇”的规则合并）。页面现在使用与视频合集一致的封面卡片布局：桌面初始 12 篇、手机初始 6 篇，支持“加载更多文章”；封面已全部下载到本地，不再依赖微信图床。
+
+`assets/wechat-articles.json` 的每项格式：
 
 ```json
 [
-  { "title": "文章标题", "url": "https://mp.weixin.qq.com/s/xxxx", "date": "2026-12-15" }
+  {
+    "title": "文章标题",
+    "url": "https://mp.weixin.qq.com/s/xxxx",
+    "date": "2025-07-10",
+    "cover": "assets/wechat-covers/xxxx.jpg"
+  }
 ]
 ```
 
-然后运行 `node update-data.mjs` 并推送即可自动显示文章卡片。
+以后新增文章时，把文章链接发给我，或按同样格式追加并运行 `node update-data.mjs`、推送即可。
 
 ### 绑定自定义域名（可选）
 
