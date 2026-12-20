@@ -1,0 +1,1239 @@
+﻿序号,英文,中文译文,分类
+1,accuracy,精度 / 准确度（机器人领域也指绝对精度）,基础通用术语
+2,apparatus,器械/仪器,基础通用术语
+3,automatic,自动的,基础通用术语
+4,automatic control,自动控制,基础通用术语
+5,automation,自动化,基础通用术语
+6,automaton,自动机,基础通用术语
+7,calibration,校准/标定,基础通用术语
+8,component,元件/组件,基础通用术语
+9,configuration,组态/配置,基础通用术语
+10,constant,常量,基础通用术语
+11,control,控制,基础通用术语
+12,control system,控制系统,基础通用术语
+13,cybernetics,控制论,基础通用术语
+14,datasheet,数据手册,基础通用术语
+15,device,设备/装置,基础通用术语
+16,diagnosis,诊断,基础通用术语
+17,drift,漂移,基础通用术语
+18,equipment,设备/装备,基础通用术语
+19,error,误差/偏差,基础通用术语
+20,hysteresis,迟滞/滞后,基础通用术语
+21,industrial automation,工业自动化,基础通用术语
+22,installation guide,安装指南,基础通用术语
+23,instrument,仪器/仪表,基础通用术语
+24,interface,接口/界面,基础通用术语
+25,linearity,线性度,基础通用术语
+26,maintenance manual,维护手册,基础通用术语
+27,manual,手册（名词）/ 手动（形容词）,基础通用术语
+28,mechanism,机构/机理,基础通用术语
+29,mechatronics,机电一体化,基础通用术语
+30,module,模块/组件,基础通用术语
+31,offset,偏移/偏置,基础通用术语
+32,parameter,参数,基础通用术语
+33,performance,性能,基础通用术语
+34,precision,精确度/精密度,基础通用术语
+35,protocol,协议,基础通用术语
+36,range,量程/范围,基础通用术语
+37,reliability,可靠性,基础通用术语
+38,resolution,分辨率,基础通用术语
+39,sensitivity,灵敏度,基础通用术语
+40,span,满量程/跨度,基础通用术语
+41,specification,规格/技术参数,基础通用术语
+42,specification (spec),技术规格书,基础通用术语
+43,stability,稳定性,基础通用术语
+44,standard,标准,基础通用术语
+45,subsystem,子系统,基础通用术语
+46,system,系统,基础通用术语
+47,tolerance,公差/容差,基础通用术语
+48,user manual,用户手册,基础通用术语
+49,variable,变量,基础通用术语
+50,zero drift,零点漂移,基础通用术语
+51,Abort,中止,PLC / HMI 高频词
+52,Abs,绝对值,PLC / HMI 高频词
+53,Absolute,绝对,PLC / HMI 高频词
+54,Acc,加速度（acceleration 缩写）,PLC / HMI 高频词
+55,Accept,接受,PLC / HMI 高频词
+56,Acknowledge,确认,PLC / HMI 高频词
+57,Acquire,获取,PLC / HMI 高频词
+58,Act,实际值 / 当前（actual 缩写）,PLC / HMI 高频词
+59,Action,动作,PLC / HMI 高频词
+60,ADD,加 / 增加,PLC / HMI 高频词
+61,Address,地址,PLC / HMI 高频词
+62,Admin,管理员,PLC / HMI 高频词
+63,adsorption,吸附,PLC / HMI 高频词
+64,Air pressure,气压,PLC / HMI 高频词
+65,All,全部,PLC / HMI 高频词
+66,Allow,允许,PLC / HMI 高频词
+67,Always,总是,PLC / HMI 高频词
+68,Analog,模拟量,PLC / HMI 高频词
+69,Apply,应用,PLC / HMI 高频词
+70,Assignment,赋值 / 分配,PLC / HMI 高频词
+71,Asynchronous,异步,PLC / HMI 高频词
+72,Attribute,属性,PLC / HMI 高频词
+73,Auto,自动,PLC / HMI 高频词
+74,Backward,反转 / 后退（按语境）,PLC / HMI 高频词
+75,Barcode scanner,条码扫描枪 / 扫码枪,PLC / HMI 高频词
+76,Base,基础 / 基座（按语境）,PLC / HMI 高频词
+77,Baud,波特率,PLC / HMI 高频词
+78,Black,黑色,PLC / HMI 高频词
+79,Blue,蓝色,PLC / HMI 高频词
+80,BOM,物料清单（BOM）,PLC / HMI 高频词
+81,Break,跳出 / 中断（编程）,PLC / HMI 高频词
+82,Busy,忙 / 正在处理（状态）,PLC / HMI 高频词
+83,Button,按钮,PLC / HMI 高频词
+84,Calculator,计算器 / 计算,PLC / HMI 高频词
+85,Call,调用 / 呼叫,PLC / HMI 高频词
+86,Cam,凸轮,PLC / HMI 高频词
+87,CAM table,凸轮表,PLC / HMI 高频词
+88,Cancel,取消,PLC / HMI 高频词
+89,Case,情况 / 分支（编程）,PLC / HMI 高频词
+90,CCW,逆时针,PLC / HMI 高频词
+91,Change,改变,PLC / HMI 高频词
+92,Channel,通道,PLC / HMI 高频词
+93,Character,字符,PLC / HMI 高频词
+94,Charge,电荷 / 负荷,PLC / HMI 高频词
+95,Check,检查,PLC / HMI 高频词
+96,Circle,圆,PLC / HMI 高频词
+97,Class,类,PLC / HMI 高频词
+98,Clear,清除,PLC / HMI 高频词
+99,Click,点击,PLC / HMI 高频词
+100,Client,客户端,PLC / HMI 高频词
+101,Close,关闭,PLC / HMI 高频词
+102,Code,代码,PLC / HMI 高频词
+103,Collection,采集,PLC / HMI 高频词
+104,Color,颜色,PLC / HMI 高频词
+105,Com,公共端,PLC / HMI 高频词
+106,Command,命令,PLC / HMI 高频词
+107,Communication,通信 / 通讯,PLC / HMI 高频词
+108,Compensation,补偿,PLC / HMI 高频词
+109,Complete,完成,PLC / HMI 高频词
+110,Condition,条件,PLC / HMI 高频词
+111,Container,容器,PLC / HMI 高频词
+112,Conveyor,传送带,PLC / HMI 高频词
+113,Copy,复制 / 赋值（编程语境）,PLC / HMI 高频词
+114,Cos,余弦,PLC / HMI 高频词
+115,Count,计数,PLC / HMI 高频词
+116,Create,创建,PLC / HMI 高频词
+117,Cut,切割,PLC / HMI 高频词
+118,CW,顺时针,PLC / HMI 高频词
+119,Cycle,周期,PLC / HMI 高频词
+120,Data,数据,PLC / HMI 高频词
+121,Date,日期,PLC / HMI 高频词
+122,Day,日,PLC / HMI 高频词
+123,Dec,减速度 / 减少（按语境）,PLC / HMI 高频词
+124,Decrease,减少,PLC / HMI 高频词
+125,Default,默认,PLC / HMI 高频词
+126,Delete,删除,PLC / HMI 高频词
+127,Diagram,图纸 / 图表,PLC / HMI 高频词
+128,Digital,数字量,PLC / HMI 高频词
+129,Direction,方向,PLC / HMI 高频词
+130,Disable,禁用,PLC / HMI 高频词
+131,Display,显示 / 显示器,PLC / HMI 高频词
+132,Distance,距离,PLC / HMI 高频词
+133,Distributed,分布式,PLC / HMI 高频词
+134,DIV,除,PLC / HMI 高频词
+135,Done,完成,PLC / HMI 高频词
+136,Double,双,PLC / HMI 高频词
+137,Double Integer,双精度整数,PLC / HMI 高频词
+138,DownPage,下一页,PLC / HMI 高频词
+139,Drill,钻孔,PLC / HMI 高频词
+140,Dynamic,动态,PLC / HMI 高频词
+141,Else,否则,PLC / HMI 高频词
+142,Emergency,急停,PLC / HMI 高频词
+143,Empty,空,PLC / HMI 高频词
+144,Enable,使能,PLC / HMI 高频词
+145,End,结束,PLC / HMI 高频词
+146,ENUM,枚举,PLC / HMI 高频词
+147,Erase,删除,PLC / HMI 高频词
+148,Ethernet,以太网,PLC / HMI 高频词
+149,Execute,执行 / 触发,PLC / HMI 高频词
+150,Exit,退出,PLC / HMI 高频词
+151,Expert,专家,PLC / HMI 高频词
+152,Extend,扩展,PLC / HMI 高频词
+153,Fall,下降,PLC / HMI 高频词
+154,Falling,下降（的）,PLC / HMI 高频词
+155,False,假,PLC / HMI 高频词
+156,Fan,风扇,PLC / HMI 高频词
+157,File,文件,PLC / HMI 高频词
+158,Find,查找,PLC / HMI 高频词
+159,Finish,完成,PLC / HMI 高频词
+160,Fixture,夹具,PLC / HMI 高频词
+161,Flag,标志,PLC / HMI 高频词
+162,flow,流程 / 流量（按语境）,PLC / HMI 高频词
+163,Focus,焦点,PLC / HMI 高频词
+164,For,循环（for 语句）,PLC / HMI 高频词
+165,Forward,正转 / 前进（按语境）,PLC / HMI 高频词
+166,FWD,正转,PLC / HMI 高频词
+167,Gear,齿轮,PLC / HMI 高频词
+168,Global,全局,PLC / HMI 高频词
+169,Grating,光栅,PLC / HMI 高频词
+170,Green,绿色,PLC / HMI 高频词
+171,Group,组,PLC / HMI 高频词
+172,Hardware,硬件,PLC / HMI 高频词
+173,Height,高度,PLC / HMI 高频词
+174,Home,原点 / 原点回归,PLC / HMI 高频词
+175,Hour,小时,PLC / HMI 高频词
+176,Hydraulic pressure,液压,PLC / HMI 高频词
+177,If,如果,PLC / HMI 高频词
+178,Image,图形,PLC / HMI 高频词
+179,In-position (INP),到位信号 / 定位完成信号,PLC / HMI 高频词
+180,Index,索引,PLC / HMI 高频词
+181,Information,信息,PLC / HMI 高频词
+182,Initialize,初始化,PLC / HMI 高频词
+183,Input,输入,PLC / HMI 高频词
+184,Ins,增量（increment 缩写）,PLC / HMI 高频词
+185,Insert,插入,PLC / HMI 高频词
+186,Instance,实例,PLC / HMI 高频词
+187,Integer,整数,PLC / HMI 高频词
+188,Interlocking,联锁 / 互锁,PLC / HMI 高频词
+189,Invert,反转 / 取反（按语境）,PLC / HMI 高频词
+190,Jerk,加加速度,PLC / HMI 高频词
+191,Jog,点动 / 寸动,PLC / HMI 高频词
+192,Jump,跳转,PLC / HMI 高频词
+193,Laser,激光,PLC / HMI 高频词
+194,Last,上一个 / 最后,PLC / HMI 高频词
+195,left,左,PLC / HMI 高频词
+196,Level,等级,PLC / HMI 高频词
+197,Library,库,PLC / HMI 高频词
+198,Lift,抬升,PLC / HMI 高频词
+199,light,指示灯 / 灯光,PLC / HMI 高频词
+200,Limit,限位 / 极限（按语境）,PLC / HMI 高频词
+201,limits of authority,权限,PLC / HMI 高频词
+202,Line,线 / 直线（按语境）,PLC / HMI 高频词
+203,Load,装载 / 加载,PLC / HMI 高频词
+204,Local,本地,PLC / HMI 高频词
+205,Log,日志,PLC / HMI 高频词
+206,Logic,逻辑,PLC / HMI 高频词
+207,Login,登录,PLC / HMI 高频词
+208,Machine,机器,PLC / HMI 高频词
+209,Main,主要,PLC / HMI 高频词
+210,Master,主站,PLC / HMI 高频词
+211,Math,数学,PLC / HMI 高频词
+212,MAX,最大,PLC / HMI 高频词
+213,Menu,菜单,PLC / HMI 高频词
+214,Message,消息,PLC / HMI 高频词
+215,Method,方法,PLC / HMI 高频词
+216,MIN,最小,PLC / HMI 高频词
+217,Minute,分,PLC / HMI 高频词
+218,Mode,模式,PLC / HMI 高频词
+219,Model,型号 / 模型,PLC / HMI 高频词
+220,Month,月,PLC / HMI 高频词
+221,Move,移动,PLC / HMI 高频词
+222,MUL,乘,PLC / HMI 高频词
+223,Name,名字,PLC / HMI 高频词
+224,Next,下一个,PLC / HMI 高频词
+225,Normal,正常 / 标准,PLC / HMI 高频词
+226,Null,空 / 空值,PLC / HMI 高频词
+227,Number,数字,PLC / HMI 高频词
+228,Object,对象,PLC / HMI 高频词
+229,Open,打开,PLC / HMI 高频词
+230,Operate,操作,PLC / HMI 高频词
+231,Origin,原点,PLC / HMI 高频词
+232,Output,输出,PLC / HMI 高频词
+233,Password,密码,PLC / HMI 高频词
+234,Path,路径,PLC / HMI 高频词
+235,Pause,暂停,PLC / HMI 高频词
+236,Pixel,像素,PLC / HMI 高频词
+237,Point,点,PLC / HMI 高频词
+238,Pointer,指针,PLC / HMI 高频词
+239,Port,端口,PLC / HMI 高频词
+240,Position,位置,PLC / HMI 高频词
+241,Power,电源 / 功率,PLC / HMI 高频词
+242,Private,私有的,PLC / HMI 高频词
+243,Process,过程 / 处理（计算机中也指进程）,PLC / HMI 高频词
+244,Project,项目,PLC / HMI 高频词
+245,Protect,保护,PLC / HMI 高频词
+246,Public,公共的,PLC / HMI 高频词
+247,Pulse,脉冲,PLC / HMI 高频词
+248,Push,推,PLC / HMI 高频词
+249,Query,查询 / 请求,PLC / HMI 高频词
+250,Raise,上升,PLC / HMI 高频词
+251,Random,随机,PLC / HMI 高频词
+252,Read,读,PLC / HMI 高频词
+253,Ready,就绪 / 准备好,PLC / HMI 高频词
+254,Receive,接受,PLC / HMI 高频词
+255,Red,红色,PLC / HMI 高频词
+256,Relative,相对,PLC / HMI 高频词
+257,Report,上报,PLC / HMI 高频词
+258,Request,请求,PLC / HMI 高频词
+259,Reset,复位 / 重置,PLC / HMI 高频词
+260,Response,响应,PLC / HMI 高频词
+261,Result,结果,PLC / HMI 高频词
+262,Return,返回,PLC / HMI 高频词
+263,REV,反转,PLC / HMI 高频词
+264,Right,右,PLC / HMI 高频词
+265,Roll,滚筒,PLC / HMI 高频词
+266,Rotate,旋转,PLC / HMI 高频词
+267,Run,运行,PLC / HMI 高频词
+268,Safety,安全,PLC / HMI 高频词
+269,Save,保存,PLC / HMI 高频词
+270,Scale,比例 / 缩放（按语境）,PLC / HMI 高频词
+271,Scan,扫描,PLC / HMI 高频词
+272,Second,秒,PLC / HMI 高频词
+273,Select,选择,PLC / HMI 高频词
+274,Semi-Auto,半自动,PLC / HMI 高频词
+275,Send,发送,PLC / HMI 高频词
+276,Serial port,串口,PLC / HMI 高频词
+277,Server,服务器,PLC / HMI 高频词
+278,Servo,伺服,PLC / HMI 高频词
+279,Servo On,伺服使能,PLC / HMI 高频词
+280,Set,设置 / 置位（按语境）,PLC / HMI 高频词
+281,Show,显示,PLC / HMI 高频词
+282,Sign,符号 / 标记（表示方向时用 direction）,PLC / HMI 高频词
+283,Signal,信号,PLC / HMI 高频词
+284,Simulation,仿真,PLC / HMI 高频词
+285,Sin,正弦,PLC / HMI 高频词
+286,Single,单,PLC / HMI 高频词
+287,SINT,有符号整数,PLC / HMI 高频词
+288,Slave,从站,PLC / HMI 高频词
+289,Sleep,休眠,PLC / HMI 高频词
+290,Socket,套接字,PLC / HMI 高频词
+291,Solution,解决方案 / 解,PLC / HMI 高频词
+292,Speed,速度,PLC / HMI 高频词
+293,SSCNET,三菱伺服光纤总线,PLC / HMI 高频词
+294,Start,开始,PLC / HMI 高频词
+295,Static,静态,PLC / HMI 高频词
+296,Station,站,PLC / HMI 高频词
+297,Step,步进 / 步,PLC / HMI 高频词
+298,Stop,停止,PLC / HMI 高频词
+299,Stress,应力 / 压力,PLC / HMI 高频词
+300,Structure,结构体,PLC / HMI 高频词
+301,SUB,减,PLC / HMI 高频词
+302,Sum,总和,PLC / HMI 高频词
+303,Synchronization (Syn),同步,PLC / HMI 高频词
+304,Synchronous,同步,PLC / HMI 高频词
+305,Tag,标签,PLC / HMI 高频词
+306,Tan,正切,PLC / HMI 高频词
+307,Target,目标,PLC / HMI 高频词
+308,Task,任务,PLC / HMI 高频词
+309,Temp,临时 / 温度（按语境）,PLC / HMI 高频词
+310,Temperature,温度,PLC / HMI 高频词
+311,Tension,张力,PLC / HMI 高频词
+312,Test,测试,PLC / HMI 高频词
+313,Text,文本,PLC / HMI 高频词
+314,Thread,线程,PLC / HMI 高频词
+315,Throw,抛出,PLC / HMI 高频词
+316,Time,时间,PLC / HMI 高频词
+317,title,标题,PLC / HMI 高频词
+318,Top,顶层 / 顶部,PLC / HMI 高频词
+319,Torque,转矩 / 扭矩,PLC / HMI 高频词
+320,Transport,搬运,PLC / HMI 高频词
+321,Trigger,触发,PLC / HMI 高频词
+322,True,真,PLC / HMI 高频词
+323,Type,类型,PLC / HMI 高频词
+324,UINT,无符号整数,PLC / HMI 高频词
+325,Unit,单元,PLC / HMI 高频词
+326,Update,更新,PLC / HMI 高频词
+327,UpPage,上一页,PLC / HMI 高频词
+328,Use,使用,PLC / HMI 高频词
+329,User,用户 / 用户名,PLC / HMI 高频词
+330,Value,数值,PLC / HMI 高频词
+331,valve,阀,PLC / HMI 高频词
+332,Velocity,速度,PLC / HMI 高频词
+333,Version,版本,PLC / HMI 高频词
+334,View,视图 / 界面,PLC / HMI 高频词
+335,Virtual,虚拟,PLC / HMI 高频词
+336,Vision,视觉（机器视觉）,PLC / HMI 高频词
+337,Void,方法,PLC / HMI 高频词
+338,Wafer,晶圆,PLC / HMI 高频词
+339,Wait,等待,PLC / HMI 高频词
+340,Week,周,PLC / HMI 高频词
+341,Weight,重量,PLC / HMI 高频词
+342,While,当…时（循环）,PLC / HMI 高频词
+343,White,白色,PLC / HMI 高频词
+344,Width,宽度,PLC / HMI 高频词
+345,Write,写,PLC / HMI 高频词
+346,Yellow,黄色,PLC / HMI 高频词
+347,AI (Analog Input),模拟量输入,PLC 可编程逻辑控制器
+348,AO (Analog Output),模拟量输出,PLC 可编程逻辑控制器
+349,Array,数组,PLC 可编程逻辑控制器
+350,Backplane / Base Unit,背板/基板,PLC 可编程逻辑控制器
+351,Beckhoff TwinCAT,倍福TwinCAT,PLC 可编程逻辑控制器
+352,Bit,位,PLC 可编程逻辑控制器
+353,BOOL,布尔型,PLC 可编程逻辑控制器
+354,Byte,字节,PLC 可编程逻辑控制器
+355,CODESYS,CODESYS 平台,PLC 可编程逻辑控制器
+356,Coil / Output,线圈/输出,PLC 可编程逻辑控制器
+357,Communication Port,通信端口,PLC 可编程逻辑控制器
+358,Compare Instruction,比较指令,PLC 可编程逻辑控制器
+359,ControlLogix / CompactLogix,罗克韦尔PLC 系列,PLC 可编程逻辑控制器
+360,Counter,计数器,PLC 可编程逻辑控制器
+361,CPU (Central Processing Unit),中央处理单元,PLC 可编程逻辑控制器
+362,Cross Reference,交叉引用,PLC 可编程逻辑控制器
+363,CTD (Count Down),减计数器,PLC 可编程逻辑控制器
+364,CTU (Count Up),加计数器,PLC 可编程逻辑控制器
+365,CTUD (Count Up/Down),加减计数器,PLC 可编程逻辑控制器
+366,Data Block (DB),数据块,PLC 可编程逻辑控制器
+367,Data Register,数据寄存器,PLC 可编程逻辑控制器
+368,DI (Digital Input),数字量输入,PLC 可编程逻辑控制器
+369,DO (Digital Output),数字量输出,PLC 可编程逻辑控制器
+370,Double Word,双字,PLC 可编程逻辑控制器
+371,Download,下载,PLC 可编程逻辑控制器
+372,EcoStruxure,施耐德EcoStruxure 架构,PLC 可编程逻辑控制器
+373,EEPROM,电可擦可编程只读存储器,PLC 可编程逻辑控制器
+374,Falling Edge,下降沿,PLC 可编程逻辑控制器
+375,Firmware,固件,PLC 可编程逻辑控制器
+376,Flash Memory,闪存,PLC 可编程逻辑控制器
+377,Forcing,强制,PLC 可编程逻辑控制器
+378,Function (FC),函数（FC）/ 功能,PLC 可编程逻辑控制器
+379,Function Block (FB),功能块,PLC 可编程逻辑控制器
+380,Function Block Diagram (FBD),功能块图,PLC 可编程逻辑控制器
+381,GX Works,三菱编程软件,PLC 可编程逻辑控制器
+382,Hot Standby,热备,PLC 可编程逻辑控制器
+383,I/O Module (Input/Output Module),输入/输出模块,PLC 可编程逻辑控制器
+384,IEC 61131-3,IEC 61131-3 标准,PLC 可编程逻辑控制器
+385,Instruction List (IL),指令表,PLC 可编程逻辑控制器
+386,INT (Integer),整型,PLC 可编程逻辑控制器
+387,Interrupt,中断,PLC 可编程逻辑控制器
+388,Interrupt Service Routine,中断服务程序,PLC 可编程逻辑控制器
+389,Jump Instruction,跳转指令,PLC 可编程逻辑控制器
+390,Ladder Diagram (LAD / LD),梯形图,PLC 可编程逻辑控制器
+391,Latch,锁存,PLC 可编程逻辑控制器
+392,Math Instruction,算术指令,PLC 可编程逻辑控制器
+393,Memory,存储器,PLC 可编程逻辑控制器
+394,Mitsubishi MELSEC,三菱MELSEC 系列,PLC 可编程逻辑控制器
+395,Move Instruction,传送指令,PLC 可编程逻辑控制器
+396,NC Contact (Normally Closed),常闭触点,PLC 可编程逻辑控制器
+397,NO Contact (Normally Open),常开触点,PLC 可编程逻辑控制器
+398,Omron SYSMAC,欧姆龙SYSMAC,PLC 可编程逻辑控制器
+399,Online Monitoring,在线监控,PLC 可编程逻辑控制器
+400,OPC UA Server/Client,OPC UA 服务器/客户端,PLC 可编程逻辑控制器
+401,Operating Mode Switch,运行模式开关,PLC 可编程逻辑控制器
+402,Organization Block (OB),组织块,PLC 可编程逻辑控制器
+403,PLC (Programmable Logic Controller),可编程逻辑控制器,PLC 可编程逻辑控制器
+404,Power Supply Module,电源模块,PLC 可编程逻辑控制器
+405,PROGRAM Mode,编程模式,PLC 可编程逻辑控制器
+406,Programming Interface,编程接口,PLC 可编程逻辑控制器
+407,Rack,机架,PLC 可编程逻辑控制器
+408,RAM (Random Access Memory),随机存取存储器,PLC 可编程逻辑控制器
+409,REAL / FLOAT,实型/浮点型,PLC 可编程逻辑控制器
+410,Redundancy,冗余,PLC 可编程逻辑控制器
+411,Rising Edge,上升沿,PLC 可编程逻辑控制器
+412,Rockwell / Allen-Bradley,罗克韦尔/艾伦-布拉德利,PLC 可编程逻辑控制器
+413,ROM (Read-Only Memory),只读存储器,PLC 可编程逻辑控制器
+414,RSLogix / Studio 5000,罗克韦尔编程软件,PLC 可编程逻辑控制器
+415,RUN Mode,运行模式,PLC 可编程逻辑控制器
+416,S7-1200 / S7-1500,西门子S7 系列PLC,PLC 可编程逻辑控制器
+417,Scan Cycle,扫描周期,PLC 可编程逻辑控制器
+418,Scan Time,扫描时间,PLC 可编程逻辑控制器
+419,Schneider Modicon,施耐德Modicon,PLC 可编程逻辑控制器
+420,Sequential Function Chart (SFC),顺序功能图,PLC 可编程逻辑控制器
+421,Set / Reset (SR),置位/复位,PLC 可编程逻辑控制器
+422,Siemens SIMATIC,西门子SIMATIC,PLC 可编程逻辑控制器
+423,Slot,插槽,PLC 可编程逻辑控制器
+424,Status Indicator / LED,状态指示灯,PLC 可编程逻辑控制器
+425,STEP 7,STEP 7 编程软件,PLC 可编程逻辑控制器
+426,STOP Mode,停止模式,PLC 可编程逻辑控制器
+427,STRING,字符串型,PLC 可编程逻辑控制器
+428,Structured Text (ST),结构化文本,PLC 可编程逻辑控制器
+429,Subroutine,子程序,PLC 可编程逻辑控制器
+430,TIA Portal (Totally Integrated Automation),TIA 博途全集成自动化,PLC 可编程逻辑控制器
+431,Timer,定时器,PLC 可编程逻辑控制器
+432,TOF (Timer OFF Delay),断开延时定时器,PLC 可编程逻辑控制器
+433,TON (Timer ON Delay),接通延时定时器,PLC 可编程逻辑控制器
+434,TP (Timer Pulse),脉冲定时器,PLC 可编程逻辑控制器
+435,Upload,上传,PLC 可编程逻辑控制器
+436,Watchdog Timer,看门狗定时器,PLC 可编程逻辑控制器
+437,Word,字 / 字长（数据单位）,PLC 可编程逻辑控制器
+438,actuating signal,驱动信号,控制理论
+439,adaptive control,自适应控制,控制理论
+440,anti-integral windup,抗积分饱和,控制理论
+441,asymptotic stability,渐近稳定,控制理论
+442,auto-tuning,自整定,控制理论
+443,bandwidth,带宽,控制理论
+444,bang-bang control,开关控制/砰-砰控制,控制理论
+445,Bode diagram / Bode plot,伯德图,控制理论
+446,cascade control,串级控制,控制理论
+447,characteristic equation,特征方程,控制理论
+448,closed-loop control,闭环控制,控制理论
+449,Cohen-Coon method,Cohen-Coon 整定法,控制理论
+450,compensator,补偿器,控制理论
+451,continuous-time system,连续时间系统,控制理论
+452,control action,控制作用,控制理论
+453,control loop,控制回路,控制理论
+454,controllability,能控性,控制理论
+455,controlled variable (CV),被控变量,控制理论
+456,controller,控制器,控制理论
+457,critical stability,临界稳定,控制理论
+458,crossover frequency,穿越频率/交越频率,控制理论
+459,cutoff frequency,截止频率,控制理论
+460,damped oscillation,阻尼振荡,控制理论
+461,damping ratio,阻尼比,控制理论
+462,decentralized control,分散控制,控制理论
+463,decoupling,解耦,控制理论
+464,derivative control (D),微分控制,控制理论
+465,derivative gain (Kd),微分增益,控制理论
+466,derivative time (Td),微分时间,控制理论
+467,describing function,描述函数,控制理论
+468,deviation / error signal,偏差/误差信号,控制理论
+469,difference equation,差分方程,控制理论
+470,differential equation,微分方程,控制理论
+471,discrete-time system,离散时间系统,控制理论
+472,distributed control,分布式控制,控制理论
+473,disturbance,扰动/干扰,控制理论
+474,disturbance variable,干扰变量,控制理论
+475,eigenvalue,特征值,控制理论
+476,feedback,反馈,控制理论
+477,feedforward,前馈,控制理论
+478,first-order system,一阶系统,控制理论
+479,frequency response,频率响应,控制理论
+480,fuzzy control,模糊控制,控制理论
+481,gain margin,增益裕度,控制理论
+482,higher-order system,高阶系统,控制理论
+483,impulse response,脉冲响应,控制理论
+484,input variable,输入变量,控制理论
+485,integral control (I),积分控制,控制理论
+486,integral gain (Ki),积分增益,控制理论
+487,integral time (Ti),积分时间,控制理论
+488,integral windup,积分饱和,控制理论
+489,intelligent control,智能控制,控制理论
+490,Kalman filter,卡尔曼滤波器,控制理论
+491,lag compensator,滞后补偿,控制理论
+492,lead compensator,超前补偿,控制理论
+493,lead-lag compensator,超前-滞后补偿,控制理论
+494,linear system,线性系统,控制理论
+495,LQR (Linear Quadratic Regulator),线性二次型调节器,控制理论
+496,Lyapunov stability,李雅普诺夫稳定,控制理论
+497,manipulated variable (MV),操纵变量/控制量,控制理论
+498,mathematical model,数学模型,控制理论
+499,MIMO (Multiple Input Multiple Output),多输入多输出,控制理论
+500,natural frequency,自然频率/固有频率,控制理论
+501,negative feedback,负反馈,控制理论
+502,Nichols chart,尼科尔斯图,控制理论
+503,nonlinear system,非线性系统,控制理论
+504,Nyquist criterion,奈奎斯特判据,控制理论
+505,Nyquist plot,奈奎斯特图,控制理论
+506,observability,能观性,控制理论
+507,observer,观测器,控制理论
+508,open-loop control,开环控制,控制理论
+509,optimal control,最优控制,控制理论
+510,order of system,系统阶次,控制理论
+511,output variable,输出变量,控制理论
+512,override control,超驰控制,控制理论
+513,overshoot,超调量,控制理论
+514,phase margin,相位裕度,控制理论
+515,PID (Proportional-Integral-Derivative),比例-积分-微分控制,控制理论
+516,PID tuning,PID 整定,控制理论
+517,plant / process,被控对象,控制理论
+518,pole,极点,控制理论
+519,pole placement,极点配置,控制理论
+520,positive feedback,正反馈,控制理论
+521,predictive control,预测控制,控制理论
+522,process value (PV),过程值/实际值,控制理论
+523,proportional band,比例带,控制理论
+524,proportional control (P),比例控制,控制理论
+525,proportional gain (Kp),比例增益,控制理论
+526,ramp response,斜坡响应,控制理论
+527,ratio control,比值控制,控制理论
+528,reference input,参考输入,控制理论
+529,rise time,上升时间,控制理论
+530,robust control,鲁棒控制,控制理论
+531,root locus,根轨迹,控制理论
+532,sampled-data system,采样数据系统,控制理论
+533,second-order system,二阶系统,控制理论
+534,selective control,选择性控制,控制理论
+535,sequential control,顺序控制,控制理论
+536,setpoint (SP),设定值/给定值,控制理论
+537,settling time,调节时间/稳定时间,控制理论
+538,single-loop control,单回路控制,控制理论
+539,SISO (Single Input Single Output),单输入单输出,控制理论
+540,split-range control,分程控制,控制理论
+541,state equation,状态方程,控制理论
+542,state observer,状态观测器,控制理论
+543,state space,状态空间,控制理论
+544,state space model,状态空间模型,控制理论
+545,state variable,状态变量,控制理论
+546,steady-state error,稳态误差,控制理论
+547,steady-state response,稳态响应,控制理论
+548,step response,阶跃响应,控制理论
+549,supervisory control,监督控制,控制理论
+550,time constant,时间常数,控制理论
+551,time-invariant system,时不变系统,控制理论
+552,time-varying system,时变系统,控制理论
+553,transfer function,传递函数,控制理论
+554,transient response,暂态响应/瞬态响应,控制理论
+555,trial-and-error tuning,试凑法整定,控制理论
+556,zero,零点,控制理论
+557,Ziegler-Nichols method,Ziegler-Nichols 整定法,控制理论
+558,0-10V,0-10V 电压信号,传感器与检测技术
+559,4-20mA,4-20mA 标准信号,传感器与检测技术
+560,A/D conversion (Analog-to-Digital),模数转换,传感器与检测技术
+561,absolute encoder,绝对式编码器,传感器与检测技术
+562,absolute pressure,绝对压力,传感器与检测技术
+563,acceleration sensor / accelerometer,加速度传感器,传感器与检测技术
+564,amplification,放大,传感器与检测技术
+565,barcode reader,条形码阅读器,传感器与检测技术
+566,bellows pressure gauge,波纹管压力表,传感器与检测技术
+567,bimetallic thermometer,双金属温度计,传感器与检测技术
+568,Bourdon tube,波登管,传感器与检测技术
+569,capacitance level sensor,电容式液位计,传感器与检测技术
+570,capacitive pressure sensor,电容式压力传感器,传感器与检测技术
+571,capacitive proximity sensor,电容式接近传感器,传感器与检测技术
+572,cold junction compensation,冷端补偿,传感器与检测技术
+573,color sensor,颜色传感器,传感器与检测技术
+574,conductivity sensor,电导率传感器,传感器与检测技术
+575,Coriolis mass flowmeter,科里奥利质量流量计,传感器与检测技术
+576,D/A conversion (Digital-to-Analog),数模转换,传感器与检测技术
+577,detector,检测器/检出器,传感器与检测技术
+578,diaphragm pressure gauge,膜片压力表,传感器与检测技术
+579,differential pressure flowmeter,差压式流量计,传感器与检测技术
+580,differential pressure level meter,差压液位计,传感器与检测技术
+581,differential pressure transmitter,差压变送器,传感器与检测技术
+582,displacement sensor,位移传感器,传感器与检测技术
+583,dissolved oxygen sensor,溶解氧传感器,传感器与检测技术
+584,electromagnetic flowmeter,电磁流量计,传感器与检测技术
+585,encoder,编码器,传感器与检测技术
+586,excitation,激励,传感器与检测技术
+587,fiber optic sensor,光纤传感器,传感器与检测技术
+588,filled-system thermometer,充液式温度计,传感器与检测技术
+589,filtering,滤波,传感器与检测技术
+590,float level switch,浮球液位开关,传感器与检测技术
+591,flow sensor / flowmeter,流量传感器/流量计,传感器与检测技术
+592,gas sensor,气体传感器,传感器与检测技术
+593,gauge pressure,表压力,传感器与检测技术
+594,guided wave radar,导波雷达,传感器与检测技术
+595,gyroscope,陀螺仪,传感器与检测技术
+596,Hall effect sensor,霍尔效应传感器,传感器与检测技术
+597,HART protocol,HART 协议,传感器与检测技术
+598,humidity sensor,湿度传感器,传感器与检测技术
+599,hydrostatic level sensor,静压式液位计,传感器与检测技术
+600,IMU (Inertial Measurement Unit),惯性测量单元,传感器与检测技术
+601,incremental encoder,增量式编码器,传感器与检测技术
+602,inductive proximity sensor,电感式接近传感器,传感器与检测技术
+603,infrared thermometer,红外测温仪,传感器与检测技术
+604,laser distance sensor,激光测距传感器,传感器与检测技术
+605,level sensor,液位/物位传感器,传感器与检测技术
+606,level transmitter,液位变送器,传感器与检测技术
+607,limit switch,限位开关,传感器与检测技术
+608,load cell,称重传感器/力传感器,传感器与检测技术
+609,LVDT (Linear Variable Differential Transformer),线性可变差动变压器,传感器与检测技术
+610,magnetic level gauge,磁翻板液位计,传感器与检测技术
+611,magnetostrictive sensor,磁致伸缩传感器,传感器与检测技术
+612,manometer,压力计,传感器与检测技术
+613,measuring element,测量元件,传感器与检测技术
+614,MEMS (Micro-Electro-Mechanical System),微机电系统传感器,传感器与检测技术
+615,NTC (Negative Temperature Coefficient),负温度系数热敏电阻,传感器与检测技术
+616,nuclear level gauge,核辐射料位计,传感器与检测技术
+617,orifice plate,孔板,传感器与检测技术
+618,output signal,输出信号,传感器与检测技术
+619,pH sensor,pH 传感器,传感器与检测技术
+620,photoelectric sensor,光电传感器,传感器与检测技术
+621,piezoelectric sensor,压电式传感器,传感器与检测技术
+622,piezoresistive sensor,压阻式传感器,传感器与检测技术
+623,position sensor,位置传感器,传感器与检测技术
+624,positive displacement flowmeter,容积式流量计,传感器与检测技术
+625,potentiometer,电位器,传感器与检测技术
+626,pressure sensor,压力传感器,传感器与检测技术
+627,pressure transmitter,压力变送器,传感器与检测技术
+628,probe,探头,传感器与检测技术
+629,proximity switch / proximity sensor,接近开关/接近传感器,传感器与检测技术
+630,Pt100,Pt100 铂热电阻,传感器与检测技术
+631,PTC (Positive Temperature Coefficient),正温度系数热敏电阻,传感器与检测技术
+632,radar level sensor,雷达液位计,传感器与检测技术
+633,reed switch,干簧管/磁簧开关,传感器与检测技术
+634,resolver,旋转变压器,传感器与检测技术
+635,RFID reader,RFID 阅读器,传感器与检测技术
+636,rotameter / variable area flowmeter,转子流量计,传感器与检测技术
+637,RTD (Resistance Temperature Detector),电阻温度检测器/热电阻,传感器与检测技术
+638,sampling rate,采样率,传感器与检测技术
+639,self-diagnosis,自诊断,传感器与检测技术
+640,sensing element,敏感元件,传感器与检测技术
+641,sensor,传感器,传感器与检测技术
+642,signal conditioning,信号调理,传感器与检测技术
+643,smart sensor,智能传感器,传感器与检测技术
+644,sound sensor / microphone,声音传感器/麦克风,传感器与检测技术
+645,speed sensor,速度传感器,传感器与检测技术
+646,strain gauge,应变片,传感器与检测技术
+647,tachometer,转速计,传感器与检测技术
+648,temperature sensor,温度传感器,传感器与检测技术
+649,temperature transmitter,温度变送器,传感器与检测技术
+650,thermal imager,热成像仪,传感器与检测技术
+651,thermal mass flowmeter,热式质量流量计,传感器与检测技术
+652,thermistor,热敏电阻,传感器与检测技术
+653,thermocouple (TC),热电偶,传感器与检测技术
+654,torque sensor,扭矩传感器,传感器与检测技术
+655,transducer,传感器/变换器,传感器与检测技术
+656,transmitter,变送器,传感器与检测技术
+657,turbidity sensor,浊度传感器,传感器与检测技术
+658,turbine flowmeter,涡轮流量计,传感器与检测技术
+659,ultrasonic flowmeter,超声波流量计,传感器与检测技术
+660,ultrasonic level sensor,超声波液位计,传感器与检测技术
+661,ultrasonic sensor,超声波传感器,传感器与检测技术
+662,vacuum pressure,真空压力,传感器与检测技术
+663,Venturi tube,文丘里管,传感器与检测技术
+664,vibrating fork level switch,音叉液位开关,传感器与检测技术
+665,vibration sensor,振动传感器,传感器与检测技术
+666,vision sensor / camera,视觉传感器/摄像头,传感器与检测技术
+667,vortex flowmeter,涡街流量计,传感器与检测技术
+668,wireless sensor,无线传感器,传感器与检测技术
+669,WSN (Wireless Sensor Network),无线传感器网络,传感器与检测技术
+670,action speed,动作速度,执行器与驱动系统
+671,actuator,执行器/执行机构,执行器与驱动系统
+672,ball screw,滚珠丝杆,执行器与驱动系统
+673,ball valve,球阀,执行器与驱动系统
+674,bearing,轴承,执行器与驱动系统
+675,belt drive,皮带传动,执行器与驱动系统
+676,butterfly valve,蝶阀,执行器与驱动系统
+677,control valve,控制阀/调节阀,执行器与驱动系统
+678,control valve positioner,阀门定位器,执行器与驱动系统
+679,coupling,联轴器,执行器与驱动系统
+680,cylinder,气缸,执行器与驱动系统
+681,diaphragm valve,隔膜阀,执行器与驱动系统
+682,double-acting cylinder,双作用气缸,执行器与驱动系统
+683,duty cycle,工作周期/占空比,执行器与驱动系统
+684,electric actuator,电动执行器,执行器与驱动系统
+685,electric motor,电动机,执行器与驱动系统
+686,explosion-proof,防爆,执行器与驱动系统
+687,gate valve,闸阀,执行器与驱动系统
+688,gearbox,减速机/齿轮箱,执行器与驱动系统
+689,globe valve,截止阀,执行器与驱动系统
+690,hydraulic actuator,液压执行器,执行器与驱动系统
+691,hydraulic cylinder,液压缸,执行器与驱动系统
+692,I/P converter (Current to Pneumatic),电气转换器,执行器与驱动系统
+693,intrinsically safe,本质安全,执行器与驱动系统
+694,IP rating (Ingress Protection),防护等级（如IP65/IP67）,执行器与驱动系统
+695,lead screw,丝杆,执行器与驱动系统
+696,linear actuator,直线执行器,执行器与驱动系统
+697,output force,输出力,执行器与驱动系统
+698,output torque,输出力矩,执行器与驱动系统
+699,pneumatic actuator,气动执行器,执行器与驱动系统
+700,pneumatic cylinder,气动气缸,执行器与驱动系统
+701,proportional valve,比例阀,执行器与驱动系统
+702,response time,响应时间,执行器与驱动系统
+703,rodless cylinder,无杆气缸,执行器与驱动系统
+704,rotary actuator,旋转执行器,执行器与驱动系统
+705,self-operated control valve,自力式调节阀,执行器与驱动系统
+706,servo valve,伺服阀,执行器与驱动系统
+707,single-acting cylinder,单作用气缸,执行器与驱动系统
+708,solenoid valve,电磁阀,执行器与驱动系统
+709,stroke,行程,执行器与驱动系统
+710,ABB 800xA,ABB 800xA,SCADA / DCS / HMI
+711,Access Level,访问级别,SCADA / DCS / HMI
+712,Alarm,报警,SCADA / DCS / HMI
+713,Alarm Acknowledge,报警确认,SCADA / DCS / HMI
+714,Alarm List,报警列表,SCADA / DCS / HMI
+715,Alarm Log,报警记录,SCADA / DCS / HMI
+716,Application Station (AS),应用站,SCADA / DCS / HMI
+717,Audit Trail,审计追踪,SCADA / DCS / HMI
+718,Bar Graph,柱状图,SCADA / DCS / HMI
+719,Communication Network,通信网络,SCADA / DCS / HMI
+720,Control Bus,控制总线,SCADA / DCS / HMI
+721,Data Acquisition,数据采集,SCADA / DCS / HMI
+722,Data Grid,数据表格,SCADA / DCS / HMI
+723,Data Logging,数据记录,SCADA / DCS / HMI
+724,Database,数据库,SCADA / DCS / HMI
+725,DCS (Distributed Control System),分布式控制系统,SCADA / DCS / HMI
+726,Emerson DeltaV,艾默生DeltaV,SCADA / DCS / HMI
+727,Engineering Station (ES),工程师站,SCADA / DCS / HMI
+728,Event,事件,SCADA / DCS / HMI
+729,Event Log,事件记录,SCADA / DCS / HMI
+730,Faceplate,面板/弹窗,SCADA / DCS / HMI
+731,Failover,故障切换,SCADA / DCS / HMI
+732,FCS (Fieldbus Control System),现场总线控制系统,SCADA / DCS / HMI
+733,Field Control Station (FCS),现场控制站,SCADA / DCS / HMI
+734,Gauge,仪表盘,SCADA / DCS / HMI
+735,Graphic Display,图形显示,SCADA / DCS / HMI
+736,Historical Database,历史数据库,SCADA / DCS / HMI
+737,Historical Trend,历史趋势,SCADA / DCS / HMI
+738,History Station,历史站,SCADA / DCS / HMI
+739,HMI (Human Machine Interface),人机界面,SCADA / DCS / HMI
+740,HollySys MACS,和利时MACS,SCADA / DCS / HMI
+741,Honeywell Experion PKS,霍尼韦尔Experion PKS,SCADA / DCS / HMI
+742,Hot Swap,热插拔,SCADA / DCS / HMI
+743,I/O Bus,I/O 总线,SCADA / DCS / HMI
+744,Industrial PC (IPC),工业计算机,SCADA / DCS / HMI
+745,Master Station (MTU),主站/中心站,SCADA / DCS / HMI
+746,Multi-Language Support,多语言支持,SCADA / DCS / HMI
+747,Navigation,导航,SCADA / DCS / HMI
+748,OPC A&E (Alarms & Events),OPC 报警与事件,SCADA / DCS / HMI
+749,OPC DA (Data Access),OPC 数据访问,SCADA / DCS / HMI
+750,OPC HDA (Historical Data Access),OPC 历史数据访问,SCADA / DCS / HMI
+751,OPC Server,OPC 服务器,SCADA / DCS / HMI
+752,OPC UA (Unified Architecture),OPC 统一架构,SCADA / DCS / HMI
+753,Operator Station (OS),操作员站,SCADA / DCS / HMI
+754,Process Control Station,过程控制站,SCADA / DCS / HMI
+755,Real-Time Database,实时数据库,SCADA / DCS / HMI
+756,Real-Time Monitoring,实时监控,SCADA / DCS / HMI
+757,Real-Time Trend,实时趋势,SCADA / DCS / HMI
+758,Recipe,配方,SCADA / DCS / HMI
+759,Recipe Management,配方管理,SCADA / DCS / HMI
+760,Redundant Configuration,冗余配置,SCADA / DCS / HMI
+761,Redundant Controller,冗余控制器,SCADA / DCS / HMI
+762,Redundant Network,冗余网络,SCADA / DCS / HMI
+763,Redundant Power Supply,冗余电源,SCADA / DCS / HMI
+764,Remote Control,远程控制,SCADA / DCS / HMI
+765,Report Generation,报表生成,SCADA / DCS / HMI
+766,RTU (Remote Terminal Unit),远程终端单元,SCADA / DCS / HMI
+767,SCADA (Supervisory Control and Data Acquisition),监控与数据采集系统,SCADA / DCS / HMI
+768,SCADA Server,SCADA 服务器,SCADA / DCS / HMI
+769,Screen / Page,画面/页面,SCADA / DCS / HMI
+770,Script,脚本,SCADA / DCS / HMI
+771,Siemens PCS 7,西门子PCS 7,SCADA / DCS / HMI
+772,Slave Station,从站/子站,SCADA / DCS / HMI
+773,Supcon ECS,中控ECS,SCADA / DCS / HMI
+774,System Bus,系统总线,SCADA / DCS / HMI
+775,Tag / Variable Tag,标签/变量标签,SCADA / DCS / HMI
+776,Tag Database,标签数据库,SCADA / DCS / HMI
+777,Touch Panel / Touch Screen,触摸屏,SCADA / DCS / HMI
+778,Trend,趋势,SCADA / DCS / HMI
+779,Trend Curve,趋势曲线,SCADA / DCS / HMI
+780,User Management,用户管理,SCADA / DCS / HMI
+781,Widget,控件,SCADA / DCS / HMI
+782,Yokogawa CENTUM,横河CENTUM,SCADA / DCS / HMI
+783,AC motor,交流电机,电机与电力电子
+784,AC-AC converter / cycloconverter,交-交变频器,电机与电力电子
+785,AC-DC-AC converter,交-直-交变频器,电机与电力电子
+786,active power,有功功率,电机与电力电子
+787,apparent power,视在功率,电机与电力电子
+788,arc,电弧,电机与电力电子
+789,armature,电枢,电机与电力电子
+790,backup battery,备用电池,电机与电力电子
+791,battery,电池,电机与电力电子
+792,brush,电刷,电机与电力电子
+793,brushless DC motor (BLDC),无刷直流电机,电机与电力电子
+794,busbar,母线/汇流排,电机与电力电子
+795,cable,电缆,电机与电力电子
+796,cable tray,桥架,电机与电力电子
+797,capacitance,电容,电机与电力电子
+798,circuit breaker,断路器,电机与电力电子
+799,commutator,换向器,电机与电力电子
+800,conduit,线管,电机与电力电子
+801,contactor,接触器,电机与电力电子
+802,converter,变流器/转换器,电机与电力电子
+803,current,电流（界面中也常作“当前”）,电机与电力电子
+804,current transformer (CT),电流互感器,电机与电力电子
+805,DC link,直流母线,电机与电力电子
+806,DC motor,直流电机,电机与电力电子
+807,DC-AC converter,直-交逆变器,电机与电力电子
+808,DC-DC converter,直流-直流变换器,电机与电力电子
+809,delta connection,三角形连接,电机与电力电子
+810,dielectric strength,介电强度,电机与电力电子
+811,DIN rail,DIN 导轨,电机与电力电子
+812,DTC (Direct Torque Control),直接转矩控制,电机与电力电子
+813,dv/dt filter,dv/dt 滤波器,电机与电力电子
+814,dynamic braking,动态制动,电机与电力电子
+815,efficiency,效率,电机与电力电子
+816,EMC filter,电磁兼容滤波器,电机与电力电子
+817,encoder / resolver,编码器/旋变反馈,电机与电力电子
+818,field winding,励磁绕组,电机与电力电子
+819,FOC (Field Oriented Control),磁场定向控制,电机与电力电子
+820,four-quadrant operation,四象限运行,电机与电力电子
+821,frequency,频率,电机与电力电子
+822,frequency converter,变频器,电机与电力电子
+823,fuse,熔断器/保险丝,电机与电力电子
+824,GaN (Gallium Nitride),氮化镓器件,电机与电力电子
+825,generator,发电机,电机与电力电子
+826,ground / earth,接地,电机与电力电子
+827,GTO (Gate Turn-Off Thyristor),门极可关断晶闸管,电机与电力电子
+828,harmonic distortion (THD),谐波失真/总谐波畸变率,电机与电力电子
+829,IGBT (Insulated Gate Bipolar Transistor),绝缘栅双极型晶体管,电机与电力电子
+830,impedance,阻抗,电机与电力电子
+831,inductance,电感,电机与电力电子
+832,induction motor (asynchronous motor),感应电机/异步电机,电机与电力电子
+833,insulation,绝缘,电机与电力电子
+834,insulation class,绝缘等级,电机与电力电子
+835,inverter,逆变器,电机与电力电子
+836,line reactor,线路电抗器,电机与电力电子
+837,linear motor,直线电机,电机与电力电子
+838,MOSFET,金属氧化物半导体场效应管,电机与电力电子
+839,motor / electric motor,电机/电动机,电机与电力电子
+840,open circuit,开路,电机与电力电子
+841,overload relay / thermal relay,热继电器/过载继电器,电机与电力电子
+842,panel / cabinet / enclosure,电气柜 / 控制柜 / 配电柜,电机与电力电子
+843,permanent magnet motor,永磁电机,电机与电力电子
+844,phase,相位 / 相,电机与电力电子
+845,PMSM (Permanent Magnet Synchronous Motor),永磁同步电机,电机与电力电子
+846,potential transformer (PT) / voltage transformer (VT),电压互感器,电机与电力电子
+847,power electronics,电力电子,电机与电力电子
+848,power factor,功率因数,电机与电力电子
+849,power supply,电源,电机与电力电子
+850,PWM (Pulse Width Modulation),脉宽调制,电机与电力电子
+851,rated power,额定功率,电机与电力电子
+852,rated speed,额定转速,电机与电力电子
+853,rated torque,额定转矩,电机与电力电子
+854,reactance,电抗,电机与电力电子
+855,reactive power,无功功率,电机与电力电子
+856,rectifier,整流器,电机与电力电子
+857,regenerative braking,再生制动,电机与电力电子
+858,relay,继电器,电机与电力电子
+859,resistance,电阻,电机与电力电子
+860,rotor,转子,电机与电力电子
+861,scalar control / V/f control,标量控制/V/f 控制,电机与电力电子
+862,sensorless control,无传感器控制,电机与电力电子
+863,service factor,服务系数,电机与电力电子
+864,servo motor,伺服电机,电机与电力电子
+865,shielded cable,屏蔽电缆,电机与电力电子
+866,short circuit,短路,电机与电力电子
+867,SiC (Silicon Carbide),碳化硅器件,电机与电力电子
+868,sine filter,正弦滤波器,电机与电力电子
+869,single-phase,单相,电机与电力电子
+870,slip ring,滑环,电机与电力电子
+871,soft starter,软起动器,电机与电力电子
+872,SPWM (Sinusoidal PWM),正弦脉宽调制,电机与电力电子
+873,squirrel-cage motor,鼠笼式电机,电机与电力电子
+874,stabilized power supply,稳压电源,电机与电力电子
+875,star connection / wye connection,星形连接,电机与电力电子
+876,starting torque,起动转矩,电机与电力电子
+877,stator,定子,电机与电力电子
+878,stepper motor,步进电机,电机与电力电子
+879,surge / transient,浪涌/瞬态,电机与电力电子
+880,surge protection,浪涌保护,电机与电力电子
+881,SVPWM (Space Vector PWM),空间矢量脉宽调制,电机与电力电子
+882,switching power supply (SMPS),开关电源,电机与电力电子
+883,synchronous motor,同步电机,电机与电力电子
+884,terminal block,接线端子,电机与电力电子
+885,three-phase,三相,电机与电力电子
+886,thyristor / SCR,晶闸管/可控硅,电机与电力电子
+887,torque motor,力矩电机,电机与电力电子
+888,transformer,变压器,电机与电力电子
+889,universal motor,交直流两用电动机,电机与电力电子
+890,UPS (Uninterruptible Power Supply),不间断电源,电机与电力电子
+891,vector control,矢量控制,电机与电力电子
+892,VFD (Variable Frequency Drive),变频器/变频驱动,电机与电力电子
+893,voltage,电压,电机与电力电子
+894,VSD (Variable Speed Drive),变速驱动器,电机与电力电子
+895,wire duct,线槽,电机与电力电子
+896,wiring,接线/布线,电机与电力电子
+897,wound-rotor motor,绕线式电机,电机与电力电子
+898,ARP table,ARP 表,工业通信与网络
+899,AS-Interface (AS-i),AS-i 接口/传感器执行器总线,工业通信与网络
+900,baud rate,波特率,工业通信与网络
+901,broadcast storm,广播风暴,工业通信与网络
+902,CAN (Controller Area Network),控制器局域网,工业通信与网络
+903,CANopen,CANopen 协议,工业通信与网络
+904,CC-Link,CC-Link 总线（三菱）,工业通信与网络
+905,collision domain,冲突域,工业通信与网络
+906,ControlNet,ControlNet 总线,工业通信与网络
+907,CRC (Cyclic Redundancy Check),循环冗余校验,工业通信与网络
+908,CRC error,CRC 校验错误,工业通信与网络
+909,cybersecurity,网络安全,工业通信与网络
+910,daisy chain topology,菊花链拓扑,工业通信与网络
+911,data bits,数据位,工业通信与网络
+912,DeviceNet,DeviceNet 总线,工业通信与网络
+913,DHCP (Dynamic Host Configuration Protocol),动态主机配置协议,工业通信与网络
+914,DNS (Domain Name System),域名系统,工业通信与网络
+915,EtherCAT,EtherCAT 协议（倍福）,工业通信与网络
+916,EtherNet/IP,EtherNet/IP 协议（罗克韦尔）,工业通信与网络
+917,fiber optic cable,光纤,工业通信与网络
+918,fieldbus,现场总线,工业通信与网络
+919,firewall,防火墙,工业通信与网络
+920,Foundation Fieldbus (FF),基金会现场总线,工业通信与网络
+921,gateway,网关,工业通信与网络
+922,HART,HART 协议（高速可寻址远程变送器）,工业通信与网络
+923,Industrial Ethernet,工业以太网,工业通信与网络
+924,IO-Link,IO-Link 协议,工业通信与网络
+925,IP address,IP 地址,工业通信与网络
+926,jitter,抖动,工业通信与网络
+927,latency,延迟,工业通信与网络
+928,MAC address,MAC 地址,工业通信与网络
+929,MAC flooding,MAC 地址泛洪,工业通信与网络
+930,managed switch,管理型交换机,工业通信与网络
+931,Modbus ASCII,Modbus ASCII,工业通信与网络
+932,Modbus RTU,Modbus RTU（串行通信）,工业通信与网络
+933,Modbus TCP,Modbus TCP 协议,工业通信与网络
+934,MRP (Media Redundancy Protocol),介质冗余协议,工业通信与网络
+935,multi-mode fiber,多模光纤,工业通信与网络
+936,NAT (Network Address Translation),网络地址转换,工业通信与网络
+937,packet capture,数据包捕获,工业通信与网络
+938,packet loss,丢包,工业通信与网络
+939,parity,校验位,工业通信与网络
+940,ping,Ping 命令,工业通信与网络
+941,Powerlink,Powerlink 协议,工业通信与网络
+942,PROFIBUS,PROFIBUS 现场总线,工业通信与网络
+943,PROFIBUS DP,PROFIBUS DP（分布式外设）,工业通信与网络
+944,PROFIBUS PA,PROFIBUS PA（过程自动化）,工业通信与网络
+945,PROFINET,PROFINET 协议（西门子）,工业通信与网络
+946,retransmission,重传,工业通信与网络
+947,ring topology,环形拓扑,工业通信与网络
+948,RJ45 connector,RJ45 接口,工业通信与网络
+949,router,路由器,工业通信与网络
+950,RS-232,RS-232 串行接口,工业通信与网络
+951,RS-485,RS-485 串行接口,工业通信与网络
+952,RSTP (Rapid Spanning Tree Protocol),快速生成树协议,工业通信与网络
+953,Sercos III,Sercos III 协议,工业通信与网络
+954,single-mode fiber,单模光纤,工业通信与网络
+955,SNMP (Simple Network Management Protocol),简单网络管理协议,工业通信与网络
+956,ST / SC / LC connector,光纤连接器类型,工业通信与网络
+957,star topology,星形拓扑,工业通信与网络
+958,stop bit,停止位,工业通信与网络
+959,subnet mask,子网掩码,工业通信与网络
+960,switch,交换机,工业通信与网络
+961,TCP/IP,TCP/IP 协议栈,工业通信与网络
+962,telnet,Telnet 远程登录,工业通信与网络
+963,timeout,超时,工业通信与网络
+964,traceroute,路由追踪,工业通信与网络
+965,TSN (Time-Sensitive Networking),时间敏感网络,工业通信与网络
+966,UDP,UDP 协议,工业通信与网络
+967,unmanaged switch,非管理型交换机,工业通信与网络
+968,VLAN,虚拟局域网,工业通信与网络
+969,VPN (Virtual Private Network),虚拟专用网络,工业通信与网络
+970,Wireshark,Wireshark 网络抓包工具,工业通信与网络
+971,AGV (Automated Guided Vehicle),自动导引车,机器人技术
+972,AMR (Autonomous Mobile Robot),自主移动机器人,机器人技术
+973,articulated robot,关节型机器人,机器人技术
+974,axis,轴,机器人技术
+975,Cartesian robot / gantry robot,直角坐标机器人/龙门机器人,机器人技术
+976,circular interpolation,圆弧插补,机器人技术
+977,collaborative robot / cobot,协作机器人,机器人技术
+978,collision detection,碰撞检测,机器人技术
+979,compliance control,柔顺控制,机器人技术
+980,cylindrical robot,圆柱坐标机器人,机器人技术
+981,delta robot / parallel robot,Delta/并联机器人,机器人技术
+982,DOF (Degrees of Freedom),自由度,机器人技术
+983,dynamics,动力学,机器人技术
+984,end-effector,末端执行器,机器人技术
+985,force control,力控制,机器人技术
+986,forward kinematics,正运动学,机器人技术
+987,gripper,夹爪/抓手,机器人技术
+988,impedance control,阻抗控制,机器人技术
+989,industrial robot,工业机器人,机器人技术
+990,inverse kinematics,逆运动学,机器人技术
+991,ISO 10218,ISO 10218 机器人安全标准,机器人技术
+992,ISO/TS 15066,ISO/TS 15066 协作机器人安全规范,机器人技术
+993,joint,关节,机器人技术
+994,kinematics,运动学,机器人技术
+995,light curtain,光幕/安全光栅,机器人技术
+996,linear interpolation,直线插补,机器人技术
+997,link,连杆,机器人技术
+998,manipulator,机械臂/操作机,机器人技术
+999,mobile robot,移动机器人,机器人技术
+1000,motion control,运动控制,机器人技术
+1001,MoveJ (Joint Move),关节运动,机器人技术
+1002,MoveL (Linear Move),直线运动,机器人技术
+1003,offline programming,离线编程,机器人技术
+1004,online programming,在线编程,机器人技术
+1005,path planning,路径规划,机器人技术
+1006,payload,负载/承载能力,机器人技术
+1007,point-to-point (PTP),点到点运动,机器人技术
+1008,power and force limiting,功率和力限制,机器人技术
+1009,prismatic joint,棱柱关节/滑动关节,机器人技术
+1010,reach,臂展/可达范围,机器人技术
+1011,repeatability,重复定位精度,机器人技术
+1012,revolute joint,旋转关节,机器人技术
+1013,robot,机器人,机器人技术
+1014,robotics,机器人学/机器人技术,机器人技术
+1015,ROS (Robot Operating System),机器人操作系统,机器人技术
+1016,ROS2,ROS2 机器人操作系统,机器人技术
+1017,safety fence,安全围栏,机器人技术
+1018,safety PLC,安全PLC,机器人技术
+1019,safety-rated monitored stop,安全监控停止,机器人技术
+1020,SCARA robot,SCARA 机器人,机器人技术
+1021,service robot,服务机器人,机器人技术
+1022,SLAM (Simultaneous Localization and Mapping),同步定位与建图,机器人技术
+1023,speed and separation monitoring,速度与间距监控,机器人技术
+1024,spline interpolation,样条插补,机器人技术
+1025,TCP (Tool Center Point),工具中心点,机器人技术
+1026,teach pendant,示教器,机器人技术
+1027,teaching / programming by demonstration,示教编程,机器人技术
+1028,trajectory planning,轨迹规划,机器人技术
+1029,visual servoing,视觉伺服,机器人技术
+1030,workspace / working envelope,工作空间/工作范围,机器人技术
+1031,alarm flood,报警泛滥,过程控制
+1032,alarm management,报警管理,过程控制
+1033,alarm rationalization,报警合理化,过程控制
+1034,alarm shelving,报警搁置/屏蔽,过程控制
+1035,alarm suppression,报警抑制,过程控制
+1036,APC (Advanced Process Control),先进过程控制,过程控制
+1037,batch process,批次过程/批量过程,过程控制
+1038,BMS (Burner Management System),燃烧器管理系统,过程控制
+1039,boiler,锅炉,过程控制
+1040,cause and effect matrix,因果矩阵,过程控制
+1041,centrifugal pump,离心泵,过程控制
+1042,check valve,止回阀,过程控制
+1043,compressor,压缩机,过程控制
+1044,continuous process,连续过程,过程控制
+1045,cooling tower,冷却塔,过程控制
+1046,discrete process,离散过程,过程控制
+1047,distillation column,精馏塔/蒸馏塔,过程控制
+1048,ERP (Enterprise Resource Planning),企业资源计划,过程控制
+1049,ESD (Emergency Shutdown),紧急停车系统,过程控制
+1050,FGS (Fire & Gas System),火气系统,过程控制
+1051,flame arrester,阻火器,过程控制
+1052,furnace,炉子/加热炉,过程控制
+1053,HAZOP (Hazard and Operability Study),危险与可操作性分析,过程控制
+1054,heat exchanger,热交换器,过程控制
+1055,interlock,联锁,过程控制
+1056,ISA-18.2,ISA-18.2 报警管理标准,过程控制
+1057,ISA-88,ISA-88 标准（批次控制）,过程控制
+1058,ISA-95,ISA-95 标准（企业控制系统集成）,过程控制
+1059,loop diagram,回路图,过程控制
+1060,loop tuning,回路整定,过程控制
+1061,MPC (Model Predictive Control),模型预测控制,过程控制
+1062,nuisance alarm,滋扰报警/无效报警,过程控制
+1063,P&ID (Piping and Instrumentation Diagram),管道仪表流程图,过程控制
+1064,permissive,许可条件,过程控制
+1065,PFD (Process Flow Diagram),工艺流程图,过程控制
+1066,positive displacement pump,容积泵,过程控制
+1067,pressure safety valve (PSV),安全阀,过程控制
+1068,process control,过程控制,过程控制
+1069,process industry,过程工业,过程控制
+1070,process optimization,过程优化,过程控制
+1071,process variable,过程变量,过程控制
+1072,pump,泵,过程控制
+1073,reactor,反应器,过程控制
+1074,RTO (Real-Time Optimization),实时优化,过程控制
+1075,rupture disc,爆破片,过程控制
+1076,SIL (Safety Integrity Level),安全完整性等级,过程控制
+1077,silo,料仓/筒仓,过程控制
+1078,SIS (Safety Instrumented System),安全仪表系统,过程控制
+1079,steam trap,疏水阀,过程控制
+1080,strainer / filter,过滤器,过程控制
+1081,tank,储罐,过程控制
+1082,trip,跳闸/脱扣,过程控制
+1083,vacuum pump,真空泵,过程控制
+1084,aliasing,混叠,信号处理与数据分析
+1085,analog signal,模拟信号,信号处理与数据分析
+1086,anti-aliasing filter,抗混叠滤波器,信号处理与数据分析
+1087,auto-correlation,自相关,信号处理与数据分析
+1088,band-pass filter (BPF),带通滤波器,信号处理与数据分析
+1089,band-stop filter / notch filter,带阻滤波器/陷波滤波器,信号处理与数据分析
+1090,Bessel filter,贝塞尔滤波器,信号处理与数据分析
+1091,Butterworth filter,巴特沃斯滤波器,信号处理与数据分析
+1092,Chebyshev filter,切比雪夫滤波器,信号处理与数据分析
+1093,common mode rejection ratio (CMRR),共模抑制比,信号处理与数据分析
+1094,convolution,卷积,信号处理与数据分析
+1095,correlation,相关,信号处理与数据分析
+1096,cross-correlation,互相关,信号处理与数据分析
+1097,data fusion,数据融合,信号处理与数据分析
+1098,data mining,数据挖掘,信号处理与数据分析
+1099,data preprocessing,数据预处理,信号处理与数据分析
+1100,DFT (Discrete Fourier Transform),离散傅里叶变换,信号处理与数据分析
+1101,digital signal,数字信号,信号处理与数据分析
+1102,EMI (Electromagnetic Interference),电磁干扰,信号处理与数据分析
+1103,FFT (Fast Fourier Transform),快速傅里叶变换,信号处理与数据分析
+1104,filter,滤波器,信号处理与数据分析
+1105,FIR filter (Finite Impulse Response),有限脉冲响应滤波器,信号处理与数据分析
+1106,Fourier transform (FT),傅里叶变换,信号处理与数据分析
+1107,frequency spectrum,频谱,信号处理与数据分析
+1108,ground loop,接地环路,信号处理与数据分析
+1109,high-pass filter (HPF),高通滤波器,信号处理与数据分析
+1110,IIR filter (Infinite Impulse Response),无限脉冲响应滤波器,信号处理与数据分析
+1111,Laplace transform,拉普拉斯变换,信号处理与数据分析
+1112,low-pass filter (LPF),低通滤波器,信号处理与数据分析
+1113,missing data,缺失数据,信号处理与数据分析
+1114,moving average filter,移动平均滤波器,信号处理与数据分析
+1115,noise,噪声,信号处理与数据分析
+1116,normalization,归一化,信号处理与数据分析
+1117,Nyquist theorem,奈奎斯特采样定理,信号处理与数据分析
+1118,outlier,异常值/离群值,信号处理与数据分析
+1119,power spectrum,功率谱,信号处理与数据分析
+1120,quantization,量化,信号处理与数据分析
+1121,quantization error,量化误差,信号处理与数据分析
+1122,sampling,采样,信号处理与数据分析
+1123,shielding,屏蔽,信号处理与数据分析
+1124,signal processing,信号处理,信号处理与数据分析
+1125,SNR (Signal-to-Noise Ratio),信噪比,信号处理与数据分析
+1126,statistical process control (SPC),统计过程控制,信号处理与数据分析
+1127,time series analysis,时间序列分析,信号处理与数据分析
+1128,Z transform,Z 变换,信号处理与数据分析
+1129,5G,5G 通信,人工智能与智能制造
+1130,additive manufacturing / 3D printing,增材制造/3D 打印,人工智能与智能制造
+1131,AI (Artificial Intelligence),人工智能,人工智能与智能制造
+1132,API (Application Programming Interface),应用程序编程接口,人工智能与智能制造
+1133,augmented reality (AR),增强现实,人工智能与智能制造
+1134,big data,大数据,人工智能与智能制造
+1135,blockchain,区块链,人工智能与智能制造
+1136,CIM,计算机集成制造（Computer Integrated Manufacturing）,人工智能与智能制造
+1137,cloud computing,云计算,人工智能与智能制造
+1138,CNN (Convolutional Neural Network),卷积神经网络,人工智能与智能制造
+1139,computer vision,计算机视觉,人工智能与智能制造
+1140,condition-based maintenance (CBM),基于状态的维护,人工智能与智能制造
+1141,CPS (Cyber-Physical System),信息物理系统,人工智能与智能制造
+1142,data-driven,数据驱动,人工智能与智能制造
+1143,deep learning,深度学习,人工智能与智能制造
+1144,digital thread,数字主线,人工智能与智能制造
+1145,digital transformation,数字化转型,人工智能与智能制造
+1146,digital twin,数字孪生,人工智能与智能制造
+1147,edge computing,边缘计算,人工智能与智能制造
+1148,expert system,专家系统,人工智能与智能制造
+1149,fog computing,雾计算,人工智能与智能制造
+1150,fuzzy logic,模糊逻辑,人工智能与智能制造
+1151,genetic algorithm,遗传算法,人工智能与智能制造
+1152,IIoT (Industrial Internet of Things),工业物联网,人工智能与智能制造
+1153,image processing,图像处理,人工智能与智能制造
+1154,Industry 4.0,工业4.0,人工智能与智能制造
+1155,IoT (Internet of Things),物联网,人工智能与智能制造
+1156,knowledge base,知识库,人工智能与智能制造
+1157,lights-out manufacturing,无人工厂/黑灯工厂,人工智能与智能制造
+1158,LSTM (Long Short-Term Memory),长短期记忆网络,人工智能与智能制造
+1159,machine learning,机器学习,人工智能与智能制造
+1160,machine vision,机器视觉,人工智能与智能制造
+1161,MES (Manufacturing Execution System),制造执行系统,人工智能与智能制造
+1162,mixed reality (MR),混合现实,人工智能与智能制造
+1163,MOM (Manufacturing Operations Management),制造运营管理,人工智能与智能制造
+1164,MTBF (Mean Time Between Failures),平均故障间隔时间,人工智能与智能制造
+1165,MTTR (Mean Time To Repair),平均修复时间,人工智能与智能制造
+1166,natural language processing (NLP),自然语言处理,人工智能与智能制造
+1167,neural network (NN),神经网络,人工智能与智能制造
+1168,OEE (Overall Equipment Effectiveness),设备综合效率,人工智能与智能制造
+1169,pattern recognition,模式识别,人工智能与智能制造
+1170,PLM (Product Lifecycle Management),产品生命周期管理,人工智能与智能制造
+1171,reinforcement learning,强化学习,人工智能与智能制造
+1172,RNN (Recurrent Neural Network),循环神经网络,人工智能与智能制造
+1173,smart factory,智能工厂,人工智能与智能制造
+1174,smart manufacturing,智能制造,人工智能与智能制造
+1175,supervised learning,监督学习,人工智能与智能制造
+1176,unsupervised learning,无监督学习,人工智能与智能制造
+1177,virtual reality (VR),虚拟现实,人工智能与智能制造
+1178,5S,5S 现场管理法,工程实践与维护
+1179,as-built drawing,竣工图,工程实践与维护
+1180,ATEX,ATEX 防爆指令（欧盟）,工程实践与维护
+1181,availability,可用性,工程实践与维护
+1182,CE marking,CE 标志,工程实践与维护
+1183,change order,变更单,工程实践与维护
+1184,CMMS (Computerized Maintenance Management System),计算机化维护管理系统,工程实践与维护
+1185,commissioning,调试/投运,工程实践与维护
+1186,continuous improvement,持续改进,工程实践与维护
+1187,corrective maintenance,修复性维护,工程实践与维护
+1188,debug,调试/排错,工程实践与维护
+1189,detailed design,详细设计,工程实践与维护
+1190,downtime,停机时间,工程实践与维护
+1191,EAM (Enterprise Asset Management),企业资产管理,工程实践与维护
+1192,failure,失效,工程实践与维护
+1193,FAT (Factory Acceptance Test),工厂验收测试,工程实践与维护
+1194,fault,故障,工程实践与维护
+1195,feasibility study,可行性研究,工程实践与维护
+1196,FMEA (Failure Mode and Effects Analysis),失效模式与影响分析,工程实践与维护
+1197,FTA (Fault Tree Analysis),故障树分析,工程实践与维护
+1198,functional safety,功能安全,工程实践与维护
+1199,handover,移交,工程实践与维护
+1200,"HS&E (Health, Safety & Environment)",健康安全环境,工程实践与维护
+1201,IEC 61508,IEC 61508 功能安全标准,工程实践与维护
+1202,IEC 61511,IEC 61511 过程工业功能安全,工程实践与维护
+1203,ISO 14001,ISO 14001 环境管理体系,工程实践与维护
+1204,ISO 45001,ISO 45001 职业健康安全管理体系,工程实践与维护
+1205,ISO 9001,ISO 9001 质量管理体系,工程实践与维护
+1206,job safety analysis (JSA),工作安全分析,工程实践与维护
+1207,Just-In-Time (JIT),准时制生产,工程实践与维护
+1208,Kaizen,改善（持续改进）,工程实践与维护
+1209,Kanban,看板,工程实践与维护
+1210,lean manufacturing,精益制造,工程实践与维护
+1211,lockout/tagout (LOTO),上锁挂牌,工程实践与维护
+1212,maintainability,维修性,工程实践与维护
+1213,malfunction,故障/误动作,工程实践与维护
+1214,MOC (Management of Change),变更管理,工程实践与维护
+1215,modularization,模块化,工程实践与维护
+1216,permit to work,工作许可证,工程实践与维护
+1217,Poka-Yoke,防错法,工程实践与维护
+1218,PPE (Personal Protective Equipment),个人防护装备,工程实践与维护
+1219,predictive maintenance (PdM),预测性维护,工程实践与维护
+1220,preventive maintenance (PM),预防性维护,工程实践与维护
+1221,project management,项目管理,工程实践与维护
+1222,redline / mark-up,红线标注/修改标记,工程实践与维护
+1223,requirement analysis,需求分析,工程实践与维护
+1224,risk assessment,风险评估,工程实践与维护
+1225,root cause analysis (RCA),根本原因分析,工程实践与维护
+1226,SAT (Site Acceptance Test),现场验收测试,工程实践与维护
+1227,serviceability,可维护性,工程实践与维护
+1228,shutdown maintenance / turnaround,停车检修/大修,工程实践与维护
+1229,Six Sigma,六西格玛,工程实践与维护
+1230,spare parts / spare parts management,备件/备件管理,工程实践与维护
+1231,standard operating procedure (SOP),标准操作规程,工程实践与维护
+1232,standardization,标准化,工程实践与维护
+1233,startup,开车/启动,工程实践与维护
+1234,system design,系统设计,工程实践与维护
+1235,Total Productive Maintenance (TPM),全员生产维护,工程实践与维护
+1236,troubleshooting,故障排查,工程实践与维护
+1237,UL certification,UL 认证,工程实践与维护
+1238,uptime,正常运行时间,工程实践与维护

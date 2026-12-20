@@ -183,7 +183,33 @@
     try { localStorage.setItem('zhu-english-voice', JSON.stringify(voiceState)); } catch (e) {}
   }
 
-  // ---------- 导出：桌面 Chrome/Edge 优先弹出「另存为」，其他浏览器回退到默认下载 ----------
+  // ---------- 导出：全部词条，序号 + 英文 + 中文译文；桌面 Chrome/Edge 支持另存为 ----------
+  const PICKER_ENABLED = typeof window.showSaveFilePicker === 'function' && location.protocol !== 'file:';
+  const WORD_URL = 'assets/english-words.docx?v=20261220c';
+  let wordBlob = null;
+  let wordBlobPromise = null;
+  function ensureWordBlob() {
+    if (wordBlob && wordBlob.size > 0) return Promise.resolve(wordBlob);
+    if (!wordBlobPromise) {
+      wordBlobPromise = fetch(WORD_URL, { cache: 'no-store' })
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.blob();
+        })
+        .then((blob) => {
+          if (!blob || !blob.size) throw new Error('empty docx');
+          wordBlob = blob;
+          return blob;
+        })
+        .catch((err) => {
+          wordBlobPromise = null;
+          throw err;
+        });
+    }
+    return wordBlobPromise;
+  }
+  if (PICKER_ENABLED && $('exportWord')) ensureWordBlob().catch(() => {});
+
   function csvCell(v) {
     const s = String(v == null ? '' : v).replace(/"/g, '""');
     return /[",\r\n]/.test(s) ? '"' + s + '"' : s;
@@ -209,14 +235,14 @@
     a.click();
     a.remove();
   }
-  async function saveBlobWithPicker(blob, filename, types) {
-    if (typeof window.showSaveFilePicker === 'function') {
+  async function saveBlobWithPicker(blob, filename, types, countText) {
+    if (PICKER_ENABLED) {
       try {
         const handle = await window.showSaveFilePicker({ suggestedName: filename, types });
         const writable = await handle.createWritable();
         await writable.write(blob);
         await writable.close();
-        toast('已保存：' + handle.name);
+        toast('已保存：' + handle.name + '（' + countText + ' 条）');
         return true;
       } catch (err) {
         if (err && err.name === 'AbortError') {
@@ -227,56 +253,52 @@
       }
     }
     downloadBlob(blob, filename);
-    toast('当前浏览器不支持选择保存位置，已存到默认下载目录');
+    toast('已保存到默认下载目录：' + filename + '（' + countText + ' 条）');
     return true;
   }
   if ($('exportCsv')) {
     $('exportCsv').addEventListener('click', async () => {
-      const list = filtered();
-      const lines = ['分类,英文,中文'];
-      list.forEach((w) => lines.push([w.cat, w.en, w.zh].map(csvCell).join(',')));
+      if (!words.length) {
+        toast('没有可导出的词条');
+        return;
+      }
+      const lines = ['序号,英文,中文译文,分类'];
+      words.forEach((w, i) => lines.push([i + 1, w.en, w.zh, w.cat].map(csvCell).join(',')));
       const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-      const filename = safeFileName('工控电气英语词汇_' + list.length + '条.csv');
-      await saveBlobWithPicker(blob, filename, [{ description: 'CSV 表格', accept: { 'text/csv': ['.csv'] } }]);
+      const filename = safeFileName('工控电气英语词汇_' + words.length + '条_序号中英对照.csv');
+      await saveBlobWithPicker(blob, filename, [{ description: 'CSV 表格', accept: { 'text/csv': ['.csv'] } }], fmt(words.length));
     });
   }
   if ($('exportWord')) {
     $('exportWord').addEventListener('click', async () => {
-      const filename = '工控电气英语词汇.docx';
-      const url = 'assets/english-words.docx?v=20261220b';
-      // 先弹系统另存为，再读取本地文件，避免下载直接落到默认目录
-      if (typeof window.showSaveFilePicker === 'function') {
-        let handle = null;
+      if (!words.length) {
+        toast('没有可导出的词条');
+        return;
+      }
+      const filename = safeFileName('工控电气英语词汇_' + words.length + '条_序号中英对照.docx');
+      // 只有 Word 内容已经在页面里准备好时才打开另存为，避免先创建一个空文件。
+      if (PICKER_ENABLED && wordBlob && wordBlob.size > 0) {
         try {
-          handle = await window.showSaveFilePicker({
+          const handle = await window.showSaveFilePicker({
             suggestedName: filename,
             types: [{ description: 'Word 文档', accept: { 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'] } }],
           });
+          const writable = await handle.createWritable();
+          await writable.write(wordBlob);
+          await writable.close();
+          toast('已保存：' + handle.name + '（' + fmt(words.length) + ' 条）');
+          return;
         } catch (err) {
           if (err && err.name === 'AbortError') {
             toast('已取消保存');
             return;
           }
-        }
-        if (handle) {
-          try {
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const blob = await res.blob();
-            const writable = await handle.createWritable();
-            await writable.write(blob);
-            await writable.close();
-            toast('已保存：' + handle.name);
-            return;
-          } catch (err) {
-            downloadUrl(url, filename);
-            toast('无法写入所选位置，已改为保存到默认下载目录');
-            return;
-          }
+          // 选择位置失败时，改为默认下载，避免留下空文件后误以为导出失败
         }
       }
-      downloadUrl(url, filename);
-      toast('当前浏览器不支持选择保存位置，已存到默认下载目录');
+      if (wordBlob && wordBlob.size > 0) downloadBlob(wordBlob, filename);
+      else downloadUrl(WORD_URL, filename);
+      toast('已下载 Word（' + fmt(words.length) + ' 条）到默认下载目录');
     });
   }
 
