@@ -7,7 +7,13 @@
   const fmt = n => n == null || !Number.isFinite(Number(n)) ? '—' : Math.round(Number(n)).toLocaleString('en-US');
   const kfmt = n => Number(n) >= 10000 ? (Number(n) / 10000).toFixed(1).replace(/\.0$/, '') + ' 万' : fmt(n);
   const mobileMq = window.matchMedia('(max-width: 760px)');
-  const pageSize = () => mobileMq.matches ? 12 : 24;
+  const pageSize = () => mobileMq.matches ? 24 : 48;
+  const pageLimit = (perPage) => {
+    if (perPage === 'all') return Infinity;
+    if (!perPage || perPage === 'auto') return pageSize();
+    const n = parseInt(perPage, 10);
+    return Number.isFinite(n) && n > 0 ? n : pageSize();
+  };
 
   // ---------- 主题 ----------
   const root = document.documentElement;
@@ -150,7 +156,7 @@
     const p = PF[v.platform] || { label: v.platform, color: '#ffb02e', icon: '' };
     return Object.assign({}, v, { pLabel: p.label, pColor: p.color, pIcon: p.icon, ts: Date.parse(v.date || '') || 0 });
   });
-  const vState = { platform: 'all', q: '', sort: 'views', shown: pageSize() };
+  const vState = { platform: 'all', q: '', sort: 'views', shown: pageLimit('auto'), perPage: 'auto', view: 'grid' };
   $('#videoCount').textContent = fmt(allVideos.length);
 
   // 精选视频：桌面端看最受欢迎，手机端看最新发布
@@ -175,7 +181,7 @@
   }
   renderFeatured();
   function onBreakpointChange() {
-    vState.shown = pageSize();
+    vState.shown = pageLimit(vState.perPage);
     renderVideos();
     renderFeatured();
   }
@@ -206,7 +212,7 @@
     if (!b) return;
     vState.platform = 'all';
     vState.q = b.dataset.search || '';
-    vState.shown = pageSize();
+    vState.shown = pageLimit(vState.perPage);
     const input = $('#videoSearch');
     if (input) input.value = vState.q;
     renderFilters();
@@ -242,6 +248,7 @@
     const list = listVideos();
     const visible = list.slice(0, vState.shown);
     const grid = $('#videoGrid');
+    grid.classList.toggle('is-list', vState.view === 'list');
     if (!visible.length) {
       grid.innerHTML = '<div class="empty-state">' + (allVideos.length ? '没有匹配的视频，换个关键词试试。' : '暂无视频数据，运行 update-data.mjs 可重新同步。') + '</div>';
     } else {
@@ -262,23 +269,46 @@
     const b = e.target.closest('[data-platform]');
     if (!b) return;
     vState.platform = b.dataset.platform;
-    vState.shown = pageSize();
+    vState.shown = pageLimit(vState.perPage);
     renderFilters();
     renderVideos();
   });
   $('#videoSearch').addEventListener('input', function (e) {
     vState.q = e.target.value || '';
-    vState.shown = pageSize();
+    vState.shown = pageLimit(vState.perPage);
     renderVideos();
   });
   $('#videoSort').addEventListener('change', function (e) {
     vState.sort = e.target.value || 'views';
-    vState.shown = pageSize();
+    vState.shown = pageLimit(vState.perPage);
     renderVideos();
   });
   $('#loadMore').addEventListener('click', function () {
-    vState.shown += pageSize();
+    const chunk = vState.perPage === 'auto' ? pageSize() : (vState.perPage === 'all' ? pageSize() : (parseInt(vState.perPage, 10) || pageSize()));
+    vState.shown += chunk;
     renderVideos();
+  });
+  function syncViewButtons() {
+    document.querySelectorAll('.view-btn').forEach(function (b) {
+      const on = b.dataset.view === vState.view;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  const perPageSelect = $('#videoPerPage');
+  if (perPageSelect) {
+    perPageSelect.addEventListener('change', function (e) {
+      vState.perPage = e.target.value || 'auto';
+      vState.shown = pageLimit(vState.perPage);
+      renderVideos();
+    });
+  }
+  document.querySelectorAll('.view-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      vState.view = b.dataset.view === 'list' ? 'list' : 'grid';
+      syncViewButtons();
+      renderVideos();
+    });
   });
 
   // ---------- 电气工具库 ----------
@@ -651,7 +681,7 @@
   $('#wechatCard').innerHTML =
     '<div class="wechat-mark"><img src="' + PLATFORM_ICONS.wechat + '" alt=""></div>' +
     '<div class="wechat-copy"><h3>微信公众号 · ' + esc(profile.name || '朱同学的工控笔记') + '</h3>' +
-    '<p>微信扫一扫右侧二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容，会整理成能反复查阅的图文；扫码后可在公众号查看历史文章。</p>' +
+    '<p>微信扫一扫二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容，会整理成能反复查阅的图文；扫码后可在公众号查看历史文章。</p>' +
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
     '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" decoding="async"><span>微信扫一扫关注</span></button>';
@@ -694,5 +724,6 @@
 
   // ---------- 初始化 ----------
   renderFilters();
+  syncViewButtons();
   renderVideos();
 })();

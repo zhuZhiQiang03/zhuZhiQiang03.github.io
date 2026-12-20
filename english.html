@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英语专栏 · 工控电气英语词汇 | 朱同学的工控笔记</title>
-<meta name="description" content="工控电气英语词汇专栏：按 PLC、HMI、传感器、电机与驱动、工业通信、机器人等分类整理，支持中英文搜索，点击词条即可复制英文单词。">
+<meta name="description" content="工控电气英语词汇专栏：按 PLC、HMI、传感器、电机与驱动、工业通信、机器人等分类整理，支持中英文搜索、点击发音、复制英文单词，并可导出 Word / CSV。">
 <meta name="theme-color" content="#07111f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="英语专栏 · 工控电气英语词汇">
-<meta property="og:description" content="按工控电气场景分类整理的英语词汇，支持中英文搜索与一键复制。">
+<meta property="og:description" content="按工控电气场景分类整理的英语词汇，支持中英文搜索、点击发音、一键复制和 Word / CSV 导出。">
 <meta property="og:url" content="https://zhuzhiqiang03.github.io/english.html">
 <meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://zhuzhiqiang03.github.io/english.html">
 <link rel="icon" href="assets/avatar.jpg">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261215d">
-<link rel="stylesheet" href="english.css?v=20261215a">
+<link rel="stylesheet" href="styles.css?v=20261220a">
+<link rel="stylesheet" href="english.css?v=20261220a">
 </head>
 <body class="english-page">
 <div class="bg-grid" aria-hidden="true"></div>
@@ -29,6 +29,7 @@
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="index.html">个人主页</a>
+      <a href="cnc.html">数控专栏</a>
       <a href="english.html" class="on">英语专栏</a>
       <a href="index.html#tools">电气工具库</a>
       <a href="index.html#videos">视频合集</a>
@@ -41,11 +42,11 @@
   <section class="en-hero">
     <div class="eyebrow">ENGLISH / INDUSTRIAL VOCABULARY</div>
     <h1>工控电气<span>英语词汇</span></h1>
-    <p class="en-lead">按工控电气场景分类整理：PLC、HMI、控制理论、传感器、电机与驱动、工业通信、机器人……支持中英文搜索，点任意词条一键复制英文。</p>
+    <p class="en-lead">按工控电气场景分类整理：PLC、HMI、控制理论、传感器、电机与驱动、工业通信、机器人……支持中英文搜索、点击发音，也可以导出 Word / CSV。</p>
     <div class="en-stats">
       <div><b id="wordTotal">—</b><span>个词条</span></div>
       <div><b id="catTotal">—</b><span>个分类</span></div>
-      <div><b>EN → 中文</b><span>点词条复制</span></div>
+      <div><b>听 + 复制</b><span>点词条发音</span></div>
     </div>
   </section>
 
@@ -55,9 +56,31 @@
       <select id="wordCat" class="en-select" aria-label="按分类筛选"></select>
       <button id="wordReset" class="btn en-reset" type="button">重置</button>
     </div>
+    <div class="en-toolbar en-toolbar-2">
+      <div class="en-voice-settings">
+        <label class="en-option">发音
+          <select id="voiceAccent" class="en-mini-select" aria-label="选择英音或美音">
+            <option value="en-US">美音 US</option>
+            <option value="en-GB">英音 UK</option>
+          </select>
+        </label>
+        <label class="en-option">语速
+          <select id="voiceRate" class="en-mini-select" aria-label="选择朗读语速">
+            <option value="0.78">慢速</option>
+            <option value="0.95" selected>正常</option>
+            <option value="1.12">快速</option>
+          </select>
+        </label>
+        <span class="en-tts-note" id="ttsNote">浏览器语音，音色随设备不同</span>
+      </div>
+      <div class="en-export">
+        <a class="btn en-export-btn" href="assets/english-words.docx?v=20261220a" download="工控电气英语词汇.docx">导出 Word</a>
+        <button class="btn en-export-btn" id="exportCsv" type="button">导出 CSV（当前筛选）</button>
+      </div>
+    </div>
     <div class="en-meta-row">
       <span id="wordMeta" aria-live="polite"></span>
-      <span class="en-copy-hint">点击任意词条即可复制英文</span>
+      <span class="en-copy-hint">点英文或喇叭发音，点「复制」复制英文</span>
     </div>
   </section>
 
@@ -81,7 +104,7 @@
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="english-data.js?v=20261215a"></script>
-<script src="english.js?v=20261215a"></script>
+<script src="english-data.js?v=20261220a"></script>
+<script src="english.js?v=20261220a"></script>
 </body>
 </html>

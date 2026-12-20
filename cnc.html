@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数控专栏 · SINUMERIK 维修调试工具 | 朱同学的工控笔记</title>
+<meta name="description" content="西门子 SINUMERIK 数控维修调试工具：报警号与 PLC 地址互查、M 代码、1451X 参数、安全信号、NC 输入输出、常用信号查询和资料入口。">
+<meta name="theme-color" content="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="数控专栏 · SINUMERIK 维修调试工具">
+<meta property="og:description" content="840D / 828D / ONE 报警地址互查、M 代码、1451X、安全信号、NC I/O、常用信号查询。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/cnc.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/cnc.html">
+<link rel="icon" href="assets/avatar.jpg">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261220a">
+<link rel="stylesheet" href="cnc.css?v=20261220a">
+</head>
+<body class="cnc-page">
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回个人主页">
+      <img class="brand-avatar" src="assets/avatar.jpg" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>工业自动化 · 电气 · PLC</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">个人主页</a>
+      <a href="cnc.html" class="on">数控专栏</a>
+      <a href="english.html">英语专栏</a>
+      <a href="index.html#tools">电气工具库</a>
+      <a href="index.html#videos">视频合集</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="cnc-main" id="top">
+  <section class="cnc-hero">
+    <div class="eyebrow">CNC / SINUMERIK TOOLKIT</div>
+    <h1>数控<span>专栏</span></h1>
+    <p class="cnc-lead">面向西门子 SINUMERIK 840D / 828D / ONE 的现场小工具：报警号与 PLC 地址互查、M 代码、1451X 用户参数、安全信号、NC 输入输出和常用信号查询。后续会持续加入文章、软件、手册等资料。</p>
+    <div class="cnc-stats">
+      <div><b>6</b><span>类计算工具</span></div>
+      <div><b id="cncSignalCount">—</b><span>条常用信号</span></div>
+      <div><b id="cncLinkCount">—</b><span>个官方资料入口</span></div>
+    </div>
+    <p class="cnc-disclaimer">工具按现场常用规律整理，结果仅供维修调试参考；报警文本、参数含义和安全联锁请以对应系统版本、设备手册和现场条件为准。</p>
+  </section>
+
+  <nav class="cnc-tabs" id="cncTabs" role="tablist" aria-label="数控工具">
+    <button class="cnc-tab on" type="button" data-tab="alarm" role="tab" aria-selected="true" aria-controls="panel-alarm">报警号 ↔ 地址</button>
+    <button class="cnc-tab" type="button" data-tab="mcode" role="tab" aria-selected="false" aria-controls="panel-mcode">M 代码 ↔ 地址</button>
+    <button class="cnc-tab" type="button" data-tab="param" role="tab" aria-selected="false" aria-controls="panel-param">1451X 参数</button>
+    <button class="cnc-tab" type="button" data-tab="safety" role="tab" aria-selected="false" aria-controls="panel-safety">安全信号</button>
+    <button class="cnc-tab" type="button" data-tab="ncio" role="tab" aria-selected="false" aria-controls="panel-ncio">NC 输入输出</button>
+    <button class="cnc-tab" type="button" data-tab="num" role="tab" aria-selected="false" aria-controls="panel-num">进制 / 指针</button>
+    <button class="cnc-tab" type="button" data-tab="signals" role="tab" aria-selected="false" aria-controls="panel-signals">常用信号</button>
+    <button class="cnc-tab" type="button" data-tab="resources" role="tab" aria-selected="false" aria-controls="panel-resources">资料入口</button>
+  </nav>
+
+  <section class="cnc-panel" id="panel-alarm" role="tabpanel" aria-labelledby="tab-alarm">
+    <div class="cnc-grid">
+      <div class="cnc-card">
+        <h3>报警号 → PLC 地址</h3>
+        <div class="cnc-form">
+          <div class="cnc-field"><label for="alarmInput">报警号（5 / 6 / 7 / 701 开头）</label><input id="alarmInput" class="cnc-input" type="text" inputmode="numeric" placeholder="例如 700033" autocomplete="off"></div>
+          <button id="alarmBtn" class="btn primary cnc-calc-btn" type="button">计算</button>
+        </div>
+        <div id="alarmResult" class="cnc-result" aria-live="polite"></div>
+        <p class="cnc-note">840/ONE 的 5、6、7 开头报警分别对应不扩展、扩展/ONE 地址；828D 的 700xxx 对应不扩展，701xxx 对应扩展。</p>
+      </div>
+      <div class="cnc-card">
+        <h3>DB2.DBX 地址 → 840 / ONE 报警号</h3>
+        <div class="cnc-form">
+          <div class="cnc-field"><label for="addr840Input">DB2.DBX 字节.位</label><input id="addr840Input" class="cnc-input" type="text" placeholder="例如 144.0 或 558.1" autocomplete="off"></div>
+          <button id="addr840Btn" class="btn primary cnc-calc-btn" type="button">反查</button>
+        </div>
+        <div id="addr840Result" class="cnc-result" aria-live="polite"></div>
+        <p class="cnc-note">也支持输入完整地址，例如 DB2.DBX558.1。5 开头报警的扩展地址与不扩展地址会分别显示。</p>
+      </div>
+      <div class="cnc-card">
+        <h3>DB1600.DBX 地址 → 828D 报警号</h3>
+        <div class="cnc-form">
+          <div class="cnc-field"><label for="addr828Input">DB1600.DBX 字节.位</label><input id="addr828Input" class="cnc-input" type="text" placeholder="例如 0.0 或 4000.7" autocomplete="off"></div>
+          <button id="addr828Btn" class="btn primary cnc-calc-btn" type="button">反查</button>
+        </div>
+        <div id="addr828Result" class="cnc-result" aria-live="polite"></div>
+        <p class="cnc-note">字节 0–30 为 828D 不扩展报警区（700xxx）；字节 4000–4124 为扩展报警区（701xxx）。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cnc-panel" id="panel-mcode" role="tabpanel" aria-labelledby="tab-mcode" hidden>
+    <div class="cnc-grid">
+      <div class="cnc-card">
+        <h3>M 代码 → DB 地址</h3>
+        <div class="cnc-form">
+          <div class="cnc-field"><label for="mForwardSystem">系统</label><select id="mForwardSystem" class="cnc-select"><option value="840">840D / ONE</option><option value="828">828D</option></select></div>
+          <div class="cnc-field"><label for="mForwardChannel">通道</label><input id="mForwardChannel" class="cnc-input" type="number" min="1" value="1" inputmode="numeric"></div>
+          <div class="cnc-field"><label for="mForwardCode">M 代码（0–99）</label><input id="mForwardCode" class="cnc-input" type="number" min="0" max="99" value="0" inputmode="numeric"></div>
+          <button id="mForwardBtn" class="btn primary cnc-calc-btn" type="button">计算</button>
+        </div>
+        <div id="mForwardResult" class="cnc-result" aria-live="polite"></div>
+        <p class="cnc-note">840D / ONE 通道 1–10；828D 通道 1–2。M 代码范围按原表 0–99。</p>
+      </div>
+      <div class="cnc-card">
+        <h3>DB 地址 → M 代码</h3>
+        <div class="cnc-form">
+          <div class="cnc-field"><label for="mReverseInput">地址</label><input id="mReverseInput" class="cnc-input" type="text" placeholder="例如 DB21.DBX197.7" autocomplete="off"></div>
+          <button id="mReverseBtn" class="btn primary cnc-calc-btn" type="button">反查</button>
+        </div>
+        <div id="mReverseResult" class="cnc-result" aria-live="polite"></div>
+        <p class="cnc-note">840D / ONE 使用 DB21–DB30、DBX194–206；828D 使用 DB2500–DB2501、DBX1000–1012。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cnc-panel" id="panel-param" role="tabpanel" aria-labelledby="tab-param" hidden>
+    <div class="cnc-grid">
+      <div class="cnc-card">
+        <h3>1451X 参数 → DB20 地址</h3>
+        <div class="cnc-form">
+          <div class="cnc-field"><label for="pA">14504 设定值</label><input id="pA" class="cnc-input" type="number" min="0" value="10" inputmode="numeric"></div>
+          <div class="cnc-field"><label for="pB">14506 设定值</label><input id="pB" class="cnc-input" type="number" min="0" value="10" inputmode="numeric"></div>
+          <div class="cnc-field"><label for="pType">参数类型</label><select id="pType" class="cnc-select"><option value="14510">14510（DBW，整数）</option><option value="14512">14512（DBB，字节）</option><option value="14514">14514（DBD，浮点数）</option></select></div>
+          <div class="cnc-field"><label for="pIndex">序号（从 0 开始）</label><input id="pIndex" class="cnc-input" type="number" min="0" value="0" inputmode="numeric"></div>
+          <button id="pForwardBtn" class="btn primary cnc-calc-btn" type="button">计算</button>
+        </div>
+        <div id="pForwardResult" class="cnc-result" aria-live="polite"></div>
+        <p class="cnc-note">按原表公式：14510 从 0 开始每项占 2 字节；14512 从 14510 之后开始每项 1 字节；14514 从 14512 之后开始每项 4 字节。14504/14506 设定值分别影响 14512/14514 的起始偏移。</p>
+      </div>
+      <div class="cnc-card">
+        <h3>DB20 偏移 → 1451X 序号</h3>
+        <div class="cnc-form">
+          <div class="cnc-field"><label for="pRevType">参数类型</label><select id="pRevType" class="cnc-select"><option value="14510">14510（DBW）</option><option value="14512">14512（DBB）</option><option value="14514">14514（DBD）</option></select></div>
+          <div class="cnc-field"><label for="pRevOffset">DB20 内偏移（字节）</label><input id="pRevOffset" class="cnc-input" type="number" min="0" value="0" inputmode="numeric"></div>
+          <button id="pRevBtn" class="btn primary cnc-calc-btn" type="button">反推</button>
+        </div>
+        <div id="pRevResult" class="cnc-result" aria-live="polite"></div>
+        <p class="cnc-note">使用上和左侧相同的 14504/14506 设定值。地址形如 DB20.DBW20 / DBB20 / DBD30，这里只需要输入偏移量 20 / 20 / 30。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cnc-panel" id="panel-safety" role="tabpanel" aria-labelledby="tab-safety" hidden>
+    <div class="cnc-card">
+      <h3>安全集成信号（DB18.DBX ↔ NCK 安全变量）</h3>
+      <div class="cnc-form">
+        <div class="cnc-field"><label for="safeCat">信号类别</label><select id="safeCat" class="cnc-select">
+          <option value="INSEP">INSEP · 外部输入 $A_INSE</option>
+          <option value="OUTSEP">OUTSEP · 外部输出 $A_OUTSE</option>
+          <option value="INSIP">INSIP · 内部输入 $A_INSI</option>
+          <option value="OUTSIP">OUTSIP · 内部输出 $A_OUTSI</option>
+          <option value="MARKERSIP">MARKERSIP · 中间继电器 $A_MARKERSI</option>
+          <option value="PLCSIOUT">PLCSIOUT · 单通道 NC→PLC $A_PLCSIOUT</option>
+          <option value="PLCSIIN">PLCSIIN · 单通道 PLC→NC $A_PLCSIIN</option>
+        </select></div>
+        <div class="cnc-field"><label for="safeIndex">信号序号</label><input id="safeIndex" class="cnc-input" type="number" min="1" value="1" inputmode="numeric"></div>
+        <button id="safeBtn" class="btn primary cnc-calc-btn" type="button">算地址</button>
+      </div>
+      <div id="safeResult" class="cnc-result" aria-live="polite"></div>
+      <div class="cnc-divider"></div>
+      <div class="cnc-form">
+        <div class="cnc-field"><label for="safeAddr">DB18.DBX 字节.位</label><input id="safeAddr" class="cnc-input" type="text" placeholder="例如 38.0" autocomplete="off"></div>
+        <button id="safeRevBtn" class="btn primary cnc-calc-btn" type="button">反查序号</button>
+      </div>
+      <div id="safeRevResult" class="cnc-result" aria-live="polite"></div>
+      <p class="cnc-note">INSEP / OUTSEP / INSIP / OUTSIP / MARKERSIP 序号 1–192；PLCSIOUT / PLCSIIN 序号 1–96。反向查询同样使用上方选择的类别。</p>
+    </div>
+  </section>
+
+  <section class="cnc-panel" id="panel-ncio" role="tabpanel" aria-labelledby="tab-ncio" hidden>
+    <div class="cnc-card">
+      <h3>NC 输入输出（$A_IN / $A_OUT / 模拟量）</h3>
+      <div class="cnc-form">
+        <div class="cnc-field"><label for="ncSystem">系统</label><select id="ncSystem" class="cnc-select"><option value="840">840D / ONE</option><option value="828">828D</option></select></div>
+        <div class="cnc-field"><label for="ncType">信号类型</label><select id="ncType" class="cnc-select"></select></div>
+        <div class="cnc-field"><label for="ncIndex">序号</label><input id="ncIndex" class="cnc-input" type="number" min="1" value="1" inputmode="numeric"></div>
+        <button id="ncBtn" class="btn primary cnc-calc-btn" type="button">算地址</button>
+      </div>
+      <div id="ncResult" class="cnc-result" aria-live="polite"></div>
+      <p class="cnc-note">840D / ONE：$A_IN 与 $A_OUT 序号 1–40，模拟量 $A_INA / $A_OUTA 序号 1–8；828D：仅提供 $A_IN 与 $A_OUT，序号 1–16。不同信号类型可用的地址项不同。</p>
+    </div>
+  </section>
+
+  <section class="cnc-panel" id="panel-num" role="tabpanel" aria-labelledby="tab-num" hidden>
+    <div class="cnc-card">
+      <h3>指针与进制换算</h3>
+      <div class="cnc-form">
+        <div class="cnc-field"><label for="numType">输入类型</label><select id="numType" class="cnc-select">
+          <option value="dec">十进制</option>
+          <option value="hex">十六进制</option>
+          <option value="bin">二进制</option>
+          <option value="ptr">P# 指针（如 P#31.7）</option>
+        </select></div>
+        <div class="cnc-field"><label for="numInput">数值</label><input id="numInput" class="cnc-input" type="text" value="255" autocomplete="off"></div>
+        <button id="numBtn" class="btn primary cnc-calc-btn" type="button">换算</button>
+      </div>
+      <div id="numResult" class="cnc-result" aria-live="polite"></div>
+      <p class="cnc-note">二进制最多支持 27 位（0–134217727）；指针按 18 位有效数据换算，超过 262143 不生成指针。常用公式：指针 P#字节.位 对应十进制 = 字节 × 8 + 位。</p>
+    </div>
+  </section>
+
+  <section class="cnc-panel" id="panel-signals" role="tabpanel" aria-labelledby="tab-signals" hidden>
+    <div class="cnc-card">
+      <h3>常用信号查询</h3>
+      <div class="cnc-form">
+        <div class="cnc-field"><label for="signalSearch">搜索信号名 / 中文说明 / 地址</label><input id="signalSearch" class="cnc-input" type="search" placeholder="例如 DB10.DBX56.1、急停、AUTOMATIC…" autocomplete="off"></div>
+        <button id="signalReset" class="btn cnc-calc-btn" type="button">清空</button>
+      </div>
+      <div class="cnc-meta"><span id="signalMeta" aria-live="polite"></span><button id="signalMore" class="btn cnc-more" type="button" hidden>加载更多</button></div>
+      <div id="signalList" class="cnc-signal-list"></div>
+      <div id="signalEmpty" class="cnc-empty" hidden>没有找到对应的常用信号。</div>
+      <p class="cnc-note">共收录常用信号 278 条；可按英文名、中文说明或地址搜索。</p>
+    </div>
+  </section>
+
+  <section class="cnc-panel" id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
+    <div class="cnc-card">
+      <h3>西门子官方资料入口</h3>
+      <div id="cncLinks" class="cnc-links"></div>
+      <p class="cnc-note">链接按原表“西门子网站大全”整理；需要下载手册、查产品资料或版本信息时优先从官方入口进入。</p>
+    </div>
+    <div class="cnc-card cnc-resource-card">
+      <h3>文章 / 软件 / 手册 <span class="cnc-status">整理中</span></h3>
+      <p class="cnc-placeholder">后续会在这里分享数控相关文章、软件、手册和调试资料；当前先提供上面的计算工具与常用信号查询。</p>
+      <div class="cnc-plan-row"><span>报警排查文章</span><span>维修调试软件</span><span>系统手册</span><span>参数备份资料</span></div>
+    </div>
+  </section>
+
+  <p class="cnc-footnote">工具结果仅供参考；现场维修请遵守设备厂安全规程。</p>
+  <div class="cnc-back"><a class="btn" href="index.html">← 返回个人主页</a></div>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <span>数控维修调试工具 · 结果仅供参考</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="cnc-data.js?v=20261220a"></script>
+<script src="cnc.js?v=20261220a"></script>
+</body>
+</html>

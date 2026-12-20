@@ -126,11 +126,26 @@ html[data-theme="light"] .btn.primary{color:#fff}
 .chip:hover{color:var(--text);border-color:var(--line2)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#1a1204;font-weight:600}
 html[data-theme="light"] .chip.on{color:#fff}
-.toolbar-right{display:flex;gap:8px;flex-wrap:wrap}
+.toolbar-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.view-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--panel)}
+.view-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:5px 10px;border-radius:8px;cursor:pointer;min-height:30px}
+.view-btn.on{background:var(--accent);color:#1a1204;font-weight:700}
+html[data-theme="light"] .view-btn.on{color:#fff}
+.view-btn:hover{color:var(--text)}
+.view-btn.on:hover{color:#1a1204}
+html[data-theme="light"] .view-btn.on:hover{color:#fff}
 .control{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:8px 12px;font-size:12.5px;outline:none}
 .control:focus{border-color:var(--accent)}
 .control.search{min-width:210px}
 .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.video-grid.is-list{grid-template-columns:1fr;gap:8px}
+.video-grid.is-list .video-card{flex-direction:row;align-items:stretch}
+.video-grid.is-list .v-thumb{flex:0 0 150px;width:150px;border-bottom:0;border-right:1px solid var(--line)}
+.video-grid.is-list .v-body{padding:10px 14px;gap:6px}
+.video-grid.is-list .v-title{font-size:13px;line-height:1.45;min-height:0}
+.video-grid.is-list .v-foot{padding-top:6px}
+.video-grid.is-list .v-platform{left:7px;top:7px;font-size:10px;padding:2px 7px}
+.video-grid.is-list .v-views{right:7px;bottom:7px;font-size:10px}
 .video-card{display:flex;flex-direction:column;gap:0;background:linear-gradient(165deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:.18s}
 .video-card:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 12px 28px rgba(0,0,0,.18)}
 .v-thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1b2634,#0f1720);overflow:hidden;border-bottom:1px solid var(--line)}
@@ -231,12 +246,22 @@ html[data-theme="light"] .chip.on{color:#fff}
 .article-title{font-size:13.5px;line-height:1.6;font-weight:600}
 .article-go{font-size:11.5px;color:var(--accent2);font-weight:600}
 .wechat-articles-empty{margin:0;background:var(--panel2);border:1px dashed var(--line2);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.miniapp-card{display:flex;align-items:center;gap:18px;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.miniapp-card::before{content:"";position:absolute;right:-50px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(7,193,96,.18),transparent 68%)}
+.miniapp-icon{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#07c160;color:#fff;font-family:Consolas,monospace;font-weight:700;font-size:11px;letter-spacing:.04em}
+.miniapp-copy{min-width:0;position:relative}
+.miniapp-copy h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.miniapp-status{font-size:10.5px;color:var(--accent);border:1px solid var(--line2);background:var(--bg2);padding:2px 8px;border-radius:999px;font-weight:600}
+.miniapp-copy p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7;max-width:750px}
+.miniapp-plan{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.miniapp-plan span{font-size:11px;color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:4px 9px;border-radius:999px}
 .hscroll-hint{display:none}
 .mobile-dock{display:none}
 .english-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(120deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--text);transition:.18s}
 .english-banner:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .english-banner-main{display:flex;align-items:center;gap:14px;min-width:0}
 .english-banner-mark{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent2),#7c5cff);color:#fff;font-family:Consolas,monospace;font-weight:700;font-size:14px;letter-spacing:.06em}
+.english-banner-mark.cnc-mark{background:linear-gradient(140deg,var(--accent),#f0763a);color:#1a1204;font-size:12px;letter-spacing:.02em}
 .english-banner b{display:block;font-size:15px;margin-bottom:4px}
 .english-banner p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
 .english-banner p strong{color:var(--accent);font-family:Consolas,monospace}
@@ -352,8 +377,19 @@ html[data-theme="light"] .chip.on{color:#fff}
   .dock-item:active{background:rgba(255,255,255,.06)}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   .modal-body{grid-template-columns:1fr}
-  .wechat-card{align-items:flex-start;flex-wrap:wrap}
-  .wechat-qr{margin-left:0}
+  .wechat-card{flex-direction:column;align-items:stretch;gap:14px;padding:18px}
+  .wechat-mark{width:48px;height:48px;border-radius:14px}
+  .wechat-copy{width:100%}
+  .wechat-card p{font-size:12.5px}
+  .wechat-qr{align-self:center;margin:2px 0 0}
+  .miniapp-card{align-items:flex-start;gap:12px;padding:16px}
+  .miniapp-icon{width:46px;height:46px;border-radius:13px;font-size:10px}
+  .miniapp-copy h3{font-size:14.5px}
+  .miniapp-copy p{font-size:12px}
+  .view-btn{min-height:36px}
+  .video-grid.is-list .v-thumb{flex-basis:118px;width:118px}
+  .video-grid.is-list .v-body{padding:9px 10px}
+  .video-grid.is-list .v-title{font-size:12.5px}
   .resource-strip{padding:16px}
   .footer-in{padding:22px 16px calc(32px + env(safe-area-inset-bottom))}
   .toolbar-right{width:100%}
