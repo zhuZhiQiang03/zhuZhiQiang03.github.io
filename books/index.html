@@ -696,8 +696,24 @@ body.reading .main{min-width:0}
 .back-home:hover{color:var(--accent);border-color:var(--accent)}
 @media (max-width:720px){.back-home{font-size:0;padding:6px 9px;line-height:1}.back-home::before{content:"←";font-size:15px;line-height:1}}
 </style>
+<style id="wb-boot-style">
+#wb-boot{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f7f4ee;color:#211d19;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-align:center;padding:24px}
+#wb-boot .wb-spin{width:28px;height:28px;border:2px solid rgba(0,0,0,.12);border-top-color:#8a5a3b;border-radius:50%;animation:wbspin .8s linear infinite}
+#wb-boot b{font-size:16px}
+#wb-boot .wb-sub{color:#7c7368;font-size:12.5px;max-width:320px}
+#wb-boot a{color:#8a5a3b;text-decoration:none;font-size:12.5px;border:1px solid #d8ccbc;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.5)}
+@keyframes wbspin{to{transform:rotate(360deg)}}
+@media (prefers-color-scheme:dark){#wb-boot{background:#182231;color:#e6edf5}#wb-boot .wb-sub{color:#a8b6c8}#wb-boot a{color:#b49be0;border-color:#3a4a5e;background:rgba(255,255,255,.05)}}
+</style>
 </head>
 <body>
+<div id="wb-boot" role="status" aria-live="polite">
+  <div class="wb-spin" aria-hidden="true"></div>
+  <b>正在加载书籍工作台…</b>
+  <div class="wb-sub">首次打开可能需要几秒，请稍候。</div>
+  <a href="../index.html">返回个人主页</a>
+</div>
+
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
@@ -2730,5 +2746,6 @@ function onReadScroll() {
 }
 
 </script>
+<script>window.addEventListener("load",function(){var b=document.getElementById("wb-boot");if(b)b.remove();});</script>
 </body>
 </html>
