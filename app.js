@@ -642,6 +642,25 @@
   });
   $('#toolModal').addEventListener('click', function (e) { if (e.target === $('#toolModal')) closeTool(); });
 
+  // ---------- 手机底部「工作台」入口弹窗 ----------
+  function openDeskModal() {
+    const modal = $('#deskModal');
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.classList.add('no-scroll');
+    $('#deskClose').focus();
+  }
+  function closeDeskModal() {
+    const modal = $('#deskModal');
+    if (!modal) return;
+    modal.hidden = true;
+    if ($('#toolModal').hidden && $('#qrModal').hidden) document.body.classList.remove('no-scroll');
+  }
+  const dockDesks = $('#dockDesks');
+  if (dockDesks) dockDesks.addEventListener('click', openDeskModal);
+  if ($('#deskClose')) $('#deskClose').addEventListener('click', closeDeskModal);
+  if ($('#deskModal')) $('#deskModal').addEventListener('click', function (e) { if (e.target === $('#deskModal')) closeDeskModal(); });
+
   // ---------- 二维码大图弹窗 ----------
   function openQrModal(src, name, copy) {
     if (!src) return;
@@ -674,6 +693,7 @@
     if (e.key !== 'Escape') return;
     if (!$('#qrModal').hidden) closeQrModal();
     if (!$('#toolModal').hidden) closeTool();
+    if (!$('#deskModal').hidden) closeDeskModal();
   });
 
   // ---------- 公众号 ----------

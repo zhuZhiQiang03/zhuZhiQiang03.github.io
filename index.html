@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"免费资料怎么领？","acceptedAnswer":{"@type":"Answer","text":"B站动态置顶是免费获取资料的方法；抖音简介里也写了免费的资料分享都在公开群。"}},{"@type":"Question","name":"电气工具库的结果可以直接用于工程设计吗？","acceptedAnswer":{"@type":"Answer","text":"工具用于快速估算与学习参考；工程选型、保护整定与安全校验请以设备手册、现场条件和现行规范为准。"}}]}
 </script>
 <link rel="icon" href="assets/avatar.jpg">
-<link rel="stylesheet" href="styles.css?v=20261220c">
+<link rel="stylesheet" href="styles.css?v=20261220d">
 </head>
 <body>
 <div class="bg-grid" aria-hidden="true"></div>
@@ -38,7 +38,7 @@
       <a href="#tools">电气工具库</a>
       <a href="cnc.html">数控专栏</a>
       <a href="english.html?v=20261220c">英语专栏</a>
-      <a href="books/index.html">书籍分享</a>
+      <a href="books/index.html#/books">书籍分享</a>
       <a href="life/index.html">人生工作台</a>
       <a href="knowledge/index.html">资料库</a>
       <a href="#wechat">公众号</a>
@@ -185,12 +185,12 @@
       <div><span class="sec-no">07 / BOOKS</span><h2>书籍分享</h2></div>
       <p>克里希那穆提 · 觉察工作台：从此刻的困惑出发，把主题、原文和反问放在眼前；也可以直接进藏书阁通读。</p>
     </div>
-    <a class="english-banner book-banner" href="books/index.html">
+    <a class="english-banner book-banner" href="books/index.html#/books">
       <div class="english-banner-main">
         <img class="book-banner-cover" src="assets/krishnamurti-cover.jpg" alt="克里希那穆提全集封面" width="320" height="320" loading="lazy">
         <div><b>克里希那穆提 · 觉察工作台</b><p>问心 / 主题文库 / 藏书阁 / 我的觉察 / 一周回看 / 全文阅读。<strong>95</strong> 册中文全文 · <strong>78</strong> 册英文原著 · 40 个主题 · 1,424 段原文；中文条目附英文版书名对照。</p></div>
       </div>
-      <span class="english-banner-go">进入书籍分享 →</span>
+      <span class="english-banner-go">进入藏书阁 →</span>
     </a>
   </section>
 
@@ -328,6 +328,36 @@
   </div>
 </div>
 
+<div class="modal" id="deskModal" hidden>
+  <div class="modal-panel desk-panel" role="dialog" aria-modal="true" aria-labelledby="deskTitle">
+    <button class="modal-close" id="deskClose" type="button" aria-label="关闭工作台入口">×</button>
+    <h3 id="deskTitle">工作台入口</h3>
+    <p class="desk-sub">手机版已适配，书籍、人生和资料库都可以直接打开。</p>
+    <div class="desk-list">
+      <a class="desk-link" href="books/index.html#/books">
+        <b>书籍分享 · 克里希那穆提觉察工作台</b>
+        <span>直接进入藏书阁；问心 / 主题文库 / 中文全文 / 英文原著 / 觉察笔记</span>
+      </a>
+      <a class="desk-link" href="life/index.html">
+        <b>高性价比人生工作台</b>
+        <span>672 条建议 · 检索全部 / 行动清单 / 场景清单 / 决策助手 / 数据备份</span>
+      </a>
+      <a class="desk-link" href="knowledge/index.html">
+        <b>戒色资料库 · 溯源知识库</b>
+        <span>22 份资料 / 36 篇实操指南 / 36 天学习路线 / 全文检索 / 原文库</span>
+      </a>
+      <a class="desk-link" href="english.html?v=20261220c">
+        <b>英语专栏</b>
+        <span>1,238 个工控电气词条；发音、复制、Word / CSV 序号中英对照导出</span>
+      </a>
+      <a class="desk-link" href="cnc.html">
+        <b>数控专栏</b>
+        <span>840D / 828D / ONE 报警地址、M 代码、信号与资料入口</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <nav class="mobile-dock" aria-label="手机快捷操作">
   <a class="dock-item" href="#accounts">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><path d="M4 12h16"/></svg>
@@ -341,6 +371,10 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/></svg>
     <span>工具</span>
   </a>
+  <button class="dock-item" type="button" id="dockDesks" aria-haspopup="dialog" aria-controls="deskModal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></svg>
+    <span>工作台</span>
+  </button>
   <button class="dock-item" type="button" id="dockShare">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
     <span>分享</span>
@@ -351,6 +385,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js?v=20261220b"></script>
-<script src="app.js?v=20261220b"></script>
+<script src="app.js?v=20261220c"></script>
 </body>
 </html>
