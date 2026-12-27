@@ -146,6 +146,9 @@ html[data-theme="light"] .view-btn.on:hover{color:#fff}
 .video-grid.is-list .v-foot{padding-top:6px}
 .video-grid.is-list .v-platform{left:7px;top:7px;font-size:10px;padding:2px 7px}
 .video-grid.is-list .v-views{right:7px;bottom:7px;font-size:10px}
+@media (min-width:1200px){
+  .video-grid:not(.is-list){grid-template-columns:repeat(6,minmax(0,1fr))}
+}
 .video-card{display:flex;flex-direction:column;gap:0;background:linear-gradient(165deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:.18s}
 .video-card:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 12px 28px rgba(0,0,0,.18)}
 .v-thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1b2634,#0f1720);overflow:hidden;border-bottom:1px solid var(--line)}
