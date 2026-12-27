@@ -41,6 +41,7 @@
 
 - 桌面快捷方式：`C:\Users\Administrator\Desktop\朱同学个人主页.lnk`
 - 或直接双击 `C:\Users\Administrator\Documents\朱同学个人主页\index.html`
+- 默认使用明亮（浅色）主题；右上角 `◐` 可切换深色，手动选择保存在 `localStorage` 的 `zhu-theme`，没有保存过时始终默认明亮。
 
 ## 英语专栏
 
