@@ -24,6 +24,11 @@
     try { localStorage.setItem('zhu-theme', next); } catch (e) {}
   });
 
+  document.addEventListener('zhu:themechange', function (e) {
+    var t = e && e.detail && e.detail.theme;
+    if (t === 'dark' || t === 'light') { paintMeta(); syncBtn(); }
+  });
+
   var toastTimer = null;
   function toast(msg) {
     var el = document.getElementById('toast');

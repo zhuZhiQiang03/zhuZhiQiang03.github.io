@@ -59,6 +59,12 @@
       "short_name": "面试题库",
       "url": "/plc-interview.html",
       "description": "电气元件 / 编程 / 现场排查 300 题，含答案"
+    },
+    {
+      "name": "电气名词解释",
+      "short_name": "电气名词",
+      "url": "/electrical-terms.html",
+      "description": "105 个电气名词，按六类整理，可搜索"
     }
   ]
 }

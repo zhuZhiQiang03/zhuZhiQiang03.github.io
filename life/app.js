@@ -13,7 +13,7 @@ function ensureDetails(cb){
   if(DETAILS_LOADING._started) return;
   DETAILS_LOADING._started=true;
   const s=document.createElement('script');
-  s.src='details.js?v=20261231m';
+  s.src='details.js?v=20261231n';
   s.onload=function(){
     const D=window.__HPG_V2_DETAILS__||{};
     DATA.forEach(function(x){ const d=D[x.id]; if(d){ x.benefit=d[0]||''; x.note=d[1]||''; x.source=d[2]||''; } else { x.benefit=x.benefit||''; x.note=x.note||''; x.source=x.source||''; } });
