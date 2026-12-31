@@ -1622,3 +1622,8 @@ body.kb-open .modal-panel{max-height:calc(var(--vvh,100vh) - 24px)}
 .english-banner-mark.er-mark{background:linear-gradient(140deg,#0ea5e9,#6366f1);color:#fff;box-shadow:0 8px 18px rgba(79,70,229,.26);font-size:13px;letter-spacing:.02em}
 .er-banner{background:linear-gradient(160deg,color-mix(in srgb,var(--accent2) 9%,var(--panel)),var(--panel) 66%)}
 .er-banner::before{background:linear-gradient(180deg,#38bdf8,transparent)}
+
+/* 六关学习路线专栏卡片（index.html → course-route.html） */
+.english-banner-mark.cr-mark{background:linear-gradient(140deg,#f59e0b,#dc2626);color:#fff;box-shadow:0 8px 18px rgba(220,38,38,.22);font-size:13px;letter-spacing:.02em}
+.cr-banner{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel) 66%)}
+.cr-banner::before{background:linear-gradient(180deg,#fbbf24,transparent)}

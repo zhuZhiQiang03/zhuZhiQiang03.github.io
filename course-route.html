@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>电气自动化入门 · 六关学习路线｜朱同学的工控笔记</title>
+<meta name="description" content="把《正再入门电气自动化课程大纲 2026.5.5》剔除序言与宣传内容，只提取学习路线：6 关、34 个课时、146 个小节，含每关导语与总结、每课时教学目标与一句话总结；可搜索、标记已学完、#lesson-2.1 深链直达。">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="电气自动化入门 · 六关学习路线">
+<meta property="og:description" content="6 关、34 个课时、146 个小节：从电路基础与安全规范，到 PLC 入门、核心进阶、系统集成与项目案例，一张按顺序走的课程路线。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/course-route.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/course-route.html">
+<link rel="alternate" type="application/rss+xml" title="朱同学的工控笔记 · 更新动态" href="https://zhuzhiqiang03.github.io/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231r">
+<link rel="stylesheet" href="course-route.css?v=20261231r">
+</head>
+<body class="english-page cr-page">
+<a class="skip-link" href="#route">跳到六关路线</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>六关学习路线 · COURSE ROUTE</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">个人主页</a>
+      <a href="learn.html">视频路线</a>
+      <a href="course-route.html" class="on">六关路线</a>
+      <a href="plc-roadmap.html">学习导图</a>
+      <a href="index.html#tools">电气工具库</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg></button>
+  </div>
+</header>
+
+<main class="courses-page cr-main" id="top">
+  <div class="courses-hero cr-hero">
+    <a class="courses-back" href="learn.html">← 返回学习路线</a>
+    <div class="eyebrow">COURSE ROUTE · 六关学习路线</div>
+    <h1>电气自动化入门，<br><span>按六关一步步走。</span></h1>
+    <p>把《正再入门电气自动化课程大纲 2026.5.5》里的<strong>学习路线</strong>单独抽出来：从第 0 关的电路基础与安全规范，到第 1 关的电气基础搭建、第 2 关的 PLC 入门、第 3 关的核心进阶、第 4 关的系统集成，最后到第 5 关的四个项目案例。序言里的个人经历、行业吐槽和报名话术都删掉了，正文里的讲义表格也不搬——这里只有<strong>关卡、课时、小节</strong>，以及每课的教学目标与一句话总结。</p>
+    <div class="qi-stats" id="crStats" aria-label="内容统计"></div>
+    <p class="qi-src">内容整理自《正再入门电气自动化课程大纲 2026.5.5》（原作者版权所有）：只提取学习路线相关的关卡名称、关卡导语与总结、课时名称、教学目标、小节标题与一句话总结；序言（入行真相、个人经历、培训机构逻辑、报名三问等）、正文讲义与表格、证书清单细则、按学历划分的职业发展路线均已剔除。原大纲中重复的小节编号已按顺序重排，2.3 的教学目标被误写成 2.4 的内容也已按其小节改正。</p>
+  </div>
+
+  <section class="courses-section" id="route" aria-label="六关学习路线">
+    <div class="sec-head">
+      <h2>六关路线</h2>
+      <p id="crCount">6 关 · 按顺序走</p>
+    </div>
+
+    <div class="cr-tools">
+      <div class="cr-row">
+        <div class="qi-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="crSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜课时或小节，例如：模拟量、Modbus、伺服、WinCC、选型…" aria-label="搜索课时与小节">
+          <button class="qi-clear" id="crClear" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
+        </div>
+        <div class="cr-opts">
+          <button class="btn sm" id="crOnlyUndone" type="button" aria-pressed="false" title="只看还没标记已学完的课时">只看未学</button>
+          <button class="btn sm" id="crExpandAll" type="button" aria-pressed="true" title="展开或收起全部课时小节">全部收起</button>
+          <button class="btn sm" id="crCopyLink" type="button" title="复制当前地址（带 #lesson-2.1 之类的定位）">复制链接</button>
+        </div>
+      </div>
+      <div class="cr-row cr-row-prog">
+        <div class="qi-progress">
+          <span class="qi-progress-copy">已学 <b id="crDone">0</b> / <span id="crTotal">34</span> 课时</span>
+          <div class="qi-progress-track" id="crTrack" role="progressbar" aria-label="课时学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="crBar"></i></div>
+        </div>
+        <button class="btn sm" id="crReset" type="button">重置进度</button>
+        <span class="cr-foot-note">学习进度只保存在当前浏览器</span>
+      </div>
+      <nav class="cr-nav" id="crNav" aria-label="关卡快捷跳转"></nav>
+      <p class="cr-match" id="crMatch" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="cr-levels" id="crLevels"></div>
+    <div class="qi-empty" id="crEmpty" hidden>
+      <b>没有符合条件的课时</b>
+      <p id="crEmptyText">换一个更短的关键词试试，比如「模拟量」「Modbus」或「伺服」；也可以关掉「只看未学」。</p>
+      <button class="btn primary" id="crEmptyReset" type="button">清空筛选</button>
+    </div>
+    <noscript><p class="qi-empty">六关路线由脚本渲染，请开启 JavaScript 后查看。</p></noscript>
+  </section>
+
+  <section class="courses-section" id="more" aria-label="接着看">
+    <div class="sec-head">
+      <h2>路线看完，接着去哪</h2>
+      <p>把大纲变成能检索的细节、能动手的图和能刷的题</p>
+    </div>
+    <div class="ab-grid">
+      <a class="ab-card" href="plc-roadmap.html">
+        <span class="ab-card-tag">ROADMAP</span>
+        <b>PLC 学习路线导图</b>
+        <span>6 个阶段、7 份资料、956 个知识节点：选型公式、电气绘图、Modbus 报文、BOM 与项目流程都能搜到。</span>
+        <em>打开学习导图 →</em>
+      </a>
+      <a class="ab-card" href="learn.html">
+        <span class="ab-card-tag">LEARNING PATHS</span>
+        <b>视频学习路线</b>
+        <span>电工入门、PLC 实战、数控与现场排故三条路线，每一步都配了对应的原视频，可勾选记录进度。</span>
+        <em>看视频路线 →</em>
+      </a>
+      <a class="ab-card" href="commissioning.html">
+        <span class="ab-card-tag">COMMISSIONING</span>
+        <b>设备架线调试流程</b>
+        <span>学完第 4 关去现场：11 步调试手册——定点定位、通电通气、IO 与轴点位、视觉、跑料、CT 优化。</span>
+        <em>看调试流程 →</em>
+      </a>
+      <a class="ab-card" href="plc-interview.html">
+        <span class="ab-card-tag">INTERVIEW</span>
+        <b>PLC 面试题库</b>
+        <span>电气元件、编程、现场排查共 300 题，第 2 版带答案与解析；可搜索、折叠答案、标记已掌握。</span>
+        <em>去刷题 →</em>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <a href="learn.html" style="color:var(--muted);text-decoration:none">视频路线</a>
+    <a href="plc-roadmap.html" style="color:var(--muted);text-decoration:none">PLC 学习导图</a>
+    <a href="commissioning.html" style="color:var(--muted);text-decoration:none">架线调试</a>
+    <a href="english-reading.html" style="color:var(--muted);text-decoration:none">双语阅读</a>
+    <span id="footerUpdated">6 关 · 34 课时 · 整理于 2026-12-31</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="page-common.js?v=20261231r"></script>
+<script src="course-route-data.js?v=20261231r"></script>
+<script src="course-route.js?v=20261231r"></script>
+<script src="site.js?v=20261231r"></script>
+</body>
+</html>

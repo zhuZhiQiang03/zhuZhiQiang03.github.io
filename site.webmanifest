@@ -83,6 +83,12 @@
       "short_name": "双语阅读",
       "url": "/english-reading.html",
       "description": "新概念英语第二册 60 篇课文，逐句英汉对照"
+    },
+    {
+      "name": "六关学习路线",
+      "short_name": "六关路线",
+      "url": "/course-route.html",
+      "description": "电气自动化入门六关学习路线：6 关 34 课时 146 小节"
     }
   ]
 }
