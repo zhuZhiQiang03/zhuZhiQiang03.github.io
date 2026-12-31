@@ -962,6 +962,7 @@
     { type: 'section', id: 'about', icon: '☺', title: '关于 & 常见问题', sub: '作者简介、合作方式与常见疑问', kind: '板块', hay: '关于 简介 合作 faq 常见问题 联系'.toLowerCase() },
     { type: 'link', href: 'courses.html', icon: '▷', title: '视频课程', sub: 'PLC 入门、数控维修、现场排故系统课 · 筹备中', kind: '页面', hay: '课程 视频课 系统课 plc 数控 排故 开课 学习'.toLowerCase() },
     { type: 'link', href: 'english.html', icon: 'EN', title: '工控电气英语词汇库', sub: '14 个分类、1,238 个词条，支持发音与导出', kind: '页面', hay: '英语 词汇 单词 english 翻译'.toLowerCase() },
+    { type: 'link', href: 'english-reading.html', icon: '读', title: '英语双语阅读 · 新概念二 60 篇', sub: '60 篇课文、607 句英汉逐句对照：点句发音、遮中文自测、搜句子、记进度', kind: '页面', hay: '英语 阅读 课文 双语 新概念 新概念英语 第二册 精读 朗读 翻译 english reading'.toLowerCase() },
     { type: 'link', href: 'cnc.html', icon: 'CN', title: '数控维修调试小工具', sub: '840D / 828D / ONE 报警、M 代码与资料入口', kind: '页面', hay: '数控 840d 828d one 报警 m代码 维修 调试 cnc'.toLowerCase() },
     { type: 'link', href: 'garden.html', icon: '❖', title: '个人园地（完整页）', sub: '三个离线工作台的完整入口', kind: '页面', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
     { type: 'link', href: 'updates.html', icon: '↻', title: '更新动态', sub: '最新视频、图文与课程进展，支持 RSS 订阅', kind: '页面', hay: '更新 动态 rss 订阅 feed 最近 发布'.toLowerCase() },

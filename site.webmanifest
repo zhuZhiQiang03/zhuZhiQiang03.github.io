@@ -77,6 +77,12 @@
       "short_name": "架线调试",
       "url": "/commissioning.html",
       "description": "11 步设备架线调试现场手册，含现场配图"
+    },
+    {
+      "name": "英语双语阅读",
+      "short_name": "双语阅读",
+      "url": "/english-reading.html",
+      "description": "新概念英语第二册 60 篇课文，逐句英汉对照"
     }
   ]
 }
