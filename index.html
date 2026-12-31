@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>朱同学的工控笔记 · 个人主页</title>
-<meta name="description" content="朱同学的工控笔记：工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记。全平台账号、视频合集、电气工具库、数控专栏与工控电气英语专栏。">
+<meta name="description" content="朱同学的工控笔记：工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记。全平台账号、视频与公众号图文合集、11 个现场常用电气估算工具、工控电气英语词汇与数控维修调试专栏。">
 <meta name="theme-color" content="#f3f6fa">
 <meta property="og:type" content="website">
 <meta property="og:title" content="朱同学的工控笔记 · 个人主页">
-<meta property="og:description" content="全平台账号、351 条视频与笔记链接、11 个现场常用电气估算工具、工控电气英语词汇专栏、数控工具、克里希那穆提书籍分享、高性价比人生工作台和个人资料库。">
+<meta property="og:description" content="朱同学的工控笔记：工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记。全平台账号、视频与公众号图文合集、11 个现场常用电气估算工具、工控电气英语词汇与数控维修调试专栏。">
 <meta property="og:url" content="https://zhuzhiqiang03.github.io/">
 <meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/preview.png?v=20261227a">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 </script>
 <link rel="icon" href="assets/avatar.jpg">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261227b">
+<link rel="stylesheet" href="styles.css?v=20261231a">
 </head>
 <body>
 <div class="bg-grid" aria-hidden="true"></div>
@@ -33,16 +33,12 @@
       <span class="brand-text"><b>朱同学的工控笔记</b><small>工业自动化 · 电气 · PLC</small></span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a href="#accounts">扫码直达</a>
+      <a href="#accounts">全平台直达</a>
       <a href="#start">学习路径</a>
-      <a href="#videos">视频合集</a>
-      <a href="#tools">电气工具库</a>
-      <a href="cnc.html">数控专栏</a>
-      <a href="english.html?v=20261220c">英语专栏</a>
-      <a href="books/index.html?v=20261222a#/books">书籍分享</a>
-      <a href="life/index.html?v=20261222a">人生工作台</a>
-      <a href="knowledge/index.html?v=20261222a">资料库</a>
-      <a href="#wechat">公众号</a>
+      <a href="#videos">视频图文</a>
+      <a href="#tools">电气工具</a>
+      <a href="#columns">专题专栏</a>
+      <a href="#garden">个人园地</a>
       <a href="#about">关于</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
@@ -83,11 +79,21 @@
 
   <section id="accounts" class="section">
     <div class="section-head">
-      <div><span class="sec-no">01 / SOCIAL</span><h2>自媒体矩阵</h2></div>
+      <div><span class="sec-no">01 / SOCIAL</span><h2>全平台直达</h2></div>
       <p>全平台同名「朱同学的工控笔记」：扫码或点击卡片，直接打开对应平台主页 / 关注页。</p>
     </div>
     <div class="account-grid" id="accountGrid"></div>
     <div class="share-panel" id="shareBar"></div>
+    <div id="wechat" class="wechat-anchor">
+      <div class="wechat-card" id="wechatCard"></div>
+    </div>
+    <div class="miniapp-inline" id="miniapp">
+      <span class="miniapp-inline-mark" aria-hidden="true">MINI</span>
+      <div class="miniapp-inline-copy">
+        <b>朱同学的工控笔记小程序 <span class="miniapp-status">开发中</span></b>
+        <span>电气工具随身算 · 英语词汇随身查 · 数控工具 / 报警查询；上线后此处放真实小程序码。</span>
+      </div>
+    </div>
   </section>
 
   <section id="start" class="section">
@@ -112,8 +118,8 @@
 
   <section id="videos" class="section">
     <div class="section-head">
-      <div><span class="sec-no">03 / VIDEOS</span><h2>视频合集</h2></div>
-      <p>B站 / 抖音 / 小红书已发布的视频与笔记，共 <b id="videoCount"></b> 条，点开直接跳转到原平台。</p>
+      <div><span class="sec-no">03 / WORKS</span><h2>视频与图文</h2></div>
+      <p>B站 / 抖音 / 小红书视频与公众号图文统一汇总，共 <b id="videoCount"></b> 条，点开直接跳转到原平台。</p>
     </div>
     <div id="featuredVideo"></div>
     <div class="video-toolbar">
@@ -134,7 +140,7 @@
           <button type="button" class="view-btn on" data-view="grid" aria-pressed="true">网格</button>
           <button type="button" class="view-btn" data-view="list" aria-pressed="false">列表</button>
         </div>
-        <input id="videoSearch" class="control search" type="search" placeholder="搜索视频标题…" aria-label="搜索视频标题">
+        <input id="videoSearch" class="control search" type="search" placeholder="搜索视频与图文标题…" aria-label="搜索视频与图文标题">
       </div>
     </div>
     <div id="videoGrid" class="video-grid"></div>
@@ -153,140 +159,97 @@
     <p class="disclaimer">工具结果用于快速估算与学习参考；工程设计、选型与安全校验请以设备手册、现场条件和现行规范为准。</p>
   </section>
 
-  <section id="english" class="section">
+  <section id="columns" class="section">
     <div class="section-head">
-      <div><span class="sec-no">05 / ENGLISH</span><h2>英语专栏</h2></div>
-      <p>工控电气常用英语词汇，按分类整理，支持中英文搜索与点击复制。</p>
+      <div><span class="sec-no">05 / COLUMNS</span><h2>专题专栏</h2></div>
+      <p>工控电气英语词汇与西门子数控维修调试工具，独立成页、随查随用。</p>
     </div>
-    <a class="english-banner" href="english.html?v=20261220c">
-      <div class="english-banner-main">
-        <span class="english-banner-mark">EN</span>
-        <div><b>工控电气英语词汇库</b><p>PLC / HMI、传感器、电机、通信、机器人等 14 个分类，共 <strong>1,238</strong> 个词条；点词条发音 / 复制，支持导出 Word / CSV。</p></div>
+    <div class="column-grid">
+      <a class="english-banner" id="english" href="english.html?v=20261220c">
+        <div class="english-banner-main">
+          <span class="english-banner-mark">EN</span>
+          <div><b>工控电气英语词汇库</b><p>PLC / HMI、传感器、电机、通信、机器人等 14 个分类，共 <strong>1,238</strong> 个词条；点词条发音 / 复制，支持导出 Word / CSV。</p></div>
+        </div>
+        <span class="english-banner-go">进入英语专栏 →</span>
+      </a>
+      <a class="english-banner" id="cnc" href="cnc.html">
+        <div class="english-banner-main">
+          <span class="english-banner-mark cnc-mark">CNC</span>
+          <div><b>数控维修调试小工具</b><p>840D / 828D / ONE 常用换算、信号与资料入口；后续持续加入文章、软件和手册。</p></div>
+        </div>
+        <span class="english-banner-go">进入数控专栏 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="garden" class="section">
+    <div class="section-head">
+      <div><span class="sec-no">06 / PERSONAL GARDEN</span><h2>个人园地</h2></div>
+      <p>阅读、生活与学习方面的个人工作台，和工控主线分开整理，内容照常可用。</p>
+    </div>
+    <div class="garden-strip">
+      <div class="garden-strip-head">
+        <b>三个离线工作台</b>
+        <a class="btn" href="garden.html">进入个人园地 →</a>
       </div>
-      <span class="english-banner-go">进入英语专栏 →</span>
-    </a>
-  </section>
-
-  <section id="cnc" class="section">
-    <div class="section-head">
-      <div><span class="sec-no">06 / CNC</span><h2>数控专栏</h2></div>
-      <p>面向西门子 SINUMERIK 的现场工具：报警号地址互查、M 代码、1451X、安全信号和常用信号查询。</p>
-    </div>
-    <a class="english-banner" href="cnc.html">
-      <div class="english-banner-main">
-        <span class="english-banner-mark cnc-mark">CNC</span>
-        <div><b>数控维修调试小工具</b><p>840D / 828D / ONE 常用换算、信号与资料入口；后续持续加入文章、软件和手册。</p></div>
-      </div>
-      <span class="english-banner-go">进入数控专栏 →</span>
-    </a>
-  </section>
-
-  <section id="books" class="section">
-    <div class="section-head">
-      <div><span class="sec-no">07 / BOOKS</span><h2>书籍分享</h2></div>
-      <p>克里希那穆提 · 觉察工作台：从此刻的困惑出发，把主题、原文和反问放在眼前；也可以直接进藏书阁通读。</p>
-    </div>
-    <a class="english-banner book-banner" href="books/index.html?v=20261222a#/books">
-      <div class="english-banner-main">
-        <img class="book-banner-cover" src="assets/krishnamurti-cover.jpg" alt="克里希那穆提全集封面" width="320" height="320" loading="lazy">
-        <div><b>克里希那穆提 · 觉察工作台</b><p>问心 / 主题文库 / 藏书阁 / 我的觉察 / 一周回看 / 全文阅读。<strong>95</strong> 册中文全文 · <strong>78</strong> 册英文原著 · 40 个主题 · 1,424 段原文；中文条目附英文版书名对照。</p></div>
-      </div>
-      <span class="english-banner-go">进入藏书阁 →</span>
-    </a>
-  </section>
-
-  <section id="life" class="section">
-    <div class="section-head">
-      <div><span class="sec-no">08 / LIFE WORKBENCH</span><h2>高性价比人生工作台</h2></div>
-      <p>把《高性价比人生指南》的 672 条建议，变成随时可以检索、取舍和复盘的执行清单。</p>
-    </div>
-    <a class="english-banner" href="life/index.html?v=20261222a">
-      <div class="english-banner-main">
-        <span class="english-banner-mark">LIFE</span>
-        <div><b>高性价比人生 · 个人工作台</b><p>检索全部 / 行动清单 / 场景清单 / 决策助手 / 统计复盘 / 数据备份；本地存储，可导入导出。</p></div>
-      </div>
-      <span class="english-banner-go">进入人生工作台 →</span>
-    </a>
-  </section>
-
-  <section id="knowledge" class="section">
-    <div class="section-head">
-      <div><span class="sec-no">09 / KNOWLEDGE BASE</span><h2>戒色资料库</h2></div>
-      <p>戒色资料聚合工作台 · 溯源知识库：22 份资料、36 篇实操指南、36 天学习路线、75 条溯源卡片、1,316 页可检索原文。</p>
-    </div>
-    <a class="english-banner" href="knowledge/index.html?v=20261222a">
-      <div class="english-banner-main">
-        <span class="english-banner-mark cnc-mark">资料</span>
-        <div><b>戒色资料聚合工作台 · 溯源知识库</b><p>实操指南 / 学习路线 / 资料总库 / 溯源卡片 / 全文检索 / 原文库 / 主题脉络；研读与收藏保存在本机浏览器。</p></div>
-      </div>
-      <span class="english-banner-go">进入资料库 →</span>
-    </a>
-  </section>
-
-  <section id="wechat" class="section">
-    <div class="section-head">
-      <div><span class="sec-no">10 / WECHAT</span><h2>微信公众号</h2></div>
-      <p>视频之外，把问题写成能反复查的图文；微信扫一扫二维码即可关注。</p>
-    </div>
-    <div class="wechat-card" id="wechatCard"></div>
-    <div class="wechat-articles" id="wechatArticles"></div>
-  </section>
-
-  <section id="miniapp" class="section">
-    <div class="section-head">
-      <div><span class="sec-no">11 / MINI PROGRAM</span><h2>微信小程序</h2></div>
-      <p>把电气工具、英语词汇和数控小工具装进口袋，正在开发中。</p>
-    </div>
-    <div class="miniapp-card">
-      <div class="miniapp-icon" aria-hidden="true">MINI</div>
-      <div class="miniapp-copy">
-        <h3>朱同学的工控笔记小程序 <span class="miniapp-status">开发中</span></h3>
-        <p>正在把常用工具和资料整理成微信小程序版本，方便现场随时打开。上线后这里会放真实的小程序码，现在暂不放二维码。</p>
-        <div class="miniapp-plan"><span>电气工具随身算</span><span>英语词汇随身查</span><span>数控工具 / 报警查询</span></div>
+      <div class="garden-items">
+        <a class="garden-item" id="books" href="garden.html#books">
+          <span class="garden-item-mark">BOOKS</span>
+          <b>书籍分享 · 克里希那穆提觉察工作台</b>
+          <span>95 册中文全文 · 78 册英文原著 · 40 个主题</span>
+        </a>
+        <a class="garden-item" id="life" href="garden.html#life">
+          <span class="garden-item-mark">LIFE</span>
+          <b>高性价比人生 · 个人工作台</b>
+          <span>672 条建议 · 检索 / 行动清单 / 决策助手</span>
+        </a>
+        <a class="garden-item" id="knowledge" href="garden.html#knowledge">
+          <span class="garden-item-mark cnc-mark">资料</span>
+          <b>戒色资料聚合工作台 · 溯源知识库</b>
+          <span>22 份资料 · 36 篇实操指南 · 1,316 页原文</span>
+        </a>
       </div>
     </div>
   </section>
 
   <section id="about" class="section">
     <div class="section-head">
-      <div><span class="sec-no">12 / ABOUT</span><h2>关于 & 合作</h2></div>
+      <div><span class="sec-no">07 / ABOUT & FAQ</span><h2>关于 & 常见问题</h2></div>
+      <p>关于作者、合作方式与常见疑问，看这一屏就够了。</p>
     </div>
-    <div class="about-grid">
-      <div class="panel about-copy">
-        <h3>朱同学的工控笔记</h3>
-        <p id="aboutBio"></p>
-        <p class="muted">免费资料分享在公开群；合作、课程、企业培训请私信任一平台。</p>
+    <div class="about-faq-grid">
+      <div class="about-side">
+        <div class="panel about-copy">
+          <h3>朱同学的工控笔记</h3>
+          <p id="aboutBio"></p>
+          <p class="muted">免费资料分享在公开群；合作、课程、企业培训请私信任一平台。</p>
+        </div>
+        <div class="panel about-facts">
+          <div><span>常驻</span><b>江苏 · 江阴</b></div>
+          <div><span>方向</span><b>电气自动化 / PLC / 数控 / 机器人</b></div>
+          <div><span>内容</span><b>实战教程 · 维修案例 · 工具分享</b></div>
+        </div>
       </div>
-      <div class="panel about-facts">
-        <div><span>常驻</span><b>江苏 · 江阴</b></div>
-        <div><span>方向</span><b>电气自动化 / PLC / 数控 / 机器人</b></div>
-        <div><span>内容</span><b>实战教程 · 维修案例 · 工具分享</b></div>
+      <div class="faq-side" id="faq">
+        <div class="faq-list">
+          <details>
+            <summary>免费资料怎么领？</summary>
+            <p>B站动态置顶是免费获取资料的方法；抖音简介里也写了「免费的资料分享都在公开群」。资料以平台最新说明为准。</p>
+          </details>
+          <details>
+            <summary>B站、抖音、小红书哪个更新最快？</summary>
+            <p>三个平台都会更新，内容形式不同：B站偏系统教程，抖音偏短视频速览，小红书偏图文笔记。本站把已发布的内容统一汇总，方便从任意平台过来查看。</p>
+          </details>
+          <details>
+            <summary>电气工具库的结果可以直接用于工程设计吗？</summary>
+            <p>本站工具用于快速估算与学习参考；工程选型、保护整定与安全校验请以设备手册、现场条件和现行规范为准。</p>
+          </details>
+          <details>
+            <summary>合作怎么联系？</summary>
+            <p>合作请私信 B站 / 抖音 / 小红书任一平台，备注来意与时间。公众号和视频号都可在本页扫码关注，也可微信搜索「朱同学的工控笔记」。</p>
+          </details>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section id="faq" class="section">
-    <div class="section-head">
-      <div><span class="sec-no">13 / FAQ</span><h2>常见问题</h2></div>
-      <p>关于资料、平台和合作，先看这里。</p>
-    </div>
-    <div class="faq-list">
-      <details>
-        <summary>免费资料怎么领？</summary>
-        <p>B站动态置顶是免费获取资料的方法；抖音简介里也写了「免费的资料分享都在公开群」。资料以平台最新说明为准。</p>
-      </details>
-      <details>
-        <summary>B站、抖音、小红书哪个更新最快？</summary>
-        <p>三个平台都会更新，内容形式不同：B站偏系统教程，抖音偏短视频速览，小红书偏图文笔记。本站把已发布的内容统一汇总，方便从任意平台过来查看。</p>
-      </details>
-      <details>
-        <summary>电气工具库的结果可以直接用于工程设计吗？</summary>
-        <p>本站工具用于快速估算与学习参考；工程选型、保护整定与安全校验请以设备手册、现场条件和现行规范为准。</p>
-      </details>
-      <details>
-        <summary>合作怎么联系？</summary>
-        <p>合作请私信 B站 / 抖音 / 小红书任一平台，备注来意与时间。公众号和视频号都可在本页扫码关注，也可微信搜索「朱同学的工控笔记」。</p>
-      </details>
     </div>
   </section>
 </main>
@@ -305,7 +268,7 @@
     <p class="qr-desc" id="qrDesc">微信扫一扫，或长按识别二维码</p>
     <img class="qr-big" id="qrImg" alt="">
     <div class="qr-actions">
-      <button class="btn pri" id="qrCopy" type="button" data-copy="朱同学的工控笔记">复制公众号名称</button>
+      <button class="btn primary" id="qrCopy" type="button" data-copy="朱同学的工控笔记">复制公众号名称</button>
     </div>
   </div>
 </div>
@@ -331,22 +294,10 @@
 
 <div class="modal" id="deskModal" hidden>
   <div class="modal-panel desk-panel" role="dialog" aria-modal="true" aria-labelledby="deskTitle">
-    <button class="modal-close" id="deskClose" type="button" aria-label="关闭工作台入口">×</button>
-    <h3 id="deskTitle">工作台入口</h3>
-    <p class="desk-sub">手机版已适配，书籍、人生和资料库都可以直接打开。</p>
+    <button class="modal-close" id="deskClose" type="button" aria-label="关闭入口列表">×</button>
+    <h3 id="deskTitle">更多入口</h3>
+    <p class="desk-sub">手机版已适配，专栏与个人园地都可以直接打开。</p>
     <div class="desk-list">
-      <a class="desk-link" href="books/index.html?v=20261222a#/books">
-        <b>书籍分享 · 克里希那穆提觉察工作台</b>
-        <span>直接进入藏书阁；问心 / 主题文库 / 中文全文 / 英文原著 / 觉察笔记</span>
-      </a>
-      <a class="desk-link" href="life/index.html?v=20261222a">
-        <b>高性价比人生工作台</b>
-        <span>672 条建议 · 检索全部 / 行动清单 / 场景清单 / 决策助手 / 数据备份</span>
-      </a>
-      <a class="desk-link" href="knowledge/index.html?v=20261222a">
-        <b>戒色资料库 · 溯源知识库</b>
-        <span>22 份资料 / 36 篇实操指南 / 36 天学习路线 / 全文检索 / 原文库</span>
-      </a>
       <a class="desk-link" href="english.html?v=20261220c">
         <b>英语专栏</b>
         <span>1,238 个工控电气词条；发音、复制、Word / CSV 序号中英对照导出</span>
@@ -354,6 +305,10 @@
       <a class="desk-link" href="cnc.html">
         <b>数控专栏</b>
         <span>840D / 828D / ONE 报警地址、M 代码、信号与资料入口</span>
+      </a>
+      <a class="desk-link" href="garden.html">
+        <b>个人园地</b>
+        <span>书籍分享 · 高性价比人生工作台 · 戒色资料库</span>
       </a>
     </div>
   </div>
@@ -374,7 +329,7 @@
   </a>
   <button class="dock-item" type="button" id="dockDesks" aria-haspopup="dialog" aria-controls="deskModal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></svg>
-    <span>工作台</span>
+    <span>更多</span>
   </button>
   <button class="dock-item" type="button" id="dockShare">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
@@ -386,6 +341,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js?v=20261220b"></script>
-<script src="app.js?v=20261227a"></script>
+<script src="app.js?v=20261231a"></script>
 </body>
 </html>
