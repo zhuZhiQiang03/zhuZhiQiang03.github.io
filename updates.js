@@ -122,7 +122,6 @@
   if (metaEl) metaEl.textContent = '共 ' + fmt(workCount) + ' 条视频与图文 · 数据更新于 ' + (DATA.updatedAt || '—');
 
   // ---------- 筛选 ----------
-  var state = { filter: 'all', shown: 60 };
   var filters = [
     { key: 'all', label: '全部' },
     { key: 'course', label: '课程' },
@@ -131,6 +130,13 @@
     { key: 'xhs', label: '小红书' },
     { key: 'wechat', label: '公众号' }
   ];
+  var initFilter = 'all';
+  try {
+    var fm = /[?&]f=([a-z]+)/.exec(location.search || '');
+    if (fm) initFilter = fm[1];
+  } catch (e) {}
+  if (!filters.some(function (f) { return f.key === initFilter; })) initFilter = 'all';
+  var state = { filter: initFilter, shown: 60 };
   function kindOf(it) {
     if (it.kind === 'course') return 'course';
     if (it.cls === 'b-bili') return 'bilibili';
@@ -145,6 +151,7 @@
   function renderFilters() {
     var counts = {};
     items.forEach(function (it) { var k = kindOf(it); counts[k] = (counts[k] || 0) + 1; });
+    if (state.filter !== 'all' && !counts[state.filter]) state.filter = 'all';
     var host = $('#updateFilters');
     if (!host) return;
     host.innerHTML = filters.filter(function (f) { return f.key === 'all' || counts[f.key]; }).map(function (f) {
@@ -205,6 +212,9 @@
       if (!b) return;
       state.filter = b.dataset.filter;
       state.shown = 60;
+      try {
+        if (history.replaceState) history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : location.pathname + '?f=' + b.dataset.filter);
+      } catch (err) {}
       renderFilters();
       renderList();
       var cur = filterHost.querySelector('[aria-selected="true"]');

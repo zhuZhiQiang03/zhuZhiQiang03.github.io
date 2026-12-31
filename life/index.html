@@ -9,7 +9,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>高性价比人生 · 个人工作台</title>
 <meta name="description" content="高性价比人生 · 个人工作台：672 条可检索的生活建议、行动清单、场景清单、决策助手与统计复盘，本地存储、可导入导出。">
-<meta name="theme-color" content="#2563a6">
+<meta name="theme-color" content="#2563a6" data-light="#2563a6" data-dark="#0f1623">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -339,6 +340,13 @@ input[type=checkbox]{accent-color:var(--brand)}
 @keyframes wbspin{to{transform:rotate(360deg)}}
 @media (prefers-color-scheme:dark){#wb-boot{background:#182231;color:#e6edf5}#wb-boot .wb-sub{color:#a8b6c8}#wb-boot a{color:#b49be0;border-color:#3a4a5e;background:rgba(255,255,255,.05)}}
 </style>
+<style id="upg-touch">
+/* 触控目标（移动端） */
+@media (max-width:760px){
+  .btn.sm{min-height:36px;padding:6px 11px}
+  .scene-opt{min-height:38px;padding:9px 14px}
+}
+</style>
 </head>
 <body>
 <div id="wb-boot" role="status" aria-live="polite">
@@ -603,7 +611,8 @@ input[type=checkbox]{accent-color:var(--brand)}
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=20261231k"></script>
+<script src="app.js?v=20261231l"></script>
 <script>window.addEventListener("load",function(){var b=document.getElementById("wb-boot");if(b)b.remove();});</script>
+<script src="../site.js?v=20261231l"></script>
 </body>
 </html>

@@ -112,6 +112,45 @@
       '<span class="lp-video-v">' + esc(meta) + '</span></a>';
   }
 
+  var contBtn = document.getElementById('lpContinue');
+  function nextStep() {
+    for (var pi = 0; pi < PATHS.length; pi++) {
+      var p = PATHS[pi];
+      for (var si = 0; si < p.steps.length; si++) {
+        if (!done[p.steps[si].id]) return { path: p, step: p.steps[si], index: si };
+      }
+    }
+    return null;
+  }
+  function syncContinue() {
+    if (!contBtn) return;
+    var nx = nextStep();
+    if (!nx) {
+      contBtn.disabled = true;
+      contBtn.textContent = '全部完成 ✓';
+      contBtn.title = '三条路线的步骤都已勾完';
+      return;
+    }
+    contBtn.disabled = false;
+    contBtn.textContent = '继续学习：' + nx.step.title;
+    contBtn.title = '跳到「' + nx.path.name + '」第 ' + (nx.index + 1) + ' 步';
+  }
+  if (contBtn) contBtn.addEventListener('click', function () {
+    var nx = nextStep();
+    if (!nx) { toast('三条路线都勾完了，去课程页看看系统课'); return; }
+    var target = document.querySelector('#lpPaths [data-step="' + nx.step.id + '"]');
+    if (!target) return;
+    var li = target.closest('.lp-step');
+    if (li) {
+      li.classList.add('lp-focus');
+      setTimeout(function () { li.classList.remove('lp-focus'); }, 2400);
+    }
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (li) li.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    try { target.focus({ preventScroll: true }); } catch (e) {}
+  });
+
   function renderProgress() {
     var total = totalSteps(), n = 0;
     PATHS.forEach(function (p) { p.steps.forEach(function (s) { if (done[s.id]) n++; }); });
@@ -137,6 +176,7 @@
       });
       pathLeft.textContent = full ? '已走完 ' + full + ' / ' + PATHS.length + ' 条路线' : '三条路线 · 每条 5 步';
     }
+    syncContinue();
   }
 
   function renderPaths() {

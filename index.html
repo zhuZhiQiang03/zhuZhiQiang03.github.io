@@ -2,10 +2,10 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>朱同学的工控笔记 · 个人主页</title>
 <meta name="description" content="朱同学的工控笔记：工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记。全平台账号、视频与公众号图文合集、11 个现场常用电气估算工具、工控电气英语词汇与数控维修调试专栏。">
-<meta name="theme-color" content="#f3f6fa">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="朱同学的工控笔记">
 <meta property="og:locale" content="zh_CN">
@@ -36,8 +36,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261231k">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231l">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -205,7 +205,7 @@
       <p>工控电气英语词汇、西门子数控维修调试工具与视频课程，独立成页、随查随用。</p>
     </div>
     <div class="column-grid">
-      <a class="english-banner" id="english" href="english.html?v=20261231k">
+      <a class="english-banner" id="english" href="english.html?v=20261231l">
         <div class="english-banner-main">
           <span class="english-banner-mark">EN</span>
           <div><b>工控电气英语词汇库</b><p>PLC / HMI、传感器、电机、通信、机器人等 14 个分类，共 <strong>1,238</strong> 个词条；点词条发音 / 复制，支持导出 Word / CSV。</p></div>
@@ -371,7 +371,7 @@
         <b>视频课程 · 筹备中</b>
         <span>PLC 入门 / 数控维修 / 现场排故系统课，先看课程计划与开课通知</span>
       </a>
-      <a class="desk-link" href="english.html?v=20261231k">
+      <a class="desk-link" href="english.html?v=20261231l">
         <b>英语专栏</b>
         <span>1,238 个工控电气词条；发音、复制、Word / CSV 序号中英对照导出</span>
       </a>
@@ -430,7 +430,7 @@
   <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="全站搜索">
     <div class="cmdk-bar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input id="cmdkInput" type="text" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" aria-label="搜索视频、工具、专栏或板块" placeholder="搜索视频、工具、专栏，或跳转到板块…" autocomplete="off" spellcheck="false">
+      <input id="cmdkInput" type="text" enterkeyhint="search" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" aria-label="搜索视频、工具、专栏或板块" placeholder="搜索视频、工具、专栏，或跳转到板块…" autocomplete="off" spellcheck="false">
       <kbd class="kbd">Esc</kbd>
     </div>
     <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="搜索结果"></div>
@@ -445,8 +445,9 @@
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261231k"></script>
-<script src="quotes.js?v=20261231k"></script>
-<script src="app.js?v=20261231k"></script>
+<script src="data.js?v=20261231l"></script>
+<script src="quotes.js?v=20261231l"></script>
+<script src="app.js?v=20261231l"></script>
+<script src="site.js?v=20261231l"></script>
 </body>
 </html>

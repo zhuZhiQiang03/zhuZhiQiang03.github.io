@@ -62,6 +62,18 @@ const m = firstHtml.match(/\?v=([A-Za-z0-9._-]+)/);
 const current = m ? m[1] : '';
 const version = nextVersion(current);
 
+// 同步 Service Worker 的缓存版本号：新版本发布后旧缓存会在激活时自动清理
+try {
+  const swFile = path.join(ROOT, 'sw.js');
+  if (fs.existsSync(swFile)) {
+    const sw = fs.readFileSync(swFile, 'utf8');
+    const next = sw.replace(/const VERSION = '[^']*';/, `const VERSION = '${version}';`);
+    if (next !== sw) fs.writeFileSync(swFile, next, 'utf8');
+  }
+} catch (e) {
+  console.warn('同步 sw.js 版本号失败（已跳过）：' + (e && e.message));
+}
+
 const RE = /(\.(?:css|js|mjs|html|webp|jpg|jpeg|png|svg|ico|json|webmanifest))\?v=[A-Za-z0-9._-]+/g;
 let changed = 0;
 const files = listHtml(ROOT);

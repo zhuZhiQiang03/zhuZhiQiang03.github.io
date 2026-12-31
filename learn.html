@@ -2,10 +2,10 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>学习路线 · 从零到能干活的三条路线 | 朱同学的工控笔记</title>
 <meta name="description" content="把已发布的视频按学习顺序整理成三条路线：电工入门、PLC 实战、数控与现场排故。每一步都配了对应的原视频和站内工具，可勾选记录进度。">
-<meta name="theme-color" content="#f3f6fa">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="朱同学的工控笔记">
 <meta property="og:title" content="学习路线 · 朱同学的工控笔记">
@@ -20,8 +20,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261231k">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231l">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -55,6 +55,7 @@
     <div class="lp-progress" aria-live="polite">
       <div class="lp-progress-copy"><b id="lpDone">0</b><span> / </span><span id="lpTotal">15</span> 步已完成</div>
       <div class="lp-bar" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="lpBar"></i></div>
+      <button class="btn primary" id="lpContinue" type="button">继续学习</button>
       <button class="btn" id="lpReset" type="button">重置进度</button>
     </div>
     <p class="lp-msg" id="lpMsg"></p>
@@ -107,8 +108,9 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261231k"></script>
-<script src="page-common.js?v=20261231k"></script>
-<script src="learn.js?v=20261231k"></script>
+<script src="data.js?v=20261231l"></script>
+<script src="page-common.js?v=20261231l"></script>
+<script src="learn.js?v=20261231l"></script>
+<script src="site.js?v=20261231l"></script>
 </body>
 </html>

@@ -278,7 +278,7 @@
     renderFilters();
     renderVideos();
     const target = document.getElementById('videos');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target) { revealNow(target); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 
   function renderFilters() {
@@ -1066,6 +1066,19 @@
         histItems.push({ type: 'clear-hist', icon: '×', title: '清空最近搜索', kind: '操作' });
         pushGroup('最近搜索', histItems);
       }
+      /* 我的收藏（有收藏时才出现）：空搜索时直接在面板里打开 */
+      if (favSet.size) {
+        const favItems = [];
+        allWorks.forEach(function (v) {
+          if (!favSet.has(v.id)) return;
+          favItems.push({
+            type: 'work', icon: '★', title: v.title || '未命名内容',
+            sub: (v.isArticle ? '公众号图文' : v.pLabel + ' 视频') + (v.date ? ' · ' + v.date : ''),
+            kind: '收藏', url: v.url, hay: ''
+          });
+        });
+        pushGroup('我的收藏 · ' + favSet.size, favItems.slice(0, 6));
+      }
       pushGroup('热门搜索', HOT_TERMS.map(function (t) {
         return { type: 'query', icon: '⌕', title: t, sub: '查看相关内容', kind: '热词', q: t };
       }));
@@ -1131,6 +1144,7 @@
       const el = document.getElementById(it.id);
       if (!el) return;
       try { if (history.replaceState) history.replaceState(null, '', '#' + it.id); } catch (e) {}
+      revealNow(el);
       el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
       return;
     }
@@ -1243,6 +1257,21 @@
   });
 
   // ---------- 滚动渐显 ----------
+  /* 锚点跳转 / 指定滚动前先把目标从「渐显位移」状态里放出来，避免落点被 22px 位移带偏 */
+  function revealNow(el) {
+    if (!el || !el.classList || !el.classList.contains('reveal')) return;
+    el.style.transition = 'none';
+    el.classList.add('in');
+  }
+  document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (id) revealNow(document.getElementById(id));
+  }, true);
+  window.addEventListener('hashchange', function () {
+    try { revealNow(document.getElementById(location.hash.slice(1))); } catch (e) {}
+  });
   (function initReveal() {
     if (prefersReduced || !('IntersectionObserver' in window)) return;
     const targets = Array.prototype.slice.call(document.querySelectorAll('main > .section')).filter(function (el) {
@@ -1258,6 +1287,19 @@
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
     targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
     root.classList.add('reveal-ready');
+  })();
+
+  // ---------- 软键盘 / 动态视口：弹层高度跟随可视区域 ----------
+  (function initViewport() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    function sync() {
+      root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+      document.body.classList.toggle('kb-open', window.innerHeight - vv.height > 120);
+    }
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+    sync();
   })();
 
   // ---------- 初始化 ----------

@@ -2,10 +2,10 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>关于我 · 朱同学的工控笔记</title>
 <meta name="description" content="朱同学，03 年，江苏江阴，技校起步的电气自动化一线。从第一条视频到 380 条作品的时间线、现在在做的事、合作方式与联系方式。">
-<meta name="theme-color" content="#f3f6fa">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="朱同学的工控笔记">
 <meta property="og:title" content="关于我 · 朱同学的工控笔记">
@@ -20,8 +20,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261231k">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231l">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -225,9 +225,10 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261231k"></script>
-<script src="page-common.js?v=20261231k"></script>
-<script src="feedback.js?v=20261231k"></script>
-<script src="about.js?v=20261231k"></script>
+<script src="data.js?v=20261231l"></script>
+<script src="page-common.js?v=20261231l"></script>
+<script src="feedback.js?v=20261231l"></script>
+<script src="about.js?v=20261231l"></script>
+<script src="site.js?v=20261231l"></script>
 </body>
 </html>

@@ -352,6 +352,7 @@
   if (enThemeBtn) {
     const syncTheme = () => enThemeBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false');
     syncTheme();
+    document.addEventListener('zhu:themechange', syncTheme);
     enThemeBtn.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
       root.dataset.theme = next;

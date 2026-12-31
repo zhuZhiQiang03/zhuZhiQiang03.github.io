@@ -47,7 +47,7 @@
 | `garden-extra.js` | 园地补充：按标签从 `data.js` 挑歌与桌搭视频（各 3 条）；读取本机 `hpg_workbench_v2` 展示「生活实验」进度 |
 | `knowledge/covers/` + `knowledge/covers.js` | 资料总库 22 份资料的封面 / 缩略图（21 张 WebP，约 0.6 MB）与映射表：PDF 取原书封面或渲染首页，图片取原图缩略图 |
 | `update-data.mjs` | 从麦田工作台同步 B站/抖音视频与粉丝数，合并小红书快照、B站日期与封面映射 |
-| `release.mjs` | 一键发布：先重建 `feed.xml`，再刷新全站 HTML/JS 里的 `?v=` 版本号（含 `originals.js` / `details.js` / `passages.js` 等按需加载资源），`--push` 时提交并推送 GitHub Pages |
+| `release.mjs` | 一键发布：先重建 `feed.xml`，再刷新全站 HTML/JS 里的 `?v=` 版本号（含 `originals.js` / `details.js` / `passages.js` 等按需加载资源）并同步 `sw.js` 的 `VERSION`，`--push` 时提交并推送 GitHub Pages |
 | `favicon.ico` / `apple-touch-icon.png` | 站点图标（16/32/48 多尺寸 ICO 与 180×180 iOS 图标） |
 | `assets/icons/icon-192.png` / `icon-512.png` | PWA / manifest 图标 |
 | `assets/avatar-64.webp` / `avatar-160.webp` / `avatar-320.webp` | 头像多尺寸 WebP（1.8 KB / 7.3 KB / 19.9 KB），另有 `avatar-64.jpg`、`avatar-160.jpg` 兜底 |
@@ -56,7 +56,10 @@
 | `robots.txt` | 爬虫规则：允许全站，仅禁止 `/books/text/` 全文抓取，附 sitemap 地址 |
 | `sitemap.xml` | 站点地图（首页、课程页、学习路线、资源中心、关于我、数据看板、英语、数控、个人园地、更新动态） |
 | `404.html` | GitHub Pages 404 页面，含返回首页与常用入口（深浅色自适应） |
-| `site.webmanifest` | PWA manifest（名称、图标、主题色、独立窗口显示） |
+| `site.webmanifest` | PWA manifest（名称、图标、主题色、独立窗口显示、应用快捷方式：学习路线 / 资源中心 / 更新动态 / 英语专栏） |
+| `sw.js` | Service Worker：预缓存核心文件（首页、离线页、样式、脚本、图标），页面导航网络优先并回退缓存，静态资源 stale-while-revalidate；`VERSION` 由 `release.mjs` 随发布同步 |
+| `site.js` | 全站增强脚本：注册 Service Worker 与更新提示条、同源链接悬停 / 触摸预取、子页面自动注入「回到顶部」、系统深浅色切换时派发 `zhu:themechange` |
+| `offline.html` | 离线回退页（断网且页面未缓存时显示），提供 8 个常用入口与重试按钮，自动跟随深浅主题 |
 | `assets/icons/` | 平台应用图标（B站 / 抖音 / 小红书 / 视频号 / 公众号，SVG） |
 | `assets/qr/` | B站 / 抖音 / 小红书 / 视频号二维码（PNG/JPG，扫描打开对应平台） |
 | `assets/wechat-qr.jpg` | 微信公众号二维码 |
@@ -73,7 +76,8 @@
 
 - 在线地址：https://zhuzhiqiang03.github.io/
 - 本地预览：直接双击 `index.html`（或 `node serve.mjs` 后访问 `http://localhost:8790`）
-- 默认使用明亮（浅色）主题；右上角 `◐` 可切换深色，手动选择保存在 `localStorage` 的 `zhu-theme`，没有保存过时始终默认明亮。
+- 主题默认跟随系统（`prefers-color-scheme`）；右上角太阳 / 月亮按钮可手动切换，手动选择保存在 `localStorage` 的 `zhu-theme`，未手动选择时随系统深浅实时切换。
+- PWA：在线（https / localhost）首次访问后由 Service Worker 缓存核心文件，支持离线打开与「添加到主屏幕」；离线页为 `offline.html`。
 
 ## 首页结构（2026-12-31 合并）
 
@@ -170,6 +174,19 @@
 - **账号卡片**：显示各平台内容方向（`desc`）与更醒目的粉丝数字，二维码区域悬停微放大，卡片悬停带平台色光晕。
 - **课程页 / 园地页**：内联样式并入 `styles.css`，课程页新增 Hero 预览卡与「筹备中 → 录制与更新 → 正式上线」三阶段进度条；园地页、404、专栏页同步新页头与图标。
 - **工具弹窗**：数值结果首行高亮为橙色、输入框焦点环、弹窗入场动画；二维码 / 更多入口弹窗在手机端改为底部抽屉式圆角面板。
+
+## 离线可用与全站增强（2026-12-31 升级）
+
+- **PWA 离线可用**：`sw.js` 在 https / localhost 下注册，预缓存核心文件；页面导航走「网络优先 → 缓存 → `offline.html`」，样式 / 脚本网络优先并保留缓存兜底，图片 / 封面 / 字体走 stale-while-revalidate。断网时看过的页面仍可打开，没看过的落到离线页并提供常用入口。
+- **更新提示**：发布后新 Service Worker 安装完成时，底部出现「站点有新版本 · 立即刷新」，点击后跳过等待并自动刷新一次；标签页重新可见时主动检查更新。旧版本缓存（`zhu-site-*`）在新版本激活时自动清理。
+- **链接预取**：桌面悬停、手机触摸同源页面链接时，`site.js` 注入 `<link rel="prefetch">` 预取目标页（最多 12 个、按地址去重，`saveData` 或 2G 网络下关闭）。
+- **主题跟随系统**：未手动选择过主题时，首页、专栏页、课程页与全部工作台都跟随系统深浅色实时切换（含 `theme-color` 与按钮 `aria-pressed`）；手动切换后固定为用户选择并写入 `zhu-theme`。`books` 工作台新增深色主题与顶栏明暗按钮，四个工作台与主站配色统一。
+- **子页面回到顶部**：`site.js` 为没有自带「回到顶部」的页面注入同款按钮，滚动超过 600px 出现，位置避开手机底部安全区与底部快捷栏。
+- **命令面板**：新增「我的收藏 · N」分组（仅当有收藏时出现，最多 6 条）。
+- **学习路线**：新增「继续学习」按钮，自动定位到下一条未完成步骤并高亮；全部完成时置灰显示「全部完成 ✓」。
+- **更新动态**：类型筛选写入 URL（`?f=wechat` 等），刷新或分享后保持当前筛选；非法值自动回退为「全部」。
+- **手机与触控适配**：`viewport-fit=cover` + 安全区（`env(safe-area-inset-*)`）；输入框统一 16px 防止 iOS 自动缩放；顶栏导航、筛选 chip、按钮、复制按钮等触控目标提升到 38–44px；`@media (hover:none)` 关闭卡片 hover 位移与缩放；`touch-action: manipulation` 去掉双击缩放延迟；软键盘弹出时用 `visualViewport` 设置 `--vvh` 并压缩弹窗高度；`100dvh` 适配移动浏览器地址栏；≤360px 时首页按钮改为两列。
+- **锚点修复**：点击页内锚点或命令面板跳转前，先让目标板块跳过渐显位移，修复落点被顶栏遮挡的问题。
 
 ## 英语专栏
 

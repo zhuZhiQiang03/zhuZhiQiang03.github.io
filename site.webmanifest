@@ -4,7 +4,7 @@
   "description": "工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记：全平台账号、视频与图文、现场电气工具、英语词汇与数控专栏。",
   "lang": "zh-CN",
   "dir": "ltr",
-  "start_url": "/",
+  "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
@@ -22,6 +22,37 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "id": "/",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "shortcuts": [
+    {
+      "name": "学习路线",
+      "short_name": "学习路线",
+      "url": "/learn.html",
+      "description": "电工入门 / PLC 实战 / 数控与排故三条路线"
+    },
+    {
+      "name": "资源中心",
+      "short_name": "资源中心",
+      "url": "/resources.html",
+      "description": "仿真软件、博途、EPLAN、数控仿真与资料领取"
+    },
+    {
+      "name": "更新动态",
+      "short_name": "更新动态",
+      "url": "/updates.html",
+      "description": "最新视频、图文与课程进展"
+    },
+    {
+      "name": "英语专栏",
+      "short_name": "英语专栏",
+      "url": "/english.html",
+      "description": "1,238 个工控电气英语词条"
     }
   ]
 }

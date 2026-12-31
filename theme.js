@@ -27,6 +27,7 @@
     }
     meta();
   }
+  document.addEventListener('zhu:themechange', sync);
   if (btn) {
     btn.addEventListener('click', function () {
       var next = root.dataset.theme === 'dark' ? 'light' : 'dark';

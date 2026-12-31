@@ -13,7 +13,7 @@ function ensureDetails(cb){
   if(DETAILS_LOADING._started) return;
   DETAILS_LOADING._started=true;
   const s=document.createElement('script');
-  s.src='details.js?v=20261231k';
+  s.src='details.js?v=20261231l';
   s.onload=function(){
     const D=window.__HPG_V2_DETAILS__||{};
     DATA.forEach(function(x){ const d=D[x.id]; if(d){ x.benefit=d[0]||''; x.note=d[1]||''; x.source=d[2]||''; } else { x.benefit=x.benefit||''; x.note=x.note||''; x.source=x.source||''; } });
@@ -813,7 +813,8 @@ document.getElementById('cloudPasteFill').addEventListener('click',cloudPasteFil
 
 /* ===== 初始化（保持最后执行） ===== */
 document.getElementById('navTotal').textContent=DATA.length;
-try{var _zhuTheme=localStorage.getItem('zhu-theme');if(_zhuTheme==='dark'||_zhuTheme==='light')state.theme=_zhuTheme;}catch(e){}
+try{var _zhuTheme=localStorage.getItem('zhu-theme');if(_zhuTheme==='dark'||_zhuTheme==='light')state.theme=_zhuTheme;else{state.theme=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}}catch(e){}
+document.addEventListener('zhu:themechange',function(e){if(e&&e.detail&&e.detail.theme){state.theme=e.detail.theme;applyTheme(state.theme);}});
 applyTheme(state.theme||'light');
 renderDashboard();
 renderDailyBanner();

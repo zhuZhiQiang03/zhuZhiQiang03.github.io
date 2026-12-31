@@ -1109,3 +1109,70 @@ html.reveal-ready .reveal.in{opacity:1;transform:none}
   .gm-grid{grid-template-columns:1fr}
   .pr-card{padding:16px}
 }
+
+/* ---------- 12. 移动端与触控适配（补充） ---------- */
+a,button,[role="tab"],summary{touch-action:manipulation}
+a,button,[role="tab"]{-webkit-tap-highlight-color:transparent}
+
+/* 触屏没有 hover：取消卡片上的位移/缩放，避免点完「粘住」 */
+@media (hover:none){
+  .video-card:hover,.account-card:hover,.path-card:hover,.tool-card:hover,.english-banner:hover,.garden-item:hover,
+  .featured:hover,.lp-video:hover,.rs-item:hover,.update-row:hover,.ab-card:hover,.gm-item:hover,.course-card:hover,
+  .plan-card:hover,.st-top-row:hover,.desk-link:hover,.wechat-qr:hover,.to-top:hover{transform:none}
+  .video-card:hover .v-thumb>img,.featured:hover .featured-cover>img{transform:none}
+  .account-card:hover .account-qrbox{transform:none}
+  .path-card:hover .path-icon,.tool-card:hover .tool-icon{transform:none}
+  .english-banner:hover .english-banner-go{transform:none}
+  .account-card:hover,.video-card:hover,.tool-card:hover,.path-card:hover,.english-banner:hover{box-shadow:var(--shadow-sm)}
+}
+
+/* 动态视口：手机地址栏收起/展开、软键盘弹出时，弹层高度跟着可视区域走 */
+@supports (height: 100dvh){
+  .modal-panel{max-height:88dvh}
+  .cmdk{height:100dvh}
+  .cmdk-panel{max-height:78dvh}
+}
+body.kb-open .modal{align-items:flex-start;padding-top:12px}
+body.kb-open .modal-panel{max-height:calc(var(--vvh,100vh) - 24px)}
+
+/* 学习路线「继续学习」高亮目标步骤 */
+.lp-step.lp-focus{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+
+/* 回到顶部：无底部快捷栏的页面贴近底部 */
+.to-top.solo{right:16px;bottom:calc(20px + env(safe-area-inset-bottom))}
+
+@media (max-width:760px){
+  html{scroll-padding-bottom:88px}
+  .eyebrow{font-size:10.5px}
+  .sec-no{font-size:11px}
+  .u-badge{font-size:11px}
+  .chip-n{font-size:11px}
+  .account-handle{font-size:11px}
+  /* 触控目标：子页导航、返回链接、页脚链接、工具入口至少 40px 高 */
+  .courses-back,.garden-back{display:inline-flex;align-items:center;min-height:44px;padding:10px 0 8px;margin-bottom:10px}
+  .nav{gap:18px;font-size:12.5px}
+  .nav a{padding:11px 0}
+  .footer-in{gap:2px 16px;font-size:12px;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .footer-in a{display:inline-flex;align-items:center;min-height:36px}
+  .lp-tool{display:inline-flex;align-items:center;min-height:40px}
+  .lp-progress .btn{flex:1 1 auto;justify-content:center}
+  .lp-check{width:38px;height:38px;margin-top:0}
+  .view-btn{min-height:38px;padding:6px 12px}
+  .work-fav{width:40px;height:40px}
+  .search-wrap .control.search{font-size:16px}
+  .modal{padding:12px 12px max(12px,calc(10px + env(safe-area-inset-bottom)))}
+  .modal-panel{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  .cmdk{padding:6vh 10px calc(10px + env(safe-area-inset-bottom))}
+  .cmdk-panel{max-height:calc(100vh - 6vh - 20px);max-height:calc(100dvh - 6vh - 20px)}
+  .cmdk-bar input{font-size:16px}
+  .to-top.solo{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){
+  .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-actions .btn.primary{grid-column:1/-1}
+  .nav{gap:14px}
+  .toolbar-right{gap:6px}
+  .st-col span{font-size:9px}
+}
+
+.btn:disabled,.btn[disabled]{opacity:.55;cursor:default;pointer-events:none}
