@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLC 面试题库 · 电气元件 / 编程 / 现场排查 300 题（含答案） | 朱同学的工控笔记</title>
+<meta name="description" content="整理自《PLC 面试问题汇总》第 1 版、第 2 版与第 2 版答案的三百道工控面试题：电气元件 119 题、编程 61 题、现场排查 17 题、第 2 版编程 100+ 题；支持搜索、按类筛选、折叠答案、标记已掌握，手机端可直接刷。">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="PLC 面试题库 · 朱同学的工控笔记">
+<meta property="og:description" content="电气元件、编程、现场排查共 300 道 PLC 面试题，含第 2 版答案与梯形图配图，支持搜索与折叠答案。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/plc-interview.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/plc-interview.html">
+<link rel="alternate" type="application/rss+xml" title="朱同学的工控笔记 · 更新动态" href="https://zhuzhiqiang03.github.io/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231m">
+</head>
+<body>
+<a class="skip-link" href="#bank">跳到主要内容</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回朱同学个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>PLC 面试题库 · INTERVIEW BANK</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#bank">题库</a>
+      <a href="learn.html">学习路线</a>
+      <a href="resources.html">资源中心</a>
+      <a href="index.html">← 返回主页</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="courses-page qi-page" id="top">
+  <div class="courses-hero qi-hero">
+    <a class="courses-back" href="index.html">← 返回朱同学个人主页</a>
+    <div class="eyebrow">PLC INTERVIEW · 面试题库</div>
+    <h1>PLC 面试，<br><span>一题一题过。</span></h1>
+    <p>把《PLC 面试问题汇总》<strong>第 1 版</strong>（电气元件、编程、现场排查）和<strong>第 2 版</strong>（编程 100+ 题，含答案版解析）合在一起，共 <strong>300 题</strong>。支持关键词搜索、按类别筛选、折叠 / 展开答案、标记已掌握，难度 2 的题目原资料没有答案，可以先自己作答。题目配图（梯形图、软件表）已从原 PDF 抽出；搜索与掌握进度只保存在你现在的浏览器里。</p>
+    <div class="qi-stats" id="qiStats" aria-label="题库统计"></div>
+    <p class="qi-src">题目整理自 <strong>余工工工工</strong>（B 站 / 抖音）制作的《PLC 面试问题汇总》第 1 版、第 2 版及第 2 版答案，版权归原作者所有；本站仅做学习整理与检索排版，如有不妥请联系删除。</p>
+  </div>
+
+  <section class="courses-section" id="bank" aria-label="面试题库">
+    <div class="sec-head">
+      <h2>刷题</h2>
+      <p id="qiCount" aria-live="polite">共 300 题</p>
+    </div>
+
+    <div class="qi-tools">
+      <div class="qi-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="qiSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜题目或答案，例如：DDIV、看门狗、回原点、485…" aria-label="搜索题目或答案">
+        <button class="qi-clear" id="qiClear" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
+      </div>
+      <div class="chips qi-chips" id="qiChips" role="group" aria-label="按类别筛选"></div>
+      <div class="qi-bar">
+        <div class="qi-progress" aria-live="polite">
+          <div class="qi-progress-copy">已掌握 <b id="qiKnownN">0</b> / <span id="qiTotal">300</span></div>
+          <div class="qi-progress-track" role="progressbar" aria-label="已掌握进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="qiBar"></i></div>
+        </div>
+        <div class="qi-bar-actions">
+          <button class="btn sm" id="qiUnk" type="button" aria-pressed="false">只看未掌握</button>
+          <button class="btn sm" id="qiAnsAll" type="button" aria-pressed="false">展开全部答案</button>
+          <button class="btn sm" id="qiResetKnown" type="button">清空掌握记录</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="qi-list" id="qiList"></div>
+    <div class="qi-empty" id="qiEmpty" hidden>
+      <b>没有找到匹配的题目</b>
+      <p>换个关键词，或把筛选切回「全部」再试。</p>
+      <button class="btn primary" id="qiResetAll" type="button">重置搜索与筛选</button>
+    </div>
+    <noscript><p class="qi-empty">题库由脚本渲染，请开启 JavaScript 后查看。</p></noscript>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <a href="learn.html" style="color:var(--muted);text-decoration:none">学习路线</a>
+    <a href="resources.html" style="color:var(--muted);text-decoration:none">资源中心</a>
+    <a href="about.html" style="color:var(--muted);text-decoration:none">关于我</a>
+    <span id="footerUpdated">共 300 题 · 整理于 2026-12-31</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="page-common.js?v=20261231m"></script>
+<script src="plc-interview-data.js?v=20261231m"></script>
+<script src="plc-interview.js?v=20261231m"></script>
+<script src="site.js?v=20261231m"></script>
+</body>
+</html>

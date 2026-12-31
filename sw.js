@@ -1,8 +1,8 @@
 /* 站点 Service Worker：联网优先，断网时回退到本机缓存（看过的页面离线也能打开）
  * 版本号由 release.mjs 在每次发布时自动更新；CACHE 名随版本变化，旧缓存在激活时清理。 */
-const VERSION = '20261231l';
+const VERSION = '20261231m';
 const CACHE = 'zhu-site-' + VERSION;
-const CORE = ['./', 'offline.html', 'site.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'assets/icons/icon-192.png'];
+const CORE = ['./', 'offline.html', 'site.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'assets/icons/icon-192.png', 'plc-interview.html', 'plc-interview-data.js?v=' + VERSION, 'plc-interview.js?v=' + VERSION];
 const OFFLINE_URL = new URL('offline.html', self.location).href;
 
 function abs(u) {
@@ -105,7 +105,9 @@ function networkFirst(event, req) {
     if (res && res.ok) cachePut(event, req, res);
     return res;
   }).catch(function () {
-    return caches.match(req, { ignoreSearch: false }).then(function (hit) {
+    return caches.match(req).then(function (hit) {
+      return hit || caches.match(req, { ignoreSearch: true });
+    }).then(function (hit) {
       return hit || new Response('', { status: 504, statusText: 'offline' });
     });
   });

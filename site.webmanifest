@@ -53,6 +53,12 @@
       "short_name": "英语专栏",
       "url": "/english.html",
       "description": "1,238 个工控电气英语词条"
+    },
+    {
+      "name": "PLC 面试题库",
+      "short_name": "面试题库",
+      "url": "/plc-interview.html",
+      "description": "电气元件 / 编程 / 现场排查 300 题，含答案"
     }
   ]
 }

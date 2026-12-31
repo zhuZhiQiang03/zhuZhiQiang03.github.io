@@ -969,6 +969,7 @@
     { type: 'link', href: 'resources.html', icon: '⇩', title: '资源中心', sub: '仿真软件、博途、EPLAN、数控仿真、选型清单与资料领取', kind: '页面', hay: '资源 资料 软件 仿真 博途 eplan 网盘 下载 领取 群'.toLowerCase() },
     { type: 'link', href: 'about.html', icon: '☺', title: '关于我', sub: '我的经历时间线、现在在做什么、合作方式与联系方式', kind: '页面', hay: '关于 我 简介 经历 时间线 合作 联系 反馈 现在'.toLowerCase() },
     { type: 'link', href: 'stats.html', icon: '▦', title: '数据看板', sub: '380 条作品：平台对比、更新节奏、播放 Top 10、内容结构', kind: '页面', hay: '数据 看板 统计 播放 粉丝 排行 节奏 平台'.toLowerCase() },
+    { type: 'link', href: 'plc-interview.html', icon: '✎', title: 'PLC 面试题库', sub: '电气元件 / 编程 / 现场排查 300 题，第 2 版含答案，可搜索与折叠答案', kind: '页面', hay: '面试 题库 刷题 面试题 电气 编程 排查 答案 求职 跳槽'.toLowerCase() },
   ].map(function (it) { return Object.assign({}, it, { hay: ((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.hay || '')).toLowerCase() }); });
 
   const PALETTE_TOOLS = TOOLS.map(function (t) {
