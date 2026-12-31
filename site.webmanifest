@@ -65,6 +65,12 @@
       "short_name": "电气名词",
       "url": "/electrical-terms.html",
       "description": "105 个电气名词，按六类整理，可搜索"
+    },
+    {
+      "name": "PLC 学习路线导图",
+      "short_name": "学习导图",
+      "url": "/plc-roadmap.html",
+      "description": "6 个阶段、7 份资料的可交互思维导图"
     }
   ]
 }

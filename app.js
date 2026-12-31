@@ -971,6 +971,7 @@
     { type: 'link', href: 'stats.html', icon: '▦', title: '数据看板', sub: '380 条作品：平台对比、更新节奏、播放 Top 10、内容结构', kind: '页面', hay: '数据 看板 统计 播放 粉丝 排行 节奏 平台'.toLowerCase() },
     { type: 'link', href: 'plc-interview.html', icon: '✎', title: 'PLC 面试题库', sub: '电气元件 / 编程 / 现场排查 300 题，第 2 版含答案，可搜索与折叠答案', kind: '页面', hay: '面试 题库 刷题 面试题 电气 编程 排查 答案 求职 跳槽'.toLowerCase() },
     { type: 'link', href: 'electrical-terms.html', icon: '❖', title: '电气名词解释', sub: '105 个电气名词：电工基础 / 电力系统 / 电机 / 开关 / 接地 / 继电保护，可搜索', kind: '页面', hay: '名词 术语 解释 词典 电气名词 电工 电力系统 继电保护 接地 电动机 变压器 速查'.toLowerCase() },
+    { type: 'link', href: 'plc-roadmap.html', icon: '◈', title: 'PLC 学习路线导图', sub: '6 个阶段 × 7 份资料：思维导图可展开搜索，含元器件选型、电气绘图、Modbus、BOM 与开发流程', kind: '页面', hay: '学习路线 导图 思维导图 路线图 大纲 自学 元器件 选型 bom 图纸 modbus 开发流程 概览 新手 入门'.toLowerCase() },
   ].map(function (it) { return Object.assign({}, it, { hay: ((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.hay || '')).toLowerCase() }); });
 
   const PALETTE_TOOLS = TOOLS.map(function (t) {
