@@ -71,6 +71,12 @@
       "short_name": "学习导图",
       "url": "/plc-roadmap.html",
       "description": "6 个阶段、7 份资料的可交互思维导图"
+    },
+    {
+      "name": "设备架线调试流程",
+      "short_name": "架线调试",
+      "url": "/commissioning.html",
+      "description": "11 步设备架线调试现场手册，含现场配图"
     }
   ]
 }

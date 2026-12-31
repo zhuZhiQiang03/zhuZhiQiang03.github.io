@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>设备架线调试流程 · 11 步从定点定位到联机跑料与 CT 优化 | 朱同学的工控笔记</title>
+<meta name="description" content="非标自动化设备架线调试流程整理：设备定点定位、通电通气、IO 与轴点位调试（PLC / 运动控制卡）、仪表仪器、视觉调试、轴精度与视觉数据收集、通讯调试、单机带功能跑料、联机跑料验证、CT 优化与外观整理，共 11 步，含 34 张现场配图与 20 种常用仪器仪表清单，可搜索、可勾选进度。">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="设备架线调试流程 · 11 步走完 | 朱同学的工控笔记">
+<meta property="og:description" content="从定点定位、通电通气到 IO / 轴点位、视觉、数据收集、通讯、跑料、CT 优化与外观整理，33 页课件整理成可按步骤勾选的现场手册。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/commissioning.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/commissioning.html">
+<link rel="alternate" type="application/rss+xml" title="朱同学的工控笔记 · 更新动态" href="https://zhuzhiqiang03.github.io/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231p">
+</head>
+<body>
+<a class="skip-link" href="#steps">跳到调试步骤</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回朱同学个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>设备架线调试 · COMMISSIONING</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#overview">流程总览</a>
+      <a href="#steps">调试步骤</a>
+      <a href="plc-roadmap.html">学习导图</a>
+      <a href="index.html">← 返回主页</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="courses-page qi-page cm-page" id="top">
+  <div class="courses-hero qi-hero cm-hero">
+    <a class="courses-back" href="index.html">← 返回朱同学个人主页</a>
+    <div class="eyebrow">COMMISSIONING · 设备架线调试</div>
+    <h1>设备架线调试，<br><span>11 步走完。</span></h1>
+    <p>把 33 页《设备架线调试流程讲解》课件整理成一份能照着做的现场手册：从<strong>定点定位、通电通气</strong>，到 <strong>IO 与轴点位、仪表仪器、视觉、数据收集</strong>，再到<strong>通讯、单机跑料、联机验证、CT 优化与外观整理</strong>，每一步都有操作要点、合格判据和现场配图。支持关键词搜索，可逐步骤勾选完成进度；搜索与完成记录只保存在当前浏览器。</p>
+    <div class="qi-stats" id="cmStats" aria-label="内容统计"></div>
+    <p class="qi-src">资料整理自课件《设备架线调试流程讲解》2024 版 V1.1（教材主编：<strong>张荣强</strong>，更新日期 2024.06，共 33 页）；版权归原作者所有，本站仅做学习整理与排版，配图取自原课件，如有不妥请联系删除。</p>
+  </div>
+
+  <section class="courses-section" id="overview" aria-label="流程总览">
+    <div class="sec-head">
+      <h2>流程总览</h2>
+      <p>11 个步骤按顺序推进，点卡片直接跳到对应步骤</p>
+    </div>
+    <div class="cm-intro" id="cmIntro"></div>
+    <div class="cm-flow" id="cmFlow" aria-label="调试步骤快速跳转"></div>
+    <div class="cm-figs cm-figs-intro" id="cmIntroFigs"></div>
+  </section>
+
+  <section class="courses-section" id="steps" aria-label="调试步骤">
+    <div class="sec-head">
+      <h2>11 个调试步骤</h2>
+      <p id="cmCount" aria-live="polite">共 11 步</p>
+    </div>
+
+    <div class="qi-tools cm-tools">
+      <div class="qi-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="cmSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜步骤或要点，例如：脚杯、回原、千分表、127.0.0.102、CT…" aria-label="搜索调试步骤与操作要点">
+        <button class="qi-clear" id="cmClear" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
+      </div>
+      <div class="qi-bar">
+        <div class="qi-progress" aria-live="polite">
+          <div class="qi-progress-copy">已完成 <b id="cmDone">0</b> / <span id="cmTotal">11</span> 步</div>
+          <div class="qi-progress-track" role="progressbar" aria-label="调试步骤完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cmBar"></i></div>
+        </div>
+        <div class="qi-bar-actions">
+          <button class="btn sm" id="cmUndone" type="button" aria-pressed="false">只看未完成</button>
+          <button class="btn sm" id="cmResetDone" type="button">清空完成记录</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-list" id="cmList"></div>
+    <div class="qi-empty" id="cmEmpty" hidden>
+      <b>没有找到匹配的步骤</b>
+      <p>换个关键词，或把筛选切回「全部」再试。</p>
+      <button class="btn primary" id="cmResetAll" type="button">重置搜索与筛选</button>
+    </div>
+    <noscript><p class="qi-empty">步骤内容由脚本渲染，请开启 JavaScript 后查看。</p></noscript>
+  </section>
+
+  <section class="courses-section" id="more" aria-label="接着看">
+    <div class="sec-head">
+      <h2>架完线，接着看</h2>
+      <p>把流程走完，再用导图和题库把原理补上</p>
+    </div>
+    <div class="ab-grid">
+      <a class="ab-card" href="plc-roadmap.html">
+        <span class="ab-card-tag">ROADMAP</span>
+        <b>PLC 学习路线导图</b>
+        <span>6 个阶段、7 份资料、956 个知识节点：可展开、可搜索的思维导图，项目开发流程与 BOM 也在里面。</span>
+        <em>看学习导图 →</em>
+      </a>
+      <a class="ab-card" href="plc-interview.html">
+        <span class="ab-card-tag">INTERVIEW</span>
+        <b>PLC 面试题库</b>
+        <span>电气元件、编程、现场排查共 300 题，第 2 版带答案与解析；可搜索、折叠答案、标记已掌握。</span>
+        <em>去刷题 →</em>
+      </a>
+      <a class="ab-card" href="electrical-terms.html">
+        <span class="ab-card-tag">TERMS</span>
+        <b>电气名词解释</b>
+        <span>105 个常见电气名词，按电工基础、电力系统、电机、开关、接地、继电保护六类整理；可搜索。</span>
+        <em>去查名词 →</em>
+      </a>
+      <a class="ab-card" href="learn.html">
+        <span class="ab-card-tag">LEARNING PATHS</span>
+        <b>视频学习路线</b>
+        <span>电工入门、PLC 实战、数控与现场排故三条路线，每一步都配了对应的原视频，可勾选记录进度。</span>
+        <em>看视频路线 →</em>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <a href="plc-roadmap.html" style="color:var(--muted);text-decoration:none">PLC 学习导图</a>
+    <a href="plc-interview.html" style="color:var(--muted);text-decoration:none">PLC 面试题库</a>
+    <a href="electrical-terms.html" style="color:var(--muted);text-decoration:none">电气名词解释</a>
+    <a href="learn.html" style="color:var(--muted);text-decoration:none">学习路线</a>
+    <span id="footerUpdated">11 个调试步骤 · 整理于 2026-12-31</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="page-common.js?v=20261231p"></script>
+<script src="commissioning-data.js?v=20261231p"></script>
+<script src="commissioning.js?v=20261231p"></script>
+<script src="site.js?v=20261231p"></script>
+</body>
+</html>
