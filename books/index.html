@@ -800,11 +800,12 @@ body.reading .main{min-width:0}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
 
-<script src="covers.js?v=20261231i"></script>
-<script src="content.js?v=20261231i"></script>
+<script src="covers.js?v=20261231k"></script>
+<script src="content.js?v=20261231k"></script>
 <script>
 /* ================= 基础层：数据、存储、路由、搜索 ================= */
 const KB = window.__KB__ || { cats: [], themes: [], books: [], notext: [], en: [], passages: [], quotes: [] };
+if (!KB.passages) KB.passages = [];
 
 const THEME_BY_ID = {};
 KB.themes.forEach(t => { THEME_BY_ID[t.id] = t; });
@@ -812,12 +813,42 @@ const BOOK_BY_ID = KB.books;
 const CAT_BY_ID = {};
 KB.cats.forEach(c => { CAT_BY_ID[c.id] = c; });
 
+/* 原文摘录（约 1MB）已拆分到 passages.js：首页只加载主题与书目，进入主题原文、书目详情或问心搜索时按需加载 */
+const PASS_TOTAL = KB.ptotal || 0;
+const THEME_PASS_N = KB.pcount || {};
+const BOOK_PASS_N = KB.bcount || {};
+const PASS_LOADING_HTML = '<div class="card pad empty" style="margin-top:16px"><div>正在加载原文段落…</div></div>';
+const PASS_FAIL_HTML = '<div class="card pad empty" style="margin-top:16px"><div>原文段落加载失败，请检查网络后刷新重试。</div></div>';
+let PASSAGES_READY = false, _passPromise = null;
 const PASS_BY_THEME = {};
 const PASS_BY_BOOK = {};
-KB.passages.forEach((p, i) => {
-  p.h.forEach(h => { (PASS_BY_THEME[h] = PASS_BY_THEME[h] || []).push(i); });
-  (PASS_BY_BOOK[p.b] = PASS_BY_BOOK[p.b] || []).push(i);
-});
+function buildPassageIndex() {
+  KB.passages = window.__KB_PASSAGES__ || [];
+  Object.keys(PASS_BY_THEME).forEach(k => { delete PASS_BY_THEME[k]; });
+  Object.keys(PASS_BY_BOOK).forEach(k => { delete PASS_BY_BOOK[k]; });
+  KB.passages.forEach((p, i) => {
+    (p.h || []).forEach(h => { (PASS_BY_THEME[h] = PASS_BY_THEME[h] || []).push(i); });
+    (PASS_BY_BOOK[p.b] = PASS_BY_BOOK[p.b] || []).push(i);
+  });
+  PASSAGES_READY = true;
+}
+if (window.__KB_PASSAGES__) buildPassageIndex();
+function ensurePassages(cb) {
+  if (PASSAGES_READY) { if (cb) cb(true); return; }
+  if (window.__KB_PASSAGES__) { buildPassageIndex(); if (cb) cb(true); return; }
+  if (!_passPromise) {
+    _passPromise = new Promise(function (res, rej) {
+      const sc = document.createElement('script');
+      sc.src = 'passages.js?v=20261231k';
+      sc.async = true;
+      sc.onload = function () { try { buildPassageIndex(); res(true); } catch (e) { rej(e); } };
+      sc.onerror = function () { rej(new Error('net')); };
+      document.head.appendChild(sc);
+    });
+    _passPromise.catch(function () { _passPromise = null; });
+  }
+  _passPromise.then(function () { if (cb) cb(true); }, function () { if (cb) cb(false); });
+}
 
 const STORE_KEY = 'wb_km_v1';
 
@@ -1185,7 +1216,7 @@ function todayCollapsed() {
   if (S.view === 'read') return true;
   if (S.todayOpen === true) return false;
   if (S.todayOpen === false) return true;
-  return !(S.view === 'ask' && !S.result);
+  return !(S.view === 'ask' && !S.result && !S.pendingSearch);
 }
 
 function renderToday() {
@@ -1296,9 +1327,22 @@ function renderNav() {
   }
 }
 
+function viewNeedsPassages() {
+  if (S.view === 'themes' && S.param) return true;
+  if (S.view === 'books' && S.param !== '') return true;
+  if (S.view === 'ask' && (S.result || S.pendingSearch)) return true;
+  if (S.view === 'notes' && S.tab === 'favs' && DB.favs.length) return true;
+  return false;
+}
+
 function renderMain() {
   const host = $('#main');
   if (!host) return;
+  if (viewNeedsPassages() && !PASSAGES_READY) {
+    host.innerHTML = PASS_LOADING_HTML;
+    ensurePassages(function (ok) { if (ok) renderAll(); else host.innerHTML = PASS_FAIL_HTML; });
+    return;
+  }
   let html = '';
   if (S.view === 'ask') html = viewAsk();
   else if (S.view === 'themes') html = S.param ? viewThemeDetail(S.param) : viewThemes();
@@ -1429,7 +1473,7 @@ function renderAskHome() {
 }
 
 function themeCard(t) {
-  const n = (PASS_BY_THEME[t.id] || []).length;
+  const n = PASSAGES_READY ? (PASS_BY_THEME[t.id] || []).length : (THEME_PASS_N[t.id] || 0);
   return '<div class="t-card" data-act="open-theme" data-id="' + t.id + '">' +
     '<div class="t-name">' + esc(t.name) + '<span class="t-en">' + esc(t.en) + '</span></div>' +
     '<div class="t-desc">' + esc(t.insight) + '</div>' +
@@ -1530,7 +1574,7 @@ function renderResult(r) {
 /* ---------------- 文库 ---------------- */
 function viewThemes() {
   let h = '';
-  h += '<div class="section-h"><h3>主题文库</h3><span class="sub">' + KB.themes.length + ' 个主题 · ' + KB.passages.length + ' 段原文</span></div>';
+  h += '<div class="section-h"><h3>主题文库</h3><span class="sub">' + KB.themes.length + ' 个主题 · ' + (PASSAGES_READY ? KB.passages.length : PASS_TOTAL) + ' 段原文</span></div>';
   h += '<div class="ask-chips" style="margin:0 0 6px"><span class="lbl">分类：</span>';
   h += '<span class="chip' + (S.cat === 'all' ? ' on' : '') + '" data-act="cat" data-cat="all">全部</span>';
   KB.cats.forEach(c => {
@@ -1713,7 +1757,7 @@ function viewBooks() {
     h += '<div class="book-group-body">';
     g.list.forEach(b => {
       const bi = KB.books.indexOf(b);
-      const n = (PASS_BY_BOOK[bi] || []).length;
+      const n = PASSAGES_READY ? (PASS_BY_BOOK[bi] || []).length : (BOOK_PASS_N[bi] || 0);
       const coverCls = ['c1', 'c2', 'c3', 'c4', ''][bi % 5];
       h += '<div class="book-row" data-act="open-book" data-b="' + bi + '">';
       h += bookCoverHTML('zh', bi, b.t, coverCls, b.enBook ? 'K' : esc((b.t || '').slice(0, 4)));
@@ -2139,11 +2183,21 @@ function actAsk() {
   const q = inp ? inp.value.trim() : S.q;
   if (!q) { toast('先写下一件让你困惑的事'); if (inp) inp.focus(); return; }
   S.q = q;
-  S.result = doSearch(q);
   S.todayOpen = false;
-  renderAll();
-  const res = $('.res-head');
-  if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const apply = function () {
+    S.pendingSearch = false;
+    S.result = doSearch(q);
+    renderAll();
+    const res = $('.res-head');
+    if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  if (PASSAGES_READY) { apply(); return; }
+  S.result = null; S.pendingSearch = true; renderAll();
+  ensurePassages(function (ok) {
+    if (S.q !== q) return;
+    if (!ok) { S.pendingSearch = false; renderAll(); toast('原文段落加载失败，请检查网络后重试'); return; }
+    apply();
+  });
 }
 
 function toggleFav(i) {
@@ -2248,14 +2302,34 @@ document.addEventListener('click', function (ev) {
 
   if (act === 'ask') { actAsk(); return; }
   if (act === 'ask-sample') {
-    const q = el.getAttribute('data-q'); S.q = q; S.result = doSearch(q);
-    S.todayOpen = false; renderAll();
-    const res = $('.res-head'); if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const q = el.getAttribute('data-q'); S.q = q; S.todayOpen = false;
+    const apply = function () {
+      S.pendingSearch = false; S.result = doSearch(q); renderAll();
+      const res = $('.res-head'); if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    if (PASSAGES_READY) { apply(); return; }
+    S.result = null; S.pendingSearch = true; renderAll();
+    ensurePassages(function (ok) {
+      if (S.q !== q) return;
+      if (!ok) { S.pendingSearch = false; renderAll(); toast('原文段落加载失败，请检查网络后重试'); return; }
+      apply();
+    });
     return;
   }
-  if (act === 'ask-refine') { const q = el.getAttribute('data-q'); S.q = q; S.result = doSearch(q); go('ask'); return; }
-  if (act === 'clear-q') { S.q = ''; S.result = null; S.todayOpen = null; renderAll(); const i = $('#ask-input'); if (i) i.focus(); return; }
-  if (act === 'reset-ask') { S.q = ''; S.result = null; S.todayOpen = null; renderAll(); return; }
+  if (act === 'ask-refine') {
+    const q = el.getAttribute('data-q'); S.q = q;
+    const apply = function () { S.pendingSearch = false; S.result = doSearch(q); go('ask'); };
+    if (PASSAGES_READY) { apply(); return; }
+    S.result = null; S.pendingSearch = true;
+    ensurePassages(function (ok) {
+      if (S.q !== q) return;
+      if (!ok) { S.pendingSearch = false; toast('原文段落加载失败，请检查网络后重试'); if (S.view === 'ask') renderAll(); return; }
+      apply();
+    });
+    return;
+  }
+  if (act === 'clear-q') { S.q = ''; S.result = null; S.pendingSearch = false; S.todayOpen = null; renderAll(); const i = $('#ask-input'); if (i) i.focus(); return; }
+  if (act === 'reset-ask') { S.q = ''; S.result = null; S.pendingSearch = false; S.todayOpen = null; renderAll(); return; }
   if (act === 'toggle-today') {
     S.todayOpen = document.getElementById('today').className.indexOf('collapsed') >= 0;
     renderToday();
@@ -2475,9 +2549,16 @@ function boot() {
   applyFS();
   const m = /[?&]q=([^&]*)/.exec(location.search || '');
   if (m) {
-    S.q = decodeURIComponent(m[1]);
-    S.result = doSearch(S.q);
+    const q0 = decodeURIComponent(m[1]);
+    S.q = q0;
+    S.result = null;
+    S.pendingSearch = true;
     S.todayOpen = false;
+    ensurePassages(function (ok) {
+      S.pendingSearch = false;
+      if (ok && S.q === q0) S.result = doSearch(S.q);
+      renderAll();
+    });
   }
   renderAll();
   window.addEventListener('scroll', onReadScroll, { passive: true });

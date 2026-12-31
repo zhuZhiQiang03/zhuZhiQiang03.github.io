@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习路线 · 从零到能干活的三条路线 | 朱同学的工控笔记</title>
+<meta name="description" content="把已发布的视频按学习顺序整理成三条路线：电工入门、PLC 实战、数控与现场排故。每一步都配了对应的原视频和站内工具，可勾选记录进度。">
+<meta name="theme-color" content="#f3f6fa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="学习路线 · 朱同学的工控笔记">
+<meta property="og:description" content="电工入门、PLC 实战、数控与现场排故：三条按顺序整理的路线，每一步都配原视频。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/learn.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/learn.html">
+<link rel="alternate" type="application/rss+xml" title="朱同学的工控笔记 · 更新动态" href="https://zhuzhiqiang03.github.io/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231k">
+</head>
+<body>
+<a class="skip-link" href="#top">跳到主要内容</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回朱同学个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>学习路线 · LEARNING PATHS</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#paths">三条路线</a>
+      <a href="resources.html">资源中心</a>
+      <a href="courses.html">视频课程</a>
+      <a href="index.html">← 返回主页</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="courses-page lp-page" id="top">
+  <div class="courses-hero lp-hero">
+    <a class="courses-back" href="index.html">← 返回朱同学个人主页</a>
+    <div class="eyebrow">LEARNING PATHS · 学习路线</div>
+    <h1>从零开始，<br><span>按顺序把该会的学会。</span></h1>
+    <p>把已经发过的视频按学习顺序排成了三条路线：<strong>电工入门</strong>、<strong>PLC 实战</strong>、<strong>数控与现场排故</strong>。每一步都配了对应的原视频和站内工具，不用在一堆视频里翻来翻去；勾掉的进度只保存在你现在的浏览器里。</p>
+    <div class="lp-progress" aria-live="polite">
+      <div class="lp-progress-copy"><b id="lpDone">0</b><span> / </span><span id="lpTotal">15</span> 步已完成</div>
+      <div class="lp-bar" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="lpBar"></i></div>
+      <button class="btn" id="lpReset" type="button">重置进度</button>
+    </div>
+    <p class="lp-msg" id="lpMsg"></p>
+  </div>
+
+  <section class="courses-section" id="paths" aria-label="学习路线列表">
+    <div class="sec-head">
+      <h2>三条路线</h2>
+      <p id="lpPathCount">三条路线 · 每条 5 步</p>
+    </div>
+    <div class="lp-paths" id="lpPaths"></div>
+  </section>
+
+  <section class="courses-section" id="next" aria-label="下一步">
+    <div class="sec-head">
+      <h2>学完之后</h2>
+      <p>把软件装上、把问题带进系统课</p>
+    </div>
+    <div class="ab-grid">
+      <a class="ab-card" href="resources.html">
+        <span class="ab-card-tag">RESOURCES</span>
+        <b>资源中心</b>
+        <span>仿真软件、虚拟机、博途与 EPLAN、选型清单，以及每份资料对应的说明视频。</span>
+        <em>去找软件和资料 →</em>
+      </a>
+      <a class="ab-card" href="courses.html">
+        <span class="ab-card-tag">COURSES · 筹备中</span>
+        <b>视频课程</b>
+        <span>PLC 入门与实战、数控维修与调试、现场排故与电工进阶，把同类问题串成一条线。</span>
+        <em>看课程计划 →</em>
+      </a>
+      <a class="ab-card" href="about.html">
+        <span class="ab-card-tag">ABOUT</span>
+        <b>关于我</b>
+        <span>03 年，江阴，技校起步的电气自动化一线；自学两年、做号一年多的完整时间线。</span>
+        <em>看看我的经历 →</em>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <a href="resources.html" style="color:var(--muted);text-decoration:none">资源中心</a>
+    <a href="about.html" style="color:var(--muted);text-decoration:none">关于我</a>
+    <span id="footerUpdated">内容更新于 2026-12-20</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js?v=20261231k"></script>
+<script src="page-common.js?v=20261231k"></script>
+<script src="learn.js?v=20261231k"></script>
+</body>
+</html>

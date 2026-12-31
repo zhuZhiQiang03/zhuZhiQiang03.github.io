@@ -206,6 +206,18 @@
   const vState = { platform: 'all', q: '', sort: 'views', shown: pageLimit('auto'), perPage: 'auto', view: 'grid' };
   $('#videoCount').textContent = fmt(allWorks.length);
 
+  // 收藏 / 稍后看（存本机）
+  const FAV_KEY = 'zhu-favs';
+  const favSet = new Set();
+  try {
+    const rawFav = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    if (Array.isArray(rawFav)) rawFav.forEach(function (id) { if (typeof id === 'string') favSet.add(id); });
+  } catch (e) {}
+  function saveFavs() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favSet))); } catch (e) {}
+  }
+  const STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+
   // 精选视频：桌面端看最受欢迎，手机端看最新发布
   function renderFeatured() {
     const byNew = mobileMq.matches;
@@ -275,11 +287,15 @@
     allWorks.forEach(function (v) { counts[v.platform] = (counts[v.platform] || 0) + 1; });
     const order = ['bilibili', 'douyin', 'xhs', 'wechat'];
     const items = [['all', '全部']].concat(order.filter(function (k) { return counts[k]; }).map(function (k) { return [k, PF[k].label, PF[k].icon]; }));
+    items.push(['fav', '已收藏', '', 'star']);
     $('#videoFilters').innerHTML = items.map(function (it) {
-      const key = it[0], label = it[1], icon = it[2], on = vState.platform === key;
-      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-platform="' + key + '" role="tab" aria-selected="' + on + '" aria-controls="videoGrid" tabindex="' + (on ? '0' : '-1') + '">' +
-        (icon ? '<img class="chip-icon" src="' + icon + '" alt="">' : '') + label +
-        ' <span class="chip-n">' + (key === 'all' ? allWorks.length : counts[key]) + '</span></button>';
+      const key = it[0], label = it[1], icon = it[2], special = it[3], on = vState.platform === key;
+      const iconHtml = special === 'star'
+        ? '<span class="chip-star" aria-hidden="true">★</span>'
+        : (icon ? '<img class="chip-icon" src="' + icon + '" alt="">' : '');
+      return '<button type="button" class="chip' + (special ? ' chip-fav' : '') + (on ? ' on' : '') + '" data-platform="' + key + '" role="tab" aria-selected="' + on + '" aria-controls="videoGrid" tabindex="' + (on ? '0' : '-1') + '">' +
+        iconHtml + label +
+        ' <span class="chip-n">' + (key === 'all' ? allWorks.length : key === 'fav' ? favSet.size : counts[key]) + '</span></button>';
     }).join('');
     if (hadFocus) {
       const cur = $('#videoFilters [aria-selected="true"]');
@@ -290,8 +306,9 @@
   function listVideos() {
     const q = vState.q.trim().toLowerCase();
     const out = allWorks.filter(function (v) {
-      return (vState.platform === 'all' || v.platform === vState.platform) &&
-        (!q || String(v.title || '').toLowerCase().includes(q));
+      if (vState.platform === 'fav') { if (!favSet.has(v.id)) return false; }
+      else if (vState.platform !== 'all' && v.platform !== vState.platform) return false;
+      return !q || String(v.title || '').toLowerCase().includes(q);
     });
     if (vState.sort === 'new') out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || (b.views || 0) - (a.views || 0); });
     else out.sort(function (a, b) { return (b.views || 0) - (a.views || 0) || (b.likes || 0) - (a.likes || 0); });
@@ -305,21 +322,28 @@
     grid.classList.toggle('is-list', vState.view === 'list');
     if (!visible.length) {
       grid.innerHTML = '<div class="empty-state">' +
-        (allWorks.length
-          ? '没有匹配的视频或图文，换个关键词试试。<br><button class="btn" type="button" data-reset-filters="1">清空筛选条件</button>'
-          : '暂无视频与图文数据，运行 update-data.mjs 可重新同步。') + '</div>';
+        (vState.platform === 'fav' && !favSet.size
+          ? '还没有收藏任何内容。点卡片右上角的 ★ 就能收藏，方便稍后再看。<br><button class="btn" type="button" data-reset-filters="1">去看全部视频与图文</button>'
+          : (allWorks.length
+            ? '没有匹配的视频或图文，换个关键词试试。<br><button class="btn" type="button" data-reset-filters="1">清空筛选条件</button>'
+            : '暂无视频与图文数据，运行 update-data.mjs 可重新同步。')) + '</div>';
     } else {
       grid.innerHTML = visible.map(function (v) {
         const badge = v.isArticle
           ? '<span class="v-views">图文 ↗</span>'
           : '<span class="v-views">▶ ' + esc(kfmt(v.views)) + '</span>';
         const footRight = v.isArticle ? '阅读原文 ↗' : '赞 ' + esc(fmt(v.likes)) + ' ↗';
-        return '<a class="video-card" href="' + esc(v.url) + '" target="_blank" rel="noopener" style="--ac:' + v.pColor + '">' +
+        const isFav = favSet.has(v.id);
+        const favLabel = (isFav ? '取消收藏' : '收藏') + '：' + (v.title || '');
+        return '<div class="work-item">' +
+          '<a class="video-card" href="' + esc(v.url) + '" target="_blank" rel="noopener" style="--ac:' + v.pColor + '">' +
           '<div class="v-thumb">' +
           (v.cover ? '<img src="' + esc(v.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(v.pLabel) + '</span>') +
           '<span class="v-platform">' + (v.pIcon ? '<img src="' + v.pIcon + '" alt="">' : '') + esc(v.pLabel) + '</span>' + badge + '</div>' +
           '<div class="v-body"><div class="v-title">' + esc(v.title) + '</div>' +
-          '<div class="v-foot"><span>' + (v.date ? esc(v.date) : '发布信息见平台') + '</span><span>' + footRight + '</span></div></div></a>';
+          '<div class="v-foot"><span>' + (v.date ? esc(v.date) : '发布信息见平台') + '</span><span>' + footRight + '</span></div></div></a>' +
+          '<button class="work-fav' + (isFav ? ' on' : '') + '" type="button" data-fav="' + esc(v.id) + '" aria-pressed="' + (isFav ? 'true' : 'false') + '" aria-label="' + esc(favLabel) + '" title="' + (isFav ? '取消收藏' : '收藏，稍后再看') + '">' + STAR_SVG + '</button>' +
+          '</div>';
       }).join('');
     }
     $('#videoMeta').textContent = '显示 ' + visible.length + ' / ' + list.length + ' 条' + (vState.q ? '（当前筛选）' : '');
@@ -382,10 +406,25 @@
     if (searchInput) searchInput.focus();
   });
   $('#videoGrid').addEventListener('click', function (e) {
+    const favBtn = e.target.closest('[data-fav]');
+    if (favBtn) {
+      e.preventDefault();
+      const id = favBtn.getAttribute('data-fav');
+      if (favSet.has(id)) { favSet.delete(id); toast('已取消收藏'); }
+      else { favSet.add(id); toast('已收藏，可在「已收藏」里查看'); }
+      saveFavs();
+      renderFilters();
+      renderVideos();
+      const again = document.querySelector('#videoGrid [data-fav="' + id + '"]');
+      if (again) { try { again.focus({ preventScroll: true }); } catch (err) { try { again.focus(); } catch (err2) {} } }
+      else { const chip = $('#videoFilters [aria-selected="true"]'); if (chip) chip.focus(); }
+      return;
+    }
     if (!e.target.closest('[data-reset-filters]')) return;
     vState.platform = 'all';
     resetSearch();
     renderFilters();
+    renderVideos();
   });
   $('#videoSort').addEventListener('change', function (e) {
     vState.sort = e.target.value || 'views';
@@ -857,6 +896,55 @@
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
     '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy" decoding="async"><span>微信扫一扫关注</span></button>';
 
+  // ---------- 每日一摘（数据来自 books/content.js 的 quotes，见 quotes.js） ----------
+  (function initDailyQuote() {
+    const host = $('#dailyQuote');
+    const QD = window.DAILY_QUOTES || {};
+    const list = Array.isArray(QD.quotes) ? QD.quotes.filter(function (q) { return q && q.t; }) : [];
+    if (!host || !list.length) return;
+    const names = QD.books || {};
+    function dayIndex() {
+      const d = new Date();
+      return (d.getFullYear() * 400 + (d.getMonth() + 1) * 31 + d.getDate()) % list.length;
+    }
+    let cur = dayIndex();
+    function render() {
+      const q = list[cur];
+      if (!q) return;
+      const book = names[q.b] || '';
+      host.innerHTML =
+        '<div class="dq-main">' +
+        '<div class="dq-head"><span class="dq-tag">今日一摘</span><span class="dq-en">DAILY QUOTE</span></div>' +
+        '<blockquote class="dq-text">' + esc(q.t) + '</blockquote>' +
+        '<div class="dq-src">— 《' + esc(book) + '》</div>' +
+        '</div>' +
+        '<div class="dq-actions">' +
+        '<a class="btn primary" href="books/index.html#/books/' + encodeURIComponent(q.b) + '">去读这本书 →</a>' +
+        '<button class="btn" type="button" data-dq="next">换一句</button>' +
+        '<button class="btn" type="button" data-dq="copy">复制</button>' +
+        '</div>';
+    }
+    host.addEventListener('click', async function (e) {
+      const b = e.target.closest('[data-dq]');
+      if (!b) return;
+      const q = list[cur];
+      if (b.dataset.dq === 'next') {
+        let next = cur;
+        while (next === cur && list.length > 1) next = Math.floor(Math.random() * list.length);
+        cur = next;
+        render();
+        const btn = host.querySelector('[data-dq="next"]');
+        if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) {} }
+        return;
+      }
+      if (b.dataset.dq === 'copy') {
+        const ok = await copyText(q.t + ' ——《' + (names[q.b] || '') + '》');
+        toast(ok ? '已复制这句摘录' : '复制失败，请手动选择文字');
+      }
+    });
+    render();
+  })();
+
   // ---------- 命令面板（全站搜索 / 快速跳转） ----------
   const cmdk = $('#cmdk');
   const cmdkInput = $('#cmdkInput');
@@ -876,6 +964,11 @@
     { type: 'link', href: 'english.html', icon: 'EN', title: '工控电气英语词汇库', sub: '14 个分类、1,238 个词条，支持发音与导出', kind: '页面', hay: '英语 词汇 单词 english 翻译'.toLowerCase() },
     { type: 'link', href: 'cnc.html', icon: 'CN', title: '数控维修调试小工具', sub: '840D / 828D / ONE 报警、M 代码与资料入口', kind: '页面', hay: '数控 840d 828d one 报警 m代码 维修 调试 cnc'.toLowerCase() },
     { type: 'link', href: 'garden.html', icon: '❖', title: '个人园地（完整页）', sub: '三个离线工作台的完整入口', kind: '页面', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
+    { type: 'link', href: 'updates.html', icon: '↻', title: '更新动态', sub: '最新视频、图文与课程进展，支持 RSS 订阅', kind: '页面', hay: '更新 动态 rss 订阅 feed 最近 发布'.toLowerCase() },
+    { type: 'link', href: 'learn.html', icon: '⇢', title: '学习路线', sub: '电工入门 / PLC 实战 / 数控排故三条路线，每步配原视频，可勾进度', kind: '页面', hay: '学习 路线 入门 新手 路径 plc 电工 数控 learn'.toLowerCase() },
+    { type: 'link', href: 'resources.html', icon: '⇩', title: '资源中心', sub: '仿真软件、博途、EPLAN、数控仿真、选型清单与资料领取', kind: '页面', hay: '资源 资料 软件 仿真 博途 eplan 网盘 下载 领取 群'.toLowerCase() },
+    { type: 'link', href: 'about.html', icon: '☺', title: '关于我', sub: '我的经历时间线、现在在做什么、合作方式与联系方式', kind: '页面', hay: '关于 我 简介 经历 时间线 合作 联系 反馈 现在'.toLowerCase() },
+    { type: 'link', href: 'stats.html', icon: '▦', title: '数据看板', sub: '380 条作品：平台对比、更新节奏、播放 Top 10、内容结构', kind: '页面', hay: '数据 看板 统计 播放 粉丝 排行 节奏 平台'.toLowerCase() },
   ].map(function (it) { return Object.assign({}, it, { hay: ((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.hay || '')).toLowerCase() }); });
 
   const PALETTE_TOOLS = TOOLS.map(function (t) {
@@ -930,6 +1023,22 @@
     });
   }
 
+  const HIST_KEY = 'zhu-search-history';
+  const HOT_TERMS = ['PLC', '变频器', '数控', '维修电工', 'EPLAN', '工业机器人', '英语', '课程'];
+  function loadHist() {
+    try {
+      const a = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 8) : [];
+    } catch (e) { return []; }
+  }
+  function pushHist(term) {
+    const t = String(term || '').trim();
+    if (!t) return;
+    const a = loadHist().filter(function (x) { return x !== t; });
+    a.unshift(t);
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(a.slice(0, 8))); } catch (e) {}
+  }
+
   function renderPalette(q) {
     const key = q.trim().toLowerCase();
     const terms = key ? key.split(/\s+/).filter(Boolean) : [];
@@ -949,6 +1058,17 @@
       });
     }
     if (!key) {
+      const hist = loadHist();
+      if (hist.length) {
+        const histItems = hist.map(function (t) {
+          return { type: 'query', icon: '↺', title: t, sub: '按回车重新搜索', kind: '最近', q: t };
+        });
+        histItems.push({ type: 'clear-hist', icon: '×', title: '清空最近搜索', kind: '操作' });
+        pushGroup('最近搜索', histItems);
+      }
+      pushGroup('热门搜索', HOT_TERMS.map(function (t) {
+        return { type: 'query', icon: '⌕', title: t, sub: '查看相关内容', kind: '热词', q: t };
+      }));
       pushGroup('快速跳转', PALETTE_PAGES.filter(function (it) { return it.type === 'section'; }));
       pushGroup('专栏与页面', PALETTE_PAGES.filter(function (it) { return it.type === 'link'; }));
       pushGroup('常用工具', PALETTE_TOOLS.slice(0, 6));
@@ -991,6 +1111,20 @@
 
   function runPaletteItem(it) {
     if (!it) return;
+    if (it.type === 'query') {
+      cmdkInput.value = it.q;
+      renderPalette(it.q);
+      try { cmdkInput.focus(); } catch (e) {}
+      return;
+    }
+    if (it.type === 'clear-hist') {
+      try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+      toast('已清空最近搜索');
+      renderPalette('');
+      try { cmdkInput.focus(); } catch (e) {}
+      return;
+    }
+    pushHist(cmdkInput.value);
     closePalette();
     if (it.type === 'tool') { openTool(it.toolId); return; }
     if (it.type === 'section') {

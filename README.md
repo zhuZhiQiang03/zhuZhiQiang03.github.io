@@ -1,13 +1,13 @@
 # 朱同学的工控笔记 · 个人主页
 
-静态个人主页：全平台账号入口、已发布视频 / 笔记合集、电气工具库、工控电气英语专栏、西门子数控维修调试工具专栏、克里希那穆提书籍分享 / 觉察工作台、高性价比人生工作台、戒色资料聚合工作台。纯 HTML/CSS/JS，无构建、无外部依赖，双击 `index.html` 即可离线打开。
+静态个人主页：全平台账号入口、已发布视频 / 笔记合集、电气工具库、工控电气英语专栏、西门子数控维修调试工具专栏、克里希那穆提书籍分享 / 觉察工作台、高性价比人生工作台、戒色资料聚合工作台。学习路线页、资源中心、关于我 / 数据看板 / 合作页也是纯 HTML/CSS/JS，无构建、无外部依赖，双击 `index.html` 即可离线打开（依赖 `data.js` 的部分需本地 `file://` 或静态服务器）。
 
 ## 目录
 
 | 文件 | 作用 |
 |---|---|
 | `index.html` | 页面入口（7 个板块：全平台直达 / 从哪里开始看 / 视频与图文 / 电气工具库 / 专题专栏 / 个人园地入口 / 关于 & 常见问题） |
-| `garden.html` | 个人园地页：书籍分享、高性价比人生工作台、戒色资料库三张完整入口卡 |
+| `garden.html` | 个人园地页：书籍分享、高性价比人生工作台、戒色资料库三张完整入口卡，下方新增「书影音 · 我的输入」与「生活实验」两个小板块 |
 | `courses.html` | 视频课程页：课程列表 / 筹备说明 / 课程计划 / 课程 FAQ，按 `courses-data.js` 自动渲染 |
 | `courses-data.js` | 课程数据（唯一需要维护的文件）：`stage`、`plans` 与 `courses` 数组，字段说明见文件头部注释 |
 | `courses.js` | 课程页渲染脚本：课程卡片、状态条、章节大纲、复制与主题切换 |
@@ -23,24 +23,38 @@
 | `cnc.css` / `cnc.js` | 数控工具样式、计算逻辑、标签切换、信号查询 |
 | `cnc-data.js` | 数控常用信号（278 条）与西门子官方资料入口（16 个） |
 | `books/index.html` | 书籍分享 · 克里希那穆提觉察工作台（问心、主题文库、藏书阁、我的觉察、一周回看、全文阅读） |
-| `books/content.js` | 工作台书目 / 主题 / 字词索引数据（约 1.07 MB，已从 `books/index.html` 外置） |
+| `books/content.js` | 工作台书目 / 主题 / 字词索引数据（约 220 KB）；1,424 段原文摘录拆分在 `books/passages.js`，进入主题原文、书目详情或问心搜索时按需加载 |
+| `books/passages.js` | 1,424 段原文摘录（约 0.9 MB），按需加载；`books/content.js` 里保留 `pcount` / `bcount` / `ptotal` 计数供首页直接显示 |
 | `books/covers/` | 原书封面 114 张（WebP，高 480px，约 2 MB），从本地原书 PDF 首页提取 |
 | `books/covers.js` | 封面映射表（书目序号 → `covers/*.webp`），没有封面图的条目自动回退为文字封面 |
 | `books/text/` | 工作台全文分册（173 个 `b*.js`，连同 `books/index.html` 约 68 MB） |
 | `assets/krishnamurti-cover.jpg` | 主页「书籍分享」板块封面 |
-| `life/index.html` + `life/app.js` | 高性价比人生工作台（672 条建议、检索、行动清单、场景、决策助手、统计复盘、备份）；数据与渲染逻辑在 `life/app.js`（约 1.94 MB） |
+| `life/index.html` + `life/app.js` | 高性价比人生工作台（672 条建议、检索、行动清单、场景、决策助手、统计复盘、备份）；`life/app.js` 约 0.6 MB，收益 / 来源 / 备注三个大字段拆分在 `life/details.js`，打开详情、全文检索或导出全部 CSV 时按需加载 |
+| `life/details.js` | 672 条建议的「收益（原文数据）/ 来源 / 备注」三个长字段（约 1.4 MB），按需加载 |
 | `life/guide-cover.webp` | 《高性价比人生指南》原书封面横幅（取自指南 PDF 首页，640×336） |
-| `knowledge/index.html` + `knowledge/app.js` | 戒色资料聚合工作台 · 溯源知识库（22 份资料、36 篇实操指南、36 天学习路线、75 条溯源卡片、1,316 页原文检索）；数据与渲染逻辑在 `knowledge/app.js`（约 3.0 MB） |
+| `knowledge/index.html` + `knowledge/app.js` | 戒色资料聚合工作台 · 溯源知识库（22 份资料、36 篇实操指南、36 天学习路线、75 条溯源卡片、1,316 页原文检索）；`knowledge/app.js` 约 0.16 MB，原文库数据拆分在 `knowledge/originals.js`，首次进入原文库时按需加载 |
+| `knowledge/originals.js` | 1,316 页原文（约 2.9 MB），按需加载 |
+| `quotes.js` | 首页「今日一摘」数据（160 条书摘 + 74 本书名，由 `books/content.js` 抽取，约 23 KB） |
+| `updates.html` + `updates.js` | 更新动态页：把课程进展、视频与公众号图文按时间排成一条线，支持按类型筛选 / 加载更多 / 复制 RSS 地址 |
+| `feed.xml` + `build-feed.mjs` | RSS 2.0 订阅源（最近 40 条动态）及其生成脚本；`release.mjs` 每次发布前会自动重建 |
+| `theme.js` | 工作台共用的主题切换脚本：与主站共用 `localStorage` 的 `zhu-theme`，同步按钮文字、`aria-pressed` 与 `theme-color` |
+| `page-common.js` | 新页面（学习路线 / 资源中心 / 关于我 / 数据看板）共用：主题切换、toast、复制、数字格式化 |
+| `learn.html` + `learn.js` | 学习路线页：电工入门、PLC 实战、数控与现场排故三条路线共 15 步；每一步按 `data.js` 标题关键词匹配 4 条原视频（排除生活兴趣标签），勾选进度存 `localStorage` 的 `zhu-learn-progress` |
+| `resources.html` + `resources.js` | 资源中心：电工仿真、PLC 软件与博途、数控仿真、EPLAN/CAD、选型与设备、资料领取与交流群 6 类；条目由 `data.js` 匹配并同组去重，链向原视频 / 公众号原文，不直接放下载地址 |
+| `about.html` + `about.js` | 关于我：简介、数据速览、成长时间线、现在在做的事、站内入口、合作方式与联系方式、读者反馈墙；数据速览由 `data.js` 自动计算 |
+| `feedback.js` | 读者反馈墙数据（`window.SITE_FEEDBACK.items`，默认为空数组，只放真实反馈，格式见文件注释）；空时显示征集提示，不编内容 |
+| `stats.html` + `stats.js` | 数据看板：总览 6 项、平台对比表、近 24 个月视频发布柱状图与自动读法、播放 Top 10、专业 / 生活内容结构、高频标签 Top 18，全部由 `data.js` 计算 |
+| `garden-extra.js` | 园地补充：按标签从 `data.js` 挑歌与桌搭视频（各 3 条）；读取本机 `hpg_workbench_v2` 展示「生活实验」进度 |
 | `knowledge/covers/` + `knowledge/covers.js` | 资料总库 22 份资料的封面 / 缩略图（21 张 WebP，约 0.6 MB）与映射表：PDF 取原书封面或渲染首页，图片取原图缩略图 |
 | `update-data.mjs` | 从麦田工作台同步 B站/抖音视频与粉丝数，合并小红书快照、B站日期与封面映射 |
-| `release.mjs` | 一键发布：自动刷新全站 `?v=` 版本号，`--push` 时提交并推送 GitHub Pages |
+| `release.mjs` | 一键发布：先重建 `feed.xml`，再刷新全站 HTML/JS 里的 `?v=` 版本号（含 `originals.js` / `details.js` / `passages.js` 等按需加载资源），`--push` 时提交并推送 GitHub Pages |
 | `favicon.ico` / `apple-touch-icon.png` | 站点图标（16/32/48 多尺寸 ICO 与 180×180 iOS 图标） |
 | `assets/icons/icon-192.png` / `icon-512.png` | PWA / manifest 图标 |
 | `assets/avatar-64.webp` / `avatar-160.webp` / `avatar-320.webp` | 头像多尺寸 WebP（1.8 KB / 7.3 KB / 19.9 KB），另有 `avatar-64.jpg`、`avatar-160.jpg` 兜底 |
 | `assets/og-cover.jpg` | 1200×630 分享封面（og:image / twitter:image），约 116 KB |
 | `assets/avatar.jpg` | 头像原图（320×320，仅作原图备份与生成源） |
 | `robots.txt` | 爬虫规则：允许全站，仅禁止 `/books/text/` 全文抓取，附 sitemap 地址 |
-| `sitemap.xml` | 站点地图（首页、课程页、英语、数控、个人园地） |
+| `sitemap.xml` | 站点地图（首页、课程页、学习路线、资源中心、关于我、数据看板、英语、数控、个人园地、更新动态） |
 | `404.html` | GitHub Pages 404 页面，含返回首页与常用入口（深浅色自适应） |
 | `site.webmanifest` | PWA manifest（名称、图标、主题色、独立窗口显示） |
 | `assets/icons/` | 平台应用图标（B站 / 抖音 / 小红书 / 视频号 / 公众号，SVG） |
@@ -77,6 +91,25 @@
 
 原有的 13 个锚点（`#accounts`、`#start`、`#videos`、`#tools`、`#english`、`#cnc`、`#books`、`#life`、`#knowledge`、`#wechat`、`#miniapp`、`#about`、`#faq`）全部保留为兼容别名；书籍、人生、资料库三个工作台的直达链接与计数文案未变，只是入口迁到 `garden.html`。
 
+## 阅读互动与更新动态（2026-12-31 新增）
+
+- **今日一摘**：首页园地区块上方的每日书摘卡片（`quotes.js`），按日期确定性轮换，可「换一句」「复制」，按钮直接跳到 `books/index.html#/books/{序号}` 读原书。
+- **收藏稍后再看**：每张视频 / 图文卡片右上角的 ★ 收藏按钮，收藏状态存 `localStorage` 的 `zhu-favs`；筛选栏新增「已收藏」芯片（虚线描边），空状态给出提示并可一键回到全部。
+- **命令面板增强**：空输入时显示「最近搜索」（`zhu-search-history`，最多 8 条，可清空）与「热门搜索」；回车执行后自动记入历史，另有「更新动态」页面入口。
+- **更新动态页 `updates.html`**：把课程进展、全部视频与公众号图文按时间倒序排成一条线，按月分组，可按来源筛选、分批加载；提供 RSS 地址与「复制 RSS 地址」按钮。
+- **RSS 订阅 `feed.xml`**：RSS 2.0（含 Atom self 链接），由 `build-feed.mjs` 从 `data.js` / `courses-data.js` 生成最近 40 条；`index.html`、`courses.html`、`updates.html` 均通过 `<link rel="alternate">` 声明，页脚与命令面板有入口。
+- **深色主题统一**：`knowledge/index.html` 补齐深色变量与组件覆盖（顶部按钮、卡片、原文、弹窗、来源高亮等），`theme.js` 负责按钮与 `theme-color` 同步；`life` 工作台启动时读取主站 `zhu-theme`，切换时回写，三处与主站保持一致。
+
+## 学习路线、资源中心、关于我与数据看板（2026-12-31 新增）
+
+- **学习路线 `learn.html`**：三条路线、每条 5 步、共 15 步——电工入门（工具仪表 → 接线元件 → 电路仿真 → 选型买设备 → 现场与出差）、PLC 实战（入门软件 → 接线调试 → 组态与分布式 IO → 通讯与远程 → 仿真与虚拟机）、数控与现场排故（认识系统 → 操作参数 → 数控仿真 → 变频器伺服 → 故障案例）。每一步显示 4 条匹配到的原视频（按播放量取，同路线内不重复、自动排除生活兴趣标签），可勾选完成，顶部进度条与「重置进度」都只操作本机 `zhu-learn-progress`。
+- **资源中心 `resources.html`**：6 类免费资源入口，每类给出说明、对应视频 / 公众号原文和「获取方式」提示，同组同名条目自动去重；页面不直接提供网盘地址，并写明「免费、以原文说明为准、仅限个人学习」。
+- **关于我 `about.html`**：简介取自 `data.js` 的 `profile.bio`，数据速览（作品数、平台数、粉丝合计、累计播放、首条作品月份）自动计算；成长时间线 7 个节点均来自站内可核对的真实作品（2024.07 第一条视频、2024 全年 48 条、2025.03 泰州出差、2025.04 开始无偿分享与建群、2025.07 单月 124 条、2026 建站、现在录课）；合作区说明内容面向人群与可合作形式；联系方式为各平台私信 + 复制公众号名。
+- **读者反馈墙**：位于关于我页底部，数据来自 `feedback.js`（当前为空，只显示征集说明）；有真实反馈时按 `{ text, by, from, href }` 加进 `items` 即可自动渲染成卡片。
+- **数据看板 `stats.html`**：总览、平台对比（作品数 / 粉丝 / 均播放 / 均点赞 / 粉丝每条）、近 24 个月视频发布柱状图（公众号图文不计入）、3 条自动读法、播放 Top 10、工控 / 生活内容结构（按标题标签粗分）、高频标签 Top 18。所有数字实时从 `data.js` 算，不接第三方统计。
+- **个人园地补充**：`garden.html` 新增「书影音 · 我的输入」（在读入口 + 自动挑出的歌 / 桌面视频）与「生活实验」（读取本机人生工作台的 待办 / 进行中 / 已完成 数量，空时给引导），不改动三个工作台原有数据。
+- **入口**：首页页脚、首页免费资料条、"更多入口"弹窗、命令面板（搜「学习路线 / 资源 / 关于 / 数据」）、站内各新页页脚、`sitemap.xml` 均已加入。
+
 ## 视频课程（courses.html）
 
 `courses.html` 是给后续系统课程准备的独立页面，现在为「筹备中」状态，结构与真实课程页一致：课程状态条、课程列表、计划中的课程方向、开课通知与课程 FAQ。首页专题专栏的「视频课程」卡片、顶部导航与手机「更多」弹窗都直达这里。
@@ -110,7 +143,7 @@
 ## SEO 与站点基础
 
 - `robots.txt` 允许全站抓取，禁止抓取 `/books/text/`（全文分册，避免被搜索引擎收录），并声明 sitemap。
-- `sitemap.xml` 收录首页、`courses.html`、`english.html`、`cnc.html`、`garden.html`。
+- `sitemap.xml` 收录首页、`courses.html`、`updates.html`、`english.html`、`cnc.html`、`garden.html`。
 - `404.html` 为 GitHub Pages 自定义 404 页，含返回首页与常用入口，支持系统深浅色。
 - `site.webmanifest` + `assets/icons/icon-192.png` / `icon-512.png` 支持「添加到主屏幕」；`favicon.ico`、`apple-touch-icon.png` 补齐各端图标。
 - 首页 / 园地 / 课程页均有 canonical、og 与 twitter 卡片，分享图为 `assets/og-cover.jpg`（1200×630，约 116 KB）；首页 JSON-LD 含 Person + WebSite + FAQPage（4 条，与页面 FAQ 一致）。
@@ -121,6 +154,8 @@
 - 首页头像由 86 KB 的 `avatar.jpg` 换成分尺寸 WebP（64 / 160 / 320，配合 `srcset`），品牌区 38 px 只加载 1.8 KB；`avatar.jpg` 仅作原图保留。
 - 账号二维码与公众号二维码图片加 `loading="lazy"`；视频封面原本已是懒加载。
 - 三个工作台的内联大脚本已外置为 `books/content.js`、`life/app.js`、`knowledge/app.js`：HTML 从 1.2 MB / 2.0 MB / 3.0 MB 降到约 130 KB / 42 KB / 39 KB，JS 可被浏览器单独缓存。
+- **工作台数据按需加载（2026-12-31）**：把首屏用不到的大字段再拆一层——`knowledge/originals.js`（2.9 MB 原文库）、`life/details.js`（1.4 MB 收益/来源/备注）、`books/passages.js`（0.9 MB 原文摘录）。首屏 JS 实际传输从约 3.0 MB / 2.0 MB / 1.1 MB 降到约 156 KB / 590 KB / 220 KB（gzip 后约 50 KB / 186 KB / 69 KB），用到时才加载：知识库切到「原文库」或原文检索时、人生工作台打开详情 / 全文检索 / 导出全部时、书库进入主题原文 / 书目详情 / 问心搜索时；加载中显示占位提示，失败时给出可见提示并已加载部分照常可用。
+- `release.mjs` 现在同时刷新 HTML 与站点 JS 里的 `?v=` 版本号，确保按需加载的 `originals.js` / `details.js` / `passages.js` 随发布更新缓存。
 - 移动端顶栏与底部快捷栏取消 `backdrop-filter` 模糊、改为纯色背景，减少滚动时的重绘。
 - 无障碍：新增「跳到主要内容」skip link、`:focus-visible` 焦点环、视频筛选 tablist 支持左右方向键 / Home / End、弹窗增加 Tab 焦点陷阱且关闭后焦点回到触发按钮、内容区标注 `role="tabpanel"`。
 - 首屏关键资源未压缩约 240 KB（gzip 后约 55–70 KB），GitHub Pages 已自动 gzip。

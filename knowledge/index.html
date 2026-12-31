@@ -6,6 +6,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#f5f6f8" data-light="#f5f6f8" data-dark="#0b1120">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>戒色资料聚合工作台 · 溯源知识库</title>
 <meta name="description" content="戒色资料聚合工作台 · 溯源知识库：22 份资料、36 篇实操指南、36 天学习路线、75 条溯源卡片与可检索原文库。">
@@ -423,6 +425,82 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:12px 20px 30
 @keyframes wbspin{to{transform:rotate(360deg)}}
 @media (prefers-color-scheme:dark){#wb-boot{background:#182231;color:#e6edf5}#wb-boot .wb-sub{color:#a8b6c8}#wb-boot a{color:#b49be0;border-color:#3a4a5e;background:rgba(255,255,255,.05)}}
 </style>
+<style>
+/* ===== 深色主题（与主站共用 zhu-theme） ===== */
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1120; --card:#121c2e; --ink:#e7eef9; --ink2:#a7b6ca; --ink3:#7f8ea4;
+  --line:#243149; --brand:#93a6ff; --brand-soft:rgba(126,146,255,.16); --brand-d:#bcc9ff;
+  --red:#ff8585; --red-soft:rgba(255,107,107,.15); --green:#4bd3a4; --green-soft:rgba(53,208,170,.15);
+  --amber:#f0b25a; --amber-soft:rgba(240,178,90,.15); --blue:#6bb8ff; --blue-soft:rgba(107,184,255,.15);
+  --purple:#b79bff; --purple-soft:rgba(183,155,255,.16);
+  --shadow:0 1px 3px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.32);
+}
+button.sync{cursor:pointer;font:inherit;color:#fff}
+.theme-btn-wb{transition:background:.15s,border-color .15s}
+.theme-btn-wb:hover{background:rgba(255,255,255,.24)}
+.theme-btn-wb .t-ico{font-size:13px;line-height:1}
+html[data-theme="dark"] header.top{background:linear-gradient(135deg,#1b2450,#2b3a7a);box-shadow:0 4px 18px rgba(0,0,0,.36)}
+html[data-theme="dark"] .today .sec-head{background:linear-gradient(90deg,rgba(240,178,90,.16),var(--card))}
+html[data-theme="dark"] .today-item{background:#0e1728}
+html[data-theme="dark"] .today-item.overdue{background:rgba(255,107,107,.08);border-color:rgba(255,107,107,.38)}
+html[data-theme="dark"] .b-gray{background:#1c2840;color:var(--ink2)}
+html[data-theme="dark"] .tab,
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .filters select,
+html[data-theme="dark"] .doc,
+html[data-theme="dark"] .link-btn,
+html[data-theme="dark"] .kcard,
+html[data-theme="dark"] .topic,
+html[data-theme="dark"] .gcard,
+html[data-theme="dark"] .tg-pill,
+html[data-theme="dark"] .oq-pill,
+html[data-theme="dark"] .rel-card,
+html[data-theme="dark"] .xbtn,
+html[data-theme="dark"] .remind-card .rc-read,
+html[data-theme="dark"] .gc-check,
+html[data-theme="dark"] .path-row,
+html[data-theme="dark"] .addrow input,
+html[data-theme="dark"] .addrow select,
+html[data-theme="dark"] .o-actions button,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .modal-h,
+html[data-theme="dark"] .o-block{background:var(--card)}
+html[data-theme="dark"] .search input{background:#0e1728}
+html[data-theme="dark"] .search input:focus{background:#0e1728}
+html[data-theme="dark"] .addrow{background:#0e1728}
+html[data-theme="dark"] .modal-b .fulltext{background:#0e1728}
+html[data-theme="dark"] .step-list li{background:#0e1728}
+html[data-theme="dark"] .remind-card.warn{background:linear-gradient(135deg,rgba(255,140,90,.13),var(--card))}
+html[data-theme="dark"] .remind-card.mind{background:linear-gradient(135deg,rgba(60,210,160,.12),var(--card))}
+html[data-theme="dark"] .o-head{background:#0e1728}
+html[data-theme="dark"] .o-head:hover{background:#16233a}
+html[data-theme="dark"] .o-body{background:#0e1626;color:#d8e1ee}
+html[data-theme="dark"] .o-body.clamped:after{background:linear-gradient(transparent,#0e1626)}
+html[data-theme="dark"] .o-body mark{background:rgba(255,214,90,.3);color:#ffeaa8}
+html[data-theme="dark"] mark{background:rgba(255,214,90,.3);color:#ffeaa8}
+html[data-theme="dark"] .when-box{color:#f3d39a}
+html[data-theme="dark"] .bullet-list.caution li{color:#f0aa6c}
+html[data-theme="dark"] .doc-cover,
+html[data-theme="dark"] .doc-modal-cover img{background:#1a2438}
+/* 实心主色按钮/选中态：保持足够对比度（白字配深靛蓝） */
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] .tab.on,
+html[data-theme="dark"] .tg-pill.on,
+html[data-theme="dark"] .oq-pill.on,
+html[data-theme="dark"] .path-row .pd,
+html[data-theme="dark"] .step-list li:before{background:#4a5cc7;border-color:#4a5cc7;color:#fff}
+html[data-theme="dark"] .btn.primary:hover{background:#3d4db3}
+html[data-theme="dark"] .today-card{background:linear-gradient(135deg,#3d4db3,#5a46a6)}
+html[data-theme="dark"] .today-card .tc-go{color:#3d4db3}
+html[data-theme="dark"] .gc-check.on{background:var(--green);border-color:var(--green);color:#06251a}
+html[data-theme="dark"] .path-row .pd{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+html[data-theme="dark"] .path-row.is-done .pd{background:var(--green);color:#06251a}
+html[data-theme="dark"] #wb-boot{background:#0b1120;color:#e7eef9}
+html[data-theme="dark"] #wb-boot .wb-sub{color:#95a4ba}
+html[data-theme="dark"] #wb-boot a{color:#bcc9ff;border-color:#2c3a55;background:rgba(255,255,255,.05)}
+</style>
 </head>
 <body>
 <div id="wb-boot" role="status" aria-live="polite">
@@ -443,6 +521,7 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:12px 20px 30
       <p>22 份资料 · 36 篇实操指南 · 36 天学习路线 · 75 条溯源卡片 · 1316 页原文全文可检索 · 每日警醒与正念提醒</p>
     </div>
     <a class="sync" href="../index.html" title="返回朱同学个人主页" aria-label="返回朱同学个人主页" style="text-decoration:none;color:#fff">← 个人主页</a>
+    <button class="sync theme-btn-wb" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换到深色主题"><span class="t-ico" aria-hidden="true">☾</span><span class="st t-lbl">深色</span></button>
     <div class="sync" id="syncBox"><span class="dot"></span><span class="st" id="syncText">在线同步</span></div>
   </div>
 </header>
@@ -578,8 +657,9 @@ footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:12px 20px 30
   </div>
 </div>
 
-<script src="covers.js?v=20261231i"></script>
-<script src="app.js?v=20261231i"></script>
+<script src="covers.js?v=20261231k"></script>
+<script src="app.js?v=20261231k"></script>
+<script src="../theme.js?v=20261231k"></script>
 <script>window.addEventListener("load",function(){var b=document.getElementById("wb-boot");if(b)b.remove();});</script>
 </body>
 </html>

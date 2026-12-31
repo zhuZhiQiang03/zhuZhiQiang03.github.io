@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据看板 · 380 条作品与平台数据 | 朱同学的工控笔记</title>
+<meta name="description" content="朱同学的工控笔记数据看板：总作品数、平台粉丝与均播放对比、近 24 个月更新节奏、播放 Top 10、专业与生活内容结构、高频标签，全部由站点数据自动计算。">
+<meta name="theme-color" content="#f3f6fa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="数据看板 · 朱同学的工控笔记">
+<meta property="og:description" content="380 条作品摊开看：平台对比、月度节奏、播放 Top 10 与内容结构。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/stats.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/stats.html">
+<link rel="alternate" type="application/rss+xml" title="朱同学的工控笔记 · 更新动态" href="https://zhuzhiqiang03.github.io/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231k">
+</head>
+<body>
+<a class="skip-link" href="#top">跳到主要内容</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回朱同学个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>数据看板 · STATS</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#overview">总览</a>
+      <a href="#platforms">平台</a>
+      <a href="#rhythm">节奏</a>
+      <a href="about.html">关于我</a>
+      <a href="index.html">← 返回主页</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="courses-page st-page" id="top">
+  <div class="courses-hero st-hero">
+    <a class="courses-back" href="index.html">← 返回朱同学个人主页</a>
+    <div class="eyebrow">STATS · 数据看板</div>
+    <h1>380 条作品，<br><span>摊开来看。</span></h1>
+    <p>这里的每个数字都来自站点自己的 <code class="mono">data.js</code>（视频、图文与各平台账号的公开数据），没有接第三方统计，也没有做美化。给想合作的朋友当成绩单，也给我自己当选题表。</p>
+    <p class="updates-hint" id="stSub"></p>
+  </div>
+
+  <section class="courses-section" id="overview" aria-label="总览">
+    <div class="sec-head">
+      <h2>总览</h2>
+      <p>视频与公众号图文合并统计</p>
+    </div>
+    <div class="st-cards">
+      <div class="st-card"><b id="stWorks">380</b><span>条作品（视频 + 图文）</span></div>
+      <div class="st-card"><b id="stViews">173.6 万</b><span>视频累计播放</span></div>
+      <div class="st-card"><b id="stLikes">2.7 万</b><span>视频累计点赞</span></div>
+      <div class="st-card"><b id="stFollowers">13,915</b><span>已记录粉丝合计</span></div>
+      <div class="st-card"><b id="stAvgViews">4,946</b><span>视频平均播放</span></div>
+      <div class="st-card"><b id="stAvgLikes">77</b><span>视频平均点赞</span></div>
+    </div>
+  </section>
+
+  <section class="courses-section" id="platforms" aria-label="平台对比">
+    <div class="sec-head">
+      <h2>平台对比</h2>
+      <p>作品数、粉丝、均播放、均点赞与条均涨粉</p>
+    </div>
+    <div class="st-table-wrap" id="stTable"></div>
+    <p class="st-note">粉丝数为站点数据同步时的公开数字；公众号粉丝未记录（—），视频号暂无入库作品（—）。「粉丝 / 条」= 粉丝数 ÷ 已入库作品数，只能看个大概，因为各平台作品并非全量同步。</p>
+  </section>
+
+  <section class="courses-section" id="rhythm" aria-label="更新节奏">
+    <div class="sec-head">
+      <h2>更新节奏</h2>
+      <p id="stChartMeta"></p>
+    </div>
+    <div class="st-chart" id="stChart" role="img" aria-label="近 24 个月每月发布条数柱状图"></div>
+    <ul class="st-insight" id="stInsight"></ul>
+  </section>
+
+  <section class="courses-section" id="rank" aria-label="播放排行">
+    <div class="sec-head">
+      <h2>播放 Top 10</h2>
+      <p>按平台公开播放量排序</p>
+    </div>
+    <div class="st-top" id="stTop"></div>
+  </section>
+
+  <section class="courses-section" id="content" aria-label="内容结构">
+    <div class="sec-head">
+      <h2>内容结构</h2>
+      <p>专业主线与生活兴趣，和我自己看选题的角度</p>
+    </div>
+    <div class="st-split" id="stSplit"></div>
+    <h3 class="st-h3">高频标签 Top 18</h3>
+    <div class="st-tags" id="stTags"></div>
+    <p class="st-note">数据来源：<code class="mono">data.js</code>（同步于 <span id="stUpdated">—</span>）。播放、点赞是各平台某一时刻的公开数字，会继续变化；这里是静态快照，不接实时统计。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <a href="about.html" style="color:var(--muted);text-decoration:none">关于我</a>
+    <a href="learn.html" style="color:var(--muted);text-decoration:none">学习路线</a>
+    <a href="updates.html" style="color:var(--muted);text-decoration:none">更新动态</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js?v=20261231k"></script>
+<script src="page-common.js?v=20261231k"></script>
+<script src="stats.js?v=20261231k"></script>
+</body>
+</html>
