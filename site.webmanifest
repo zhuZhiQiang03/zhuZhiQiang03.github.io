@@ -1,0 +1,27 @@
+{
+  "name": "朱同学的工控笔记",
+  "short_name": "朱同学笔记",
+  "description": "工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记：全平台账号、视频与图文、现场电气工具、英语词汇与数控专栏。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fa",
+  "theme_color": "#f3f6fa",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

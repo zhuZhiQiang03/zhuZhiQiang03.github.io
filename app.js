@@ -17,15 +17,22 @@
 
   // ---------- 主题 ----------
   const root = document.documentElement;
+  const themeBtn = $('#themeBtn');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   try {
     const saved = localStorage.getItem('zhu-theme');
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
   } catch (e) {}
-  $('#themeBtn').addEventListener('click', function () {
+  function syncThemeBtn() {
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false');
+  }
+  syncThemeBtn();
+  if (themeBtn) themeBtn.addEventListener('click', function () {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#07111f' : '#f3f6fa');
+    syncThemeBtn();
     try { localStorage.setItem('zhu-theme', next); } catch (e) {}
   });
 
@@ -93,10 +100,27 @@
   const totalFollowers = accounts.reduce(function (n, a) { return n + (Number(a.followers) || 0); }, 0);
 
   $('#heroStats').innerHTML =
-    '<div class="stat"><b>' + fmt(totalFollowers) + '</b><span>全平台粉丝</span></div>' +
-    '<div class="stat"><b>' + fmt(videos.length) + '</b><span>视频与笔记</span></div>' +
-    '<div class="stat"><b>' + accounts.length + '</b><span>账号 / 平台</span></div>';
+    '<div class="stat"><b data-count="' + totalFollowers + '">' + fmt(totalFollowers) + '</b><span>全平台粉丝</span></div>' +
+    '<div class="stat"><b data-count="' + videos.length + '">' + fmt(videos.length) + '</b><span>视频与笔记</span></div>' +
+    '<div class="stat"><b data-count="' + accounts.length + '">' + accounts.length + '</b><span>账号 / 平台</span></div>';
+  if (!prefersReduced) {
+    document.querySelectorAll('#heroStats [data-count]').forEach(function (el) {
+      const target = Number(el.dataset.count) || 0;
+      if (!target) return;
+      const start = performance.now();
+      const duration = 900;
+      el.textContent = '0';
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
   $('#aboutBio').textContent = profile.bio || '';
+  const footerUpdated = $('#footerUpdated');
+  if (footerUpdated && DATA.updatedAt) footerUpdated.textContent = '内容更新于 ' + DATA.updatedAt;
 
   // ---------- 自媒体矩阵 ----------
   const PLATFORM_ICONS = {
@@ -116,18 +140,19 @@
   $('#accountGrid').innerHTML = accounts.map(function (a) {
     const icon = PLATFORM_ICONS[a.id];
     const qr = PLATFORM_QR[a.id];
-    const followers = a.followers == null ? '' : '<span class="acct-followers"><b>' + kfmt(a.followers) + '</b> ' + esc(a.label || '粉丝') + '</span>';
-    const sub = !a.url ? ((a.id === 'wechat' || a.id === 'channels') ? '微信扫码关注' : (a.handle || '')) : '';
+    const followers = a.followers == null ? '' : '<span class="acct-followers"><b>' + kfmt(a.followers) + '</b>' + esc(a.label || '粉丝') + '</span>';
+    const sub = a.desc || (a.url ? (a.handle || '') : '微信扫码关注');
     const head = '<div class="account-top"><div class="account-mark">' + (icon ? '<img src="' + icon + '" alt="">' : '') + '</div>' +
       '<div class="account-titles"><div class="account-name">' + esc(a.name) + '</div>' +
       (sub ? '<div class="account-handle">' + esc(sub) + '</div>' : '') + '</div></div>';
     const qrBlock = qr
-      ? '<div class="account-qrbox"><img src="' + qr + '" alt="' + esc(a.name) + '二维码" width="180" height="180" decoding="async"></div>'
+      ? '<div class="account-qrbox"><img src="' + qr + '" alt="' + esc(a.name) + '二维码" width="180" height="180" loading="lazy" decoding="async"></div>'
       : '<div class="account-qrbox account-qrbox-empty"><img src="' + (icon || '') + '" alt=""><span>微信搜一搜</span><small>复制名称去微信搜索</small></div>';
-    const foot = '<div class="account-foot">' + followers +
-      (a.url ? '<span class="account-go">点击直达 ↗</span>' :
-        qr ? '<span class="account-go">扫码 / 点开大图</span>' :
-          '<button class="account-mini" type="button" data-copy="' + esc(a.copy || '朱同学的工控笔记') + '">复制名称</button>') + '</div>';
+    let footRight;
+    if (a.url) footRight = '<span class="account-go">点击直达 ↗</span>';
+    else if (qr) footRight = '<span class="account-go">扫码 / 大图</span>';
+    else footRight = '<button class="account-mini" type="button" data-copy="' + esc(a.copy || '朱同学的工控笔记') + '">复制名称</button>';
+    const foot = '<div class="account-foot">' + (followers || '<span class="acct-followers acct-followers-empty">微信内搜索</span>') + footRight + '</div>';
     const style = ' style="--ac:' + esc(a.accent || '#ffb02e') + '"';
     if (a.url) return '<a class="account-card" href="' + esc(a.url) + '" target="_blank" rel="noopener"' + style + '>' + head + qrBlock + foot + '</a>';
     if (qr) return '<button type="button" class="account-card account-card-btn" data-qr="' + qr + '" data-qr-name="' + esc(a.name) + '" data-qr-copy="' + esc(a.copy || '朱同学的工控笔记') + '"' + style + '>' + head + qrBlock + foot + '</button>';
@@ -237,6 +262,7 @@
     vState.shown = pageLimit(vState.perPage);
     const input = $('#videoSearch');
     if (input) input.value = vState.q;
+    syncSearchClear();
     renderFilters();
     renderVideos();
     const target = document.getElementById('videos');
@@ -244,16 +270,21 @@
   });
 
   function renderFilters() {
+    const hadFocus = document.activeElement && document.activeElement.closest && document.activeElement.closest('#videoFilters');
     const counts = {};
     allWorks.forEach(function (v) { counts[v.platform] = (counts[v.platform] || 0) + 1; });
     const order = ['bilibili', 'douyin', 'xhs', 'wechat'];
     const items = [['all', '全部']].concat(order.filter(function (k) { return counts[k]; }).map(function (k) { return [k, PF[k].label, PF[k].icon]; }));
     $('#videoFilters').innerHTML = items.map(function (it) {
       const key = it[0], label = it[1], icon = it[2], on = vState.platform === key;
-      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-platform="' + key + '" role="tab" aria-selected="' + on + '">' +
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-platform="' + key + '" role="tab" aria-selected="' + on + '" aria-controls="videoGrid" tabindex="' + (on ? '0' : '-1') + '">' +
         (icon ? '<img class="chip-icon" src="' + icon + '" alt="">' : '') + label +
-        ' <span style="opacity:.65">' + (key === 'all' ? allWorks.length : counts[key]) + '</span></button>';
+        ' <span class="chip-n">' + (key === 'all' ? allWorks.length : counts[key]) + '</span></button>';
     }).join('');
+    if (hadFocus) {
+      const cur = $('#videoFilters [aria-selected="true"]');
+      if (cur) cur.focus();
+    }
   }
 
   function listVideos() {
@@ -273,7 +304,10 @@
     const grid = $('#videoGrid');
     grid.classList.toggle('is-list', vState.view === 'list');
     if (!visible.length) {
-      grid.innerHTML = '<div class="empty-state">' + (allWorks.length ? '没有匹配的视频或图文，换个关键词试试。' : '暂无视频与图文数据，运行 update-data.mjs 可重新同步。') + '</div>';
+      grid.innerHTML = '<div class="empty-state">' +
+        (allWorks.length
+          ? '没有匹配的视频或图文，换个关键词试试。<br><button class="btn" type="button" data-reset-filters="1">清空筛选条件</button>'
+          : '暂无视频与图文数据，运行 update-data.mjs 可重新同步。') + '</div>';
     } else {
       grid.innerHTML = visible.map(function (v) {
         const badge = v.isArticle
@@ -300,12 +334,58 @@
     renderFilters();
     renderVideos();
   });
+  $('#videoFilters').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+    const tabs = Array.prototype.slice.call($('#videoFilters').querySelectorAll('[data-platform]'));
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx < 0) return;
+    e.preventDefault();
+    let next = idx;
+    if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else next = tabs.length - 1;
+    tabs[next].focus();
+    tabs[next].click();
+  });
   let searchTimer = null;
-  $('#videoSearch').addEventListener('input', function (e) {
-    vState.q = e.target.value || '';
+  const searchInput = $('#videoSearch');
+  const searchClear = $('#searchClear');
+  function syncSearchClear() {
+    if (searchClear && searchInput) searchClear.classList.toggle('show', !!searchInput.value);
+  }
+  function resetSearch() {
+    if (!searchInput) return;
+    searchInput.value = '';
+    vState.q = '';
     vState.shown = pageLimit(vState.perPage);
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(renderVideos, 150);
+    renderVideos();
+    syncSearchClear();
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function (e) {
+      syncSearchClear();
+      vState.q = e.target.value || '';
+      vState.shown = pageLimit(vState.perPage);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(renderVideos, 150);
+    });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !searchInput.value) return;
+      e.preventDefault();
+      resetSearch();
+    });
+  }
+  if (searchClear) searchClear.addEventListener('click', function () {
+    resetSearch();
+    if (searchInput) searchInput.focus();
+  });
+  $('#videoGrid').addEventListener('click', function (e) {
+    if (!e.target.closest('[data-reset-filters]')) return;
+    vState.platform = 'all';
+    resetSearch();
+    renderFilters();
   });
   $('#videoSort').addEventListener('change', function (e) {
     vState.sort = e.target.value || 'views';
@@ -338,6 +418,37 @@
       syncViewButtons();
       renderVideos();
     });
+  });
+
+  // ---------- 弹窗焦点管理 ----------
+  let modalReturnFocus = null;
+  function rememberFocus() { modalReturnFocus = document.activeElement; }
+  function restoreFocus() {
+    if (modalReturnFocus && document.contains(modalReturnFocus) && typeof modalReturnFocus.focus === 'function') {
+      try { modalReturnFocus.focus(); } catch (e) {}
+    }
+    modalReturnFocus = null;
+  }
+  function anyModalOpen() {
+    return !$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || (!!$('#cmdk') && !$('#cmdk').hidden);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    let container = null;
+    if (!$('#qrModal').hidden) container = $('#qrModal').querySelector('.modal-panel');
+    else if (!$('#toolModal').hidden) container = $('#toolModal').querySelector('.modal-panel');
+    else if (!$('#deskModal').hidden) container = $('#deskModal').querySelector('.modal-panel');
+    else if ($('#cmdk') && !$('#cmdk').hidden) container = $('#cmdk').querySelector('.cmdk-panel');
+    if (!container) return;
+    const focusables = Array.prototype.slice.call(
+      container.querySelectorAll('a[href], button:not([disabled]):not([tabindex="-1"]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+    if (!focusables.length) { e.preventDefault(); return; }
+    const idx = focusables.indexOf(document.activeElement);
+    e.preventDefault();
+    if (idx < 0) focusables[0].focus();
+    else if (e.shiftKey) focusables[(idx - 1 + focusables.length) % focusables.length].focus();
+    else focusables[(idx + 1) % focusables.length].focus();
   });
 
   // ---------- 电气工具库 ----------
@@ -642,6 +753,7 @@
     $('#toolNote').textContent = t.note || '';
     $('#toolFields').innerHTML = t.fields.map(fieldHTML).join('');
     updateTool();
+    rememberFocus();
     const modal = $('#toolModal');
     modal.hidden = false;
     document.body.classList.add('no-scroll');
@@ -649,8 +761,9 @@
   }
   function closeTool() {
     $('#toolModal').hidden = true;
-    if ($('#qrModal').hidden && $('#deskModal').hidden) document.body.classList.remove('no-scroll');
+    if (!anyModalOpen()) document.body.classList.remove('no-scroll');
     currentTool = null;
+    if (!anyModalOpen()) restoreFocus();
   }
   $('#toolGrid').addEventListener('click', function (e) {
     const b = e.target.closest('[data-tool]');
@@ -675,6 +788,7 @@
   function openDeskModal() {
     const modal = $('#deskModal');
     if (!modal) return;
+    rememberFocus();
     modal.hidden = false;
     document.body.classList.add('no-scroll');
     $('#deskClose').focus();
@@ -683,7 +797,10 @@
     const modal = $('#deskModal');
     if (!modal) return;
     modal.hidden = true;
-    if ($('#toolModal').hidden && $('#qrModal').hidden) document.body.classList.remove('no-scroll');
+    if (!anyModalOpen()) {
+      document.body.classList.remove('no-scroll');
+      restoreFocus();
+    }
   }
   const dockDesks = $('#dockDesks');
   if (dockDesks) dockDesks.addEventListener('click', openDeskModal);
@@ -701,13 +818,17 @@
     $('#qrDesc').textContent = isWechat ? '微信扫一扫，或长按识别二维码关注公众号' : isChannels ? '用微信扫一扫二维码，关注视频号' : '用手机或微信扫一扫，点击下方卡片可直接打开主页';
     $('#qrCopy').textContent = isWechat ? '复制公众号名称' : '复制账号名称';
     $('#qrCopy').dataset.copy = copy || '朱同学的工控笔记';
+    rememberFocus();
     $('#qrModal').hidden = false;
     document.body.classList.add('no-scroll');
     $('#qrClose').focus();
   }
   function closeQrModal() {
     $('#qrModal').hidden = true;
-    if ($('#toolModal').hidden && $('#deskModal').hidden) document.body.classList.remove('no-scroll');
+    if (!anyModalOpen()) {
+      document.body.classList.remove('no-scroll');
+      restoreFocus();
+    }
   }
   document.addEventListener('click', function (e) {
     const b = e.target.closest('[data-qr]');
@@ -720,6 +841,7 @@
   $('#qrModal').addEventListener('click', function (e) { if (e.target === $('#qrModal')) closeQrModal(); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if ($('#cmdk') && !$('#cmdk').hidden) { closePalette(); return; }
     if (!$('#qrModal').hidden) closeQrModal();
     if (!$('#toolModal').hidden) closeTool();
     if (!$('#deskModal').hidden) closeDeskModal();
@@ -733,30 +855,280 @@
     '<p>微信扫一扫二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容会整理成能反复查阅的图文，已汇总在下方「视频与图文」板块，可按「公众号」筛选查看。</p>' +
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
-    '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" decoding="async"><span>微信扫一扫关注</span></button>';
+    '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy" decoding="async"><span>微信扫一扫关注</span></button>';
 
-  // ---------- 手机底部快捷栏高亮 ----------
-  const dockLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-dock a[href^="#"]'));
-  window.addEventListener('scroll', function () {
-    let current = '';
-    ['accounts', 'videos', 'tools'].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= 140) current = id;
-    });
-    dockLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + current); });
-  }, { passive: true });
+  // ---------- 命令面板（全站搜索 / 快速跳转） ----------
+  const cmdk = $('#cmdk');
+  const cmdkInput = $('#cmdkInput');
+  const cmdkList = $('#cmdkList');
+  const cmdkState = { items: [], active: 0 };
+  let cmdkReturnFocus = null;
 
-  // ---------- 回到顶部 ----------
-  const toTop = $('#toTop');
-  window.addEventListener('scroll', function () {
-    toTop.classList.toggle('show', window.scrollY > 700);
-  }, { passive: true });
-  toTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const PALETTE_PAGES = [
+    { type: 'section', id: 'accounts', icon: '◎', title: '全平台直达', sub: 'B站 / 抖音 / 小红书 / 公众号 / 视频号二维码与入口', kind: '板块', hay: '账号 二维码 关注 平台 b站 抖音 小红书 公众号 视频号 粉丝 social'.toLowerCase() },
+    { type: 'section', id: 'start', icon: '▸', title: '从哪里开始看', sub: '按问题筛选：PLC、电工、数控、变频器、EPLAN、资料', kind: '板块', hay: '学习路径 入门 开始 新手 方向'.toLowerCase() },
+    { type: 'section', id: 'videos', icon: '▶', title: '视频与图文', sub: '全部视频与公众号图文，可按平台筛选和搜索', kind: '板块', hay: '视频 图文 作品 合集 b站 抖音 小红书 公众号'.toLowerCase() },
+    { type: 'section', id: 'tools', icon: '⚡', title: '电气工具库', sub: '电机电流、载流量、压降、无功补偿、4–20mA 等 11 个工具', kind: '板块', hay: '工具 计算 电气 电机 电缆 载流量 压降 补偿 模拟量 脉冲 欧姆 变压器 转矩 电费'.toLowerCase() },
+    { type: 'section', id: 'columns', icon: '▤', title: '专题专栏', sub: '英语词汇库、数控维修工具与视频课程', kind: '板块', hay: '专栏 英语 数控 课程'.toLowerCase() },
+    { type: 'section', id: 'garden', icon: '❖', title: '个人园地', sub: '书籍分享、高性价比人生、戒色资料库', kind: '板块', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
+    { type: 'section', id: 'about', icon: '☺', title: '关于 & 常见问题', sub: '作者简介、合作方式与常见疑问', kind: '板块', hay: '关于 简介 合作 faq 常见问题 联系'.toLowerCase() },
+    { type: 'link', href: 'courses.html', icon: '▷', title: '视频课程', sub: 'PLC 入门、数控维修、现场排故系统课 · 筹备中', kind: '页面', hay: '课程 视频课 系统课 plc 数控 排故 开课 学习'.toLowerCase() },
+    { type: 'link', href: 'english.html', icon: 'EN', title: '工控电气英语词汇库', sub: '14 个分类、1,238 个词条，支持发音与导出', kind: '页面', hay: '英语 词汇 单词 english 翻译'.toLowerCase() },
+    { type: 'link', href: 'cnc.html', icon: 'CN', title: '数控维修调试小工具', sub: '840D / 828D / ONE 报警、M 代码与资料入口', kind: '页面', hay: '数控 840d 828d one 报警 m代码 维修 调试 cnc'.toLowerCase() },
+    { type: 'link', href: 'garden.html', icon: '❖', title: '个人园地（完整页）', sub: '三个离线工作台的完整入口', kind: '页面', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
+  ].map(function (it) { return Object.assign({}, it, { hay: ((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.hay || '')).toLowerCase() }); });
+
+  const PALETTE_TOOLS = TOOLS.map(function (t) {
+    return { type: 'tool', toolId: t.id, icon: t.icon, title: t.name, sub: t.desc, kind: '工具', hay: ((t.name || '') + ' ' + (t.desc || '') + ' ' + (t.note || '')).toLowerCase() };
   });
+  const PALETTE_WORKS = allWorks.map(function (v) {
+    const kind = v.isArticle ? '图文' : v.pLabel;
+    const sub = (v.isArticle ? '公众号图文' : v.pLabel + ' 视频') +
+      (v.date ? ' · ' + v.date : '') +
+      (!v.isArticle && v.views ? ' · ' + kfmt(v.views) + ' 播放' : '');
+    return { type: 'work', icon: v.isArticle ? '文' : '▶', title: v.title || '未命名内容', sub: sub, kind: kind, url: v.url, hay: ((v.title || '') + ' ' + kind + ' 视频 图文').toLowerCase() };
+  });
+
+  function paletteFilter(list, terms) {
+    const out = [];
+    list.forEach(function (it) {
+      const title = String(it.title || '').toLowerCase();
+      let score = 0;
+      for (let i = 0; i < terms.length; i++) {
+        const t = terms[i];
+        const inTitle = title.indexOf(t) >= 0;
+        if (!inTitle && String(it.hay || '').indexOf(t) < 0) return;
+        score += inTitle ? 2 : 1;
+      }
+      if (terms.length && title.indexOf(terms[0]) === 0) score += 2;
+      if (terms.length && title.indexOf(terms[0]) === 0 && title.length <= terms[0].length + 4) score += 1;
+      out.push({ it: it, score: score });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out.map(function (x) { return x.it; });
+  }
+
+  function paletteHighlight(raw, key) {
+    const text = String(raw == null ? '' : raw);
+    if (!key) return esc(text);
+    const i = text.toLowerCase().indexOf(key);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + key.length)) + '</mark>' + esc(text.slice(i + key.length));
+  }
+
+  function palettePaint(idx, scroll) {
+    const nodes = cmdkList.querySelectorAll('.cmdk-item');
+    if (!nodes.length) { cmdkInput.removeAttribute('aria-activedescendant'); return; }
+    cmdkState.active = (idx + nodes.length) % nodes.length;
+    nodes.forEach(function (n, i) {
+      const on = i === cmdkState.active;
+      n.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) {
+        cmdkInput.setAttribute('aria-activedescendant', n.id);
+        if (scroll) n.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  function renderPalette(q) {
+    const key = q.trim().toLowerCase();
+    const terms = key ? key.split(/\s+/).filter(Boolean) : [];
+    const items = [];
+    let html = '';
+    function pushGroup(label, list) {
+      if (!list.length) return;
+      html += '<div class="cmdk-group" role="presentation">' + esc(label) + '</div>';
+      list.forEach(function (it) {
+        const idx = items.length;
+        items.push(it);
+        html += '<button type="button" class="cmdk-item" role="option" id="cmdk-opt-' + idx + '" data-idx="' + idx + '" aria-selected="false" tabindex="-1">' +
+          '<span class="ci-ico" aria-hidden="true">' + esc(it.icon || '·') + '</span>' +
+          '<span class="ci-main"><span class="ci-title">' + paletteHighlight(it.title, terms[0] || '') + '</span>' +
+          (it.sub ? '<span class="ci-sub">' + paletteHighlight(it.sub, terms[0] || '') + '</span>' : '') + '</span>' +
+          '<span class="ci-kind">' + esc(it.kind || '') + '</span></button>';
+      });
+    }
+    if (!key) {
+      pushGroup('快速跳转', PALETTE_PAGES.filter(function (it) { return it.type === 'section'; }));
+      pushGroup('专栏与页面', PALETTE_PAGES.filter(function (it) { return it.type === 'link'; }));
+      pushGroup('常用工具', PALETTE_TOOLS.slice(0, 6));
+    } else {
+      pushGroup('板块与页面', paletteFilter(PALETTE_PAGES, terms).slice(0, 5));
+      pushGroup('电气工具', paletteFilter(PALETTE_TOOLS, terms).slice(0, 6));
+      const works = paletteFilter(PALETTE_WORKS, terms).slice(0, 12);
+      pushGroup('视频与图文' + (works.length ? ' · 前 ' + works.length + ' 条' : ''), works);
+      if (!items.length) {
+        html = '<div class="cmdk-empty">没有找到「' + esc(q.trim()) + '」相关的内容。<br>试试搜：PLC、变频器、数控、电机、英语、课程。</div>';
+      }
+    }
+    cmdkState.items = items;
+    cmdkList.innerHTML = html;
+    palettePaint(0, false);
+  }
+
+  function openPalette() {
+    if (!cmdk || !cmdk.hidden) return;
+    if (!$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden) return;
+    const active = document.activeElement;
+    cmdkReturnFocus = active && active !== document.body ? active : ($('#heroSearch') || $('#headerSearch'));
+    cmdk.hidden = false;
+    document.body.classList.add('no-scroll');
+    cmdkInput.value = '';
+    renderPalette('');
+    setTimeout(function () { try { cmdkInput.focus(); } catch (e) {} }, 20);
+  }
+
+  function closePalette() {
+    if (!cmdk || cmdk.hidden) return;
+    cmdk.hidden = true;
+    const target = cmdkReturnFocus;
+    cmdkReturnFocus = null;
+    if (!anyModalOpen()) document.body.classList.remove('no-scroll');
+    if (target && document.contains(target) && typeof target.focus === 'function') {
+      try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} }
+    }
+  }
+
+  function runPaletteItem(it) {
+    if (!it) return;
+    closePalette();
+    if (it.type === 'tool') { openTool(it.toolId); return; }
+    if (it.type === 'section') {
+      const el = document.getElementById(it.id);
+      if (!el) return;
+      try { if (history.replaceState) history.replaceState(null, '', '#' + it.id); } catch (e) {}
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    if (it.type === 'link') { location.href = it.href; return; }
+    if (it.type === 'work' && it.url) {
+      const a = document.createElement('a');
+      a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  }
+
+  if (cmdk) {
+    cmdkInput.addEventListener('input', function () { renderPalette(cmdkInput.value); });
+    cmdkInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); palettePaint(cmdkState.active + 1, true); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); palettePaint(cmdkState.active - 1, true); }
+      else if (e.key === 'Enter') { e.preventDefault(); runPaletteItem(cmdkState.items[cmdkState.active]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePalette(); }
+    });
+    cmdkList.addEventListener('click', function (e) {
+      const b = e.target.closest('.cmdk-item');
+      if (!b) return;
+      runPaletteItem(cmdkState.items[Number(b.dataset.idx)]);
+    });
+    cmdkList.addEventListener('mousemove', function (e) {
+      const b = e.target.closest('.cmdk-item');
+      if (!b) return;
+      const idx = Number(b.dataset.idx);
+      if (idx !== cmdkState.active) palettePaint(idx, false);
+    });
+    cmdk.addEventListener('click', function (e) { if (e.target === cmdk) closePalette(); });
+  }
+  const heroSearchBtn = $('#heroSearch');
+  if (heroSearchBtn) heroSearchBtn.addEventListener('click', openPalette);
+  const headerSearchBtn = $('#headerSearch');
+  if (headerSearchBtn) headerSearchBtn.addEventListener('click', openPalette);
+
+  (function initShortcutLabels() {
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+    const label = isMac ? '⌘ K' : 'Ctrl K';
+    const navKbd = $('#navSearchKbd');
+    if (navKbd) navKbd.textContent = label;
+    const heroKbd = document.querySelector('#heroSearch .kbd');
+    if (heroKbd) heroKbd.textContent = label;
+  })();
+
+  document.addEventListener('keydown', function (e) {
+    const k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === 'k') {
+      e.preventDefault();
+      if (cmdk && cmdk.hidden) openPalette(); else closePalette();
+      return;
+    }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const t = e.target;
+      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (typing || anyModalOpen()) return;
+      if (searchInput) { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+    }
+  });
+
+  // ---------- 滚动：进度条 / 导航高亮 / 返回顶部 / 手机快捷栏 ----------
+  const headerEl = $('#siteHeader');
+  const toTop = $('#toTop');
+  const navEl = document.querySelector('.nav');
+  const navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  const dockLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-dock a[href^="#"]'));
+  let lastNav = null;
+
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    const max = root.scrollHeight - window.innerHeight;
+    if (headerEl) {
+      headerEl.style.setProperty('--sp', max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : '0');
+      headerEl.classList.toggle('scrolled', y > 8);
+    }
+    let current = '';
+    navLinks.forEach(function (a) {
+      const el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el && el.getBoundingClientRect().top <= 160) current = el.id;
+    });
+    if (current !== lastNav) {
+      lastNav = current;
+      navLinks.forEach(function (a) {
+        const on = a.getAttribute('href') === '#' + current;
+        a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      const act = navEl && navEl.querySelector('a.on');
+      if (act && navEl.scrollWidth > navEl.clientWidth + 4) {
+        const navRect = navEl.getBoundingClientRect();
+        const actRect = act.getBoundingClientRect();
+        navEl.scrollTo({ left: navEl.scrollLeft + (actRect.left - navRect.left) - (navEl.clientWidth - actRect.width) / 2, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    }
+    dockLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + current); });
+    if (toTop) toTop.classList.toggle('show', y > 700);
+  }
+  let scrollTick = false;
+  function requestScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function () { scrollTick = false; onScroll(); });
+  }
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+  window.addEventListener('load', requestScroll);
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+
+  // ---------- 滚动渐显 ----------
+  (function initReveal() {
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+    const targets = Array.prototype.slice.call(document.querySelectorAll('main > .section')).filter(function (el) {
+      return el.getBoundingClientRect().top > window.innerHeight * 0.92;
+    });
+    if (!targets.length) return;
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+    root.classList.add('reveal-ready');
+  })();
 
   // ---------- 初始化 ----------
   renderFilters();
   syncViewButtons();
   renderVideos();
+  onScroll();
 })();

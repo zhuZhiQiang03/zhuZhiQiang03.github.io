@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /books/text/
+
+Sitemap: https://zhuzhiqiang03.github.io/sitemap.xml

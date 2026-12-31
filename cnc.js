@@ -538,26 +538,56 @@
   // ---------- 标签切换 ----------
   const tabs = Array.prototype.slice.call(document.querySelectorAll('.cnc-tab'));
   const panels = Array.prototype.slice.call(document.querySelectorAll('.cnc-panel'));
-  function activateTab(id) {
+  function activateTab(id, focusTab) {
     tabs.forEach((t) => {
       const on = t.dataset.tab === id;
       t.classList.toggle('on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      if (on && focusTab) {
+        t.focus();
+        const bar = t.parentElement;
+        if (bar && bar.scrollWidth > bar.clientWidth + 4) {
+          try { bar.scrollTo({ left: Math.max(0, t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2), behavior: 'smooth' }); } catch (e) {}
+        }
+      }
     });
     panels.forEach((p) => { p.hidden = p.id !== 'panel-' + id; });
   }
   tabs.forEach((t) => t.addEventListener('click', () => activateTab(t.dataset.tab)));
+  const tabBar = $('cncTabs');
+  if (tabBar) {
+    tabBar.addEventListener('keydown', (e) => {
+      const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+      if (!keys.includes(e.key)) return;
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      let next = i;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else next = tabs.length - 1;
+      activateTab(tabs[next].dataset.tab, true);
+    });
+  }
   const hashTab = (location.hash.match(/tab=([a-z]+)/) || [])[1];
   if (hashTab && tabs.some((t) => t.dataset.tab === hashTab)) activateTab(hashTab);
 
   // ---------- 主题 / 回到顶部 ----------
-  $('themeBtn').addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#07111f' : '#f3f6fa');
-    try { localStorage.setItem('zhu-theme', next); } catch (e) {}
-  });
+  const themeBtn = $('themeBtn');
+  if (themeBtn) {
+    const syncTheme = () => themeBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false');
+    syncTheme();
+    themeBtn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#07111f' : '#f3f6fa');
+      syncTheme();
+      try { localStorage.setItem('zhu-theme', next); } catch (e) {}
+    });
+  }
   const toTop = $('toTop');
   window.addEventListener('scroll', () => { toTop.classList.toggle('show', window.scrollY > 600); }, { passive: true });
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

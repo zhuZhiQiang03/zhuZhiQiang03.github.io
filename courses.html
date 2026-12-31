@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频课程 · 朱同学的工控笔记</title>
+<meta name="description" content="朱同学的工控笔记视频课程：PLC 入门与实战、数控维修与调试、现场排故与电工进阶，系统化视频课，课程计划与章节大纲持续更新。">
+<meta name="theme-color" content="#f3f6fa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="视频课程 · 朱同学的工控笔记">
+<meta property="og:description" content="把零散的视频整理成能跟着做的系统课程：PLC 入门、数控维修、现场排故。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/courses.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/courses.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20261231i">
+</head>
+<body>
+<a class="skip-link" href="#top">跳到主要内容</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回朱同学个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>视频课程 · 系统课</small></span>
+    </a>
+    <nav class="nav" aria-label="课程导航">
+      <a href="#sectionList">课程列表</a>
+      <a href="#sectionPlans">课程计划</a>
+      <a href="#faq">常见问题</a>
+      <a href="index.html">← 返回主页</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="courses-page" id="top">
+  <div class="courses-hero">
+    <div class="courses-hero-grid">
+      <div class="courses-hero-copy">
+        <a class="courses-back" href="index.html">← 返回朱同学个人主页</a>
+        <div class="eyebrow">VIDEO COURSES · 系统课程</div>
+        <h1>把零散的视频，<br><span>做成能跟着做的系统课。</span></h1>
+        <p>一门课只解决一类问题，每节都给出现场能复现的步骤。课程上线后，课程卡、价格与章节大纲都会直接显示在这一页；现在是筹备阶段，可以先看下面的课程计划与开课方式。</p>
+        <div class="stage-bar" id="courseStage" role="status" aria-live="polite"></div>
+      </div>
+      <div class="courses-art" aria-hidden="true">
+        <div class="art-frame">
+          <div class="art-top"><i></i><i></i><i></i><span>COURSE · PREVIEW</span></div>
+          <div class="art-screen"></div>
+          <div class="art-lines"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="courses-section" id="sectionList" aria-label="课程列表">
+    <div class="sec-head">
+      <h2>课程列表</h2>
+      <p>上线后自动出现在这里</p>
+    </div>
+    <div id="courseList"></div>
+  </section>
+
+  <section class="courses-section" id="sectionPlans" aria-label="计划中的课程方向">
+    <div class="sec-head">
+      <h2>计划中的课程方向</h2>
+      <p>按大家问得最多的问题排序，实际以发布为准</p>
+    </div>
+    <div id="coursePlans"></div>
+  </section>
+
+  <section class="courses-section" aria-label="开课通知">
+    <div class="courses-note">
+      <h3>开课了怎么第一时间知道？</h3>
+      <p>关注公众号「朱同学的工控笔记」，或 B站 / 抖音 的账号：课程上线会在动态和简介里说明，本页也会同步更新。</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-copy="朱同学的工控笔记">复制公众号名称</button>
+        <a class="btn" href="index.html#accounts">看全部平台入口</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="courses-section" id="faq" aria-label="课程常见问题">
+    <div class="sec-head">
+      <h2>课程常见问题</h2>
+      <p>关于上线时间、观看方式与收费</p>
+    </div>
+    <div class="faq-list course-faq">
+      <details>
+        <summary>课程什么时候上线？</summary>
+        <p>首门课程正在制作中，具体时间还没有完全确定。确定后会在本页和公众号 / B站 / 抖音同步公告；可以先把本页收藏，或关注账号等通知。</p>
+      </details>
+      <details>
+        <summary>课程在哪里看？会收费吗？</summary>
+        <p>课程会在本页提供入口，可能包含免费公开课与付费系统课两类。具体价格与观看方式以每门课程卡片上的说明为准，不会在页面之外临时加价。</p>
+      </details>
+      <details>
+        <summary>适合什么基础的人看？</summary>
+        <p>课程按难度标注：入门课面向零基础和刚转行的同学，实战课面向已经在一线、想系统梳理排故思路的人。每门课都会写清前置要求。</p>
+      </details>
+      <details>
+        <summary>和现在发的视频有什么区别？</summary>
+        <p>平台上的视频偏单点问题，课程会把同类问题串成有顺序的一条线：先讲工具和原理，再带着做一遍，最后给排查清单。零散视频仍会继续更新，可先看首页「视频与图文」。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <span id="footerUpdated">内容更新于 2026-12-31</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="courses-data.js?v=20261231i"></script>
+<script src="courses.js?v=20261231i"></script>
+</body>
+</html>
