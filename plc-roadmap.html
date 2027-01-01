@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20270101f">
+<link rel="stylesheet" href="styles.css?v=20270101g">
 </head>
 <body>
 <a class="skip-link" href="#map">跳到主要内容</a>
@@ -94,6 +94,7 @@
         <button class="btn sm" id="rmPrev" type="button" hidden aria-label="上一个匹配">↑ 上一个</button>
         <button class="btn sm" id="rmNext" type="button" hidden aria-label="下一个匹配">↓ 下一个</button>
         <button class="btn sm" id="rmExpandNext" type="button">展开下一级</button>
+        <button class="btn sm primary" id="rmExpandAll" type="button" title="一次展开当前范围的全部层级">全部展开</button>
         <button class="btn sm" id="rmCollapseAll" type="button">收起</button>
         <button class="btn sm" id="rmCopyLink" type="button">复制链接</button>
       </div>
@@ -114,7 +115,7 @@
         <button type="button" id="rmZoomIn" aria-label="放大" title="放大">+</button>
         <button type="button" id="rmZoomFit" class="rm-fit" aria-label="适应屏幕" title="适应屏幕">适应</button>
       </div>
-      <p class="rm-hint">拖动平移 · 滚轮滚动 · Ctrl + 滚轮或双指缩放 · 点节点上的圆点展开 / 收起，点节点正文进入该资料或切换展开</p>
+      <p class="rm-hint">拖动平移 · 滚轮滚动 · Ctrl + 滚轮或双指缩放 · 点节点上的圆点展开 / 收起，点节点正文进入该资料或切换展开；「全部展开」可一次展开当前范围的全部层级</p>
     </div>
 
     <div class="rm-list" id="rmList" hidden></div>
@@ -187,9 +188,9 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="page-common.js?v=20270101f"></script>
-<script src="plc-roadmap-data.js?v=20270101f"></script>
-<script src="plc-roadmap.js?v=20270101f"></script>
-<script src="site.js?v=20270101f"></script>
+<script src="page-common.js?v=20270101g"></script>
+<script src="plc-roadmap-data.js?v=20270101g"></script>
+<script src="plc-roadmap.js?v=20270101g"></script>
+<script src="site.js?v=20270101g"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* 站点 Service Worker：联网优先，断网时回退到本机缓存（看过的页面离线也能打开）
  * 版本号由 release.mjs 在每次发布时自动更新；CACHE 名随版本变化，旧缓存在激活时清理。 */
-const VERSION = '20270101f';
+const VERSION = '20270101g';
 const CACHE = 'zhu-site-' + VERSION;
 const CORE = ['./', 'offline.html', 'site.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'assets/icons/icon-192.png', 'plc-interview.html', 'plc-interview-data.js?v=' + VERSION, 'plc-interview.js?v=' + VERSION, 'electrical-terms.html', 'electrical-terms-data.js?v=' + VERSION, 'electrical-terms.js?v=' + VERSION, 'plc-roadmap.html', 'plc-roadmap-data.js?v=' + VERSION, 'plc-roadmap.js?v=' + VERSION, 'commissioning.html', 'commissioning-data.js?v=' + VERSION, 'commissioning.js?v=' + VERSION, 'english-reading.html', 'english-reading.css?v=' + VERSION, 'english-reading-data.js?v=' + VERSION, 'english-reading.js?v=' + VERSION, 'course-route.html', 'course-route.css?v=' + VERSION, 'course-route-data.js?v=' + VERSION, 'course-route.js?v=' + VERSION, 'search.html', 'search.css?v=' + VERSION, 'search.js?v=' + VERSION, 'skills.html', 'skills.css?v=' + VERSION, 'skills-data.js?v=' + VERSION, 'skills.js?v=' + VERSION];
 const OFFLINE_URL = new URL('offline.html', self.location).href;

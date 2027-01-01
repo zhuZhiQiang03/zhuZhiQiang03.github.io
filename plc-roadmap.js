@@ -910,7 +910,24 @@
   /* ============================================================
    * 13. 工具栏按钮：展开下一级 / 收起 / 复制链接
    * ============================================================ */
-  var expandBtn = $('rmExpandNext'), collapseBtn = $('rmCollapseAll'), copyBtn = $('rmCopyLink');
+  var expandBtn = $('rmExpandNext'), expandAllBtn = $('rmExpandAll'), collapseBtn = $('rmCollapseAll'), copyBtn = $('rmCopyLink');
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener('click', function () {
+      if (state.view !== 'map') return;
+      var root = visibleRoot();
+      var changed = 0;
+      (function visit(n) {
+        if (!n.c || !n.c.length) return;
+        if (!isAlwaysOpen(n) && !state.exp[n.id]) { state.exp[n.id] = 1; changed++; }
+        n.c.forEach(visit);
+      })(root);
+      if (!changed) { toast('已经全部展开了'); return; }
+      state.sel = null;
+      render(root.id);
+      fit();
+      toast('已全部展开，可继续拖动或缩放查看');
+    });
+  }
   if (expandBtn) {
     expandBtn.addEventListener('click', function () {
       if (state.view !== 'map') return;
