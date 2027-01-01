@@ -268,7 +268,7 @@
   // 新手学习入口：三大核心学习路线（进度与 learn.html 共用 zhu-learn-progress）
   const LEARN_STORE = 'zhu-learn-progress';
   const ROUTES = [
-    { id: 'a', icon: '⚡', tag: '零基础 / 刚转行', title: '电工基础入门', content: '工具与仪表 · 接线与元件 · 电路仿真 · 选型购机 · 现场安全习惯', audience: '适合零基础、刚转行或还在读书的同学', steps: ['a1', 'a2', 'a3', 'a4', 'a5'] },
+    { id: 'a', icon: '⚡', tag: '零基础 / 刚转行', title: '电工基础入门', content: '工具与仪表 · 接线与元件 · 电路仿真 · 选型购机 · 现场安全习惯', audience: '适合零基础、刚转行或准备入行的朋友', steps: ['a1', 'a2', 'a3', 'a4', 'a5'] },
     { id: 'b', icon: '🧠', tag: '想动手做项目', title: 'PLC 编程与自动化实战', content: '200SMART / 1200 入门 · 接线与调试 · 分布式 IO 组态 · 通讯与远程 · 仿真练习', audience: '适合有电工基础、想上手做项目的同学', steps: ['b1', 'b2', 'b3', 'b4', 'b5'] },
     { id: 'c', icon: '🔧', tag: '设备维护 / 排故', title: '数控维修与现场故障排查', content: '认识数控系统 · 操作与参数 · 数控仿真 · 变频器与伺服 · 真实故障案例', audience: '适合设备维护、维修电工与调试岗位', steps: ['c1', 'c2', 'c3', 'c4', 'c5'] },
   ];

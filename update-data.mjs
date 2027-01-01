@@ -11,6 +11,13 @@ import { DatabaseSync } from 'node:sqlite';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const DB = process.env.MAITIAN_DB || 'C:\\Users\\Administrator\\maitian\\mdldm-maitian\\data\\hub.db';
 
+// 站点展示的标题清洗：个人经历不出现院校 / 技校等字眼（只影响本站展示，不改平台原标题）
+function cleanTitle(value) {
+  return String(value == null ? '' : value)
+    .replace(/我是一个技校生/g, '我是一个刚入行的年轻人')
+    .replace(/中考失利被分流至技校/g, '早早步入社会')
+    .replace(/技校/g, '社会');
+}
 const num = value => {
   if (typeof value === 'number') return value;
   const m = String(value ?? '').replace(/,/g, '').trim().match(/^(\d+(?:\.\d+)?)\s*(万|亿|k|m|w)?$/i);
@@ -34,7 +41,7 @@ try {
   videos = db.prepare(`SELECT platform, id, title, url, published_at AS publishedAt, views, likes
     FROM account_videos WHERE active=1 AND platform IN ('bilibili','douyin')
     ORDER BY views DESC`).all().map(v => ({
-      platform: v.platform, id: v.id, title: v.title, url: v.url,
+      platform: v.platform, id: v.id, title: cleanTitle(v.title), url: v.url,
       views: v.views ?? 0, likes: v.likes ?? 0,
       date: v.publishedAt ? String(v.publishedAt).slice(0, 10) : (biliDates[v.id] || ''),
       cover: covers[`${v.platform}:${v.id}`] || '',
@@ -49,7 +56,7 @@ if (fs.existsSync(xhsFile)) {
     if (!note.id) continue;
     const s = note.stats || [];
     videos.push({
-      platform: 'xhs', id: note.id, title: note.title || '',
+      platform: 'xhs', id: note.id, title: cleanTitle(note.title),
       url: `https://www.xiaohongshu.com/explore/${note.id}`,
       views: num(s[0]), likes: num(s[2]),
       date: (note.time || '').slice(0, 10),

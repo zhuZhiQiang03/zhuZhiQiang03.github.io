@@ -431,3 +431,11 @@ GitHub Pages 会自动重新构建，通常 1 分钟内生效。临时公网隧�
 - 深链：`skills.html#skill-4` 打开对应 Skill 详情，`skills.html#install-16` 打开对应安装步骤。
 - 已接入：首页专题卡片、页脚、桌面入口、命令面板、全站搜索（新增「工控 Skill」分类，17 条）、`sw.js` 预缓存、`sitemap.xml`、`site.webmanifest`、`offline.html`。
 - 更新数据：改完源文档后重新运行 `node tools/build-skills-data.mjs` 生成 `skills-data.js`，再运行 `node build-search-index.mjs` 更新搜索索引。
+
+
+## 2027-01-01 第二轮优化：个人经历表述与细节打磨
+
+- 关于页、学习路线页与站点视频标题中涉及「技校 / 职校」的表述全部去掉，个人经历统一表述为「一线起步 · 自学入行」，受众描述改为「刚入行、准备入行的年轻人」；`update-data.mjs` 增加 `cleanTitle()`，后续同步平台数据时也会自动清洗标题里的院校字眼（只影响本站展示）。
+- 关于页时间线新增 `2027.01` 里程碑：启用正式域名 `zhutongxuegk.com`、上线 Skill 列表 / 六关路线 / 架线调试手册 / 全站搜索；「接着逛」新增 Skill 列表卡片。
+- 首页知识资源中心新增「工控 Skill 清单」入口（9 项），专题专栏文案同步补充；Skill 列表页补充 CollectionPage + ItemList + BreadcrumbList 结构化数据；sitemap 全部 lastmod 更新为 2027-01-01。
+- 回归：test-optimize（资源中心入口改为 9 项）58/58、test-new（关于页时间线改为 8 节点）75/75；已扫描前台页面与数据文件，确认不再出现院校 / 技校类表述（本说明与 `update-data.mjs` 清洗规则除外）。
