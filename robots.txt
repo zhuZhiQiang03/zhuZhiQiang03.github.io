@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /books/text/
 
-Sitemap: https://zhuzhiqiang03.github.io/sitemap.xml
+Sitemap: https://zhutongxuegk.com/sitemap.xml

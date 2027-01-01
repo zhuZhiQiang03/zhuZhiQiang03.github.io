@@ -64,7 +64,7 @@
   }
   var copyFeed = $('#copyFeed');
   if (copyFeed) copyFeed.addEventListener('click', async function () {
-    var url = location.protocol === 'file:' ? 'https://zhuzhiqiang03.github.io/feed.xml' : new URL('feed.xml', location.href).href;
+    var url = location.protocol === 'file:' ? 'https://zhutongxuegk.com/feed.xml' : new URL('feed.xml', location.href).href;
     var ok = await copyText(url);
     toast(ok ? '已复制订阅链接：' + url : '复制失败，请手动复制：' + url);
   });

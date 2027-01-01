@@ -2,56 +2,56 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>朱同学的工控笔记 · 更新动态</title>
-  <link>https://zhuzhiqiang03.github.io/</link>
-  <atom:link href="https://zhuzhiqiang03.github.io/feed.xml" rel="self" type="application/rss+xml" />
+  <link>https://zhutongxuegk.com/</link>
+  <atom:link href="https://zhutongxuegk.com/feed.xml" rel="self" type="application/rss+xml" />
   <description>工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记：最新视频、公众号图文与视频课程进展。</description>
   <language>zh-cn</language>
   <lastBuildDate>Fri, 01 Jan 2027 01:00:00 GMT</lastBuildDate>
   <generator>build-feed.mjs</generator>
   <item>
     <title>视频课程：电工基础入门 筹备中</title>
-    <link>https://zhuzhiqiang03.github.io/courses.html</link>
-    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#dg-basics</guid>
+    <link>https://zhutongxuegk.com/courses.html</link>
+    <guid isPermaLink="true">https://zhutongxuegk.com/courses.html#dg-basics</guid>
     <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
     <category>视频课程</category>
     <description>先能上手接线，再谈原理 — 面向零基础和刚转行的同学：从万用表、接触器这些吃饭的家伙开始，到能照着电气图把一个启保停回路接对、查通。</description>
   </item>
   <item>
     <title>视频课程：西门子 PLC 基础 筹备中</title>
-    <link>https://zhuzhiqiang03.github.io/courses.html</link>
-    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#plc-basics</guid>
+    <link>https://zhutongxuegk.com/courses.html</link>
+    <guid isPermaLink="true">https://zhutongxuegk.com/courses.html#plc-basics</guid>
     <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
     <category>视频课程</category>
     <description>200SMART / 1200 入门与软件环境 — 从 PLC 是什么、能干什么讲起，带你把 200SMART 和 1200 的软件装上、程序写出来、接线接对并下载运行。</description>
   </item>
   <item>
     <title>视频课程：PLC 编程实战 筹备中</title>
-    <link>https://zhuzhiqiang03.github.io/courses.html</link>
-    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#plc-practice</guid>
+    <link>https://zhutongxuegk.com/courses.html</link>
+    <guid isPermaLink="true">https://zhutongxuegk.com/courses.html#plc-practice</guid>
     <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
     <category>视频课程</category>
     <description>从接线、组态到把一个小项目跑起来 — 以真实小项目为主线：组态远程 IO、写清手动与自动逻辑、接通触摸屏与通讯，最后做一次完整调试与记录。</description>
   </item>
   <item>
     <title>视频课程：变频器与伺服控制 筹备中</title>
-    <link>https://zhuzhiqiang03.github.io/courses.html</link>
-    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#drive-servo</guid>
+    <link>https://zhutongxuegk.com/courses.html</link>
+    <guid isPermaLink="true">https://zhutongxuegk.com/courses.html#drive-servo</guid>
     <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
     <category>视频课程</category>
     <description>调速、定位与常见故障 — 讲清变频器与伺服在现场最常打交道的部分：基本参数、启停与给定方式、定位控制，以及过流、过载、报警的排查顺序。</description>
   </item>
   <item>
     <title>视频课程：电气故障排查 筹备中</title>
-    <link>https://zhuzhiqiang03.github.io/courses.html</link>
-    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#fault-finding</guid>
+    <link>https://zhutongxuegk.com/courses.html</link>
+    <guid isPermaLink="true">https://zhutongxuegk.com/courses.html#fault-finding</guid>
     <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
     <category>视频课程</category>
     <description>现场排故的顺序与思路 — 把「先看什么、再查什么」讲成固定顺序：从现象和报警入手，依次查电源、信号、联锁与执行元件，配合真实案例复盘。</description>
   </item>
   <item>
     <title>视频课程：数控维修基础 筹备中</title>
-    <link>https://zhuzhiqiang03.github.io/courses.html</link>
-    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#cnc-maintenance</guid>
+    <link>https://zhutongxuegk.com/courses.html</link>
+    <guid isPermaLink="true">https://zhutongxuegk.com/courses.html#cnc-maintenance</guid>
     <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
     <category>视频课程</category>
     <description>840D / 828D 认识、操作与报警查看 — 围绕西门子 840D / 828D 与发那科常见系统：认识组成、学会基本操作与回零、看懂报警号与梯形图查询，并用仿真器反复练。</description>

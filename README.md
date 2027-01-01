@@ -88,7 +88,7 @@
 
 ## 打开
 
-- 在线地址：https://zhuzhiqiang03.github.io/
+- 在线地址：https://zhutongxuegk.com/（备用地址：https://zhuzhiqiang03.github.io/）
 - 本地预览：直接双击 `index.html`（或 `node serve.mjs` 后访问 `http://localhost:8790`）
 - 主题默认跟随系统（`prefers-color-scheme`）；右上角太阳 / 月亮按钮可手动切换，手动选择保存在 `localStorage` 的 `zhu-theme`，未手动选择时随系统深浅实时切换。
 - PWA：在线（https / localhost）首次访问后由 Service Worker 缓存核心文件，支持离线打开与「添加到主屏幕」；离线页为 `offline.html`。
@@ -390,7 +390,7 @@ node "C:\Users\Administrator\Documents\朱同学个人主页\update-data.mjs"
 
 已发布到 GitHub Pages（用户站点仓库 `zhuzhiqiang03.github.io`）：
 
-**固定地址：https://zhuzhiqiang03.github.io/**
+**正式域名：https://zhutongxuegk.com/**（GitHub Pages 原地址 https://zhuzhiqiang03.github.io/ 仍可访问并跳转）
 
 更新流程（在站点目录执行）：
 

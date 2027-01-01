@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const SITE = 'https://zhuzhiqiang03.github.io/';
+const SITE = 'https://zhutongxuegk.com/';
 const MAX_ITEMS = 40;
 
 function loadData(file) {

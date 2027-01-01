@@ -231,7 +231,7 @@
   if (intentCopy) intentCopy.addEventListener('click', async function () {
     var names = intentNames();
     if (!names.length) { toast('还没有登记任何课程'); return; }
-    var text = '我想学朱同学工控笔记的这些课程：' + names.join('、') + '（来自 zhuzhiqiang03.github.io）';
+    var text = '我想学朱同学工控笔记的这些课程：' + names.join('、') + '（来自 zhutongxuegk.com）';
     toast(await copyText(text) ? '已复制意向清单，可发到公众号后台或群里' : '复制失败，请手动复制');
   });
   renderIntentNote();
