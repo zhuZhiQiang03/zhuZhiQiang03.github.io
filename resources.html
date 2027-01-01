@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261231r">
+<link rel="stylesheet" href="styles.css?v=20270101c">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -65,7 +65,19 @@
       <h2>按用途找</h2>
       <p>点任意一条打开原视频 / 公众号原文 ↗</p>
     </div>
+    <div class="rs-toolbar">
+      <div class="rs-search-wrap">
+        <input id="rsSearch" class="control search" type="search" placeholder="搜索资源名称、用途或软件关键词…" aria-label="搜索资源" autocomplete="off">
+      </div>
+      <div class="rs-chips" id="rsChips" role="tablist" aria-label="按分类筛选资源"></div>
+    </div>
+    <p class="rs-filter-meta" id="rsFilterMeta" role="status" aria-live="polite"></p>
     <div class="rs-groups" id="rsList"></div>
+    <div class="rs-empty" id="rsEmpty" hidden>
+      <b>没有找到匹配的资源</b>
+      <p>换个关键词试试，或者切回「全部分类」。</p>
+      <button class="btn" id="rsReset" type="button">清空筛选</button>
+    </div>
   </section>
 
   <section class="courses-section" id="faq" aria-label="领取说明">
@@ -110,9 +122,9 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261231r"></script>
-<script src="page-common.js?v=20261231r"></script>
-<script src="resources.js?v=20261231r"></script>
-<script src="site.js?v=20261231r"></script>
+<script src="data.js?v=20270101c"></script>
+<script src="page-common.js?v=20270101c"></script>
+<script src="resources.js?v=20270101c"></script>
+<script src="site.js?v=20270101c"></script>
 </body>
 </html>

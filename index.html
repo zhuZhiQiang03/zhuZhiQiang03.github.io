@@ -37,7 +37,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261231r">
+<link rel="stylesheet" href="styles.css?v=20270101c">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -76,7 +76,7 @@
     <div class="hero-copy">
       <div class="eyebrow">ZHU · INDUSTRIAL AUTOMATION NOTES</div>
       <h1>把工厂里踩过的坑，<br><span>整理成能直接用的笔记。</span></h1>
-      <p class="lead"><span class="lead-d">一线电气自动化从业者的实战笔记：专注 PLC、变频器、数控机床与维修电工，把选型、接线、调试、排故里的关键细节讲清楚，让你少走弯路、少花冤枉钱。</span><span class="lead-m">电气自动化一线笔记：PLC、变频器、数控、维修电工。扫码或点卡片直达我的账号。</span></p>
+      <p class="lead"><span class="lead-d">专注工业自动化、电气维修、PLC 编程、数控技术和现场故障排查。一线电气自动化从业者的实战笔记：把选型、接线、调试、排故里的关键细节讲清楚，让你少走弯路、少花冤枉钱。</span><span class="lead-m">专注工业自动化、电气维修、PLC 编程、数控技术与现场排故。扫码或点卡片直达我的账号。</span></p>
       <button class="hero-search" id="heroSearch" type="button" aria-haspopup="dialog" aria-controls="cmdk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
         <span>搜索视频、电气工具、专栏，或直达板块…</span>
@@ -86,9 +86,10 @@
         <span>PLC</span><span>变频器</span><span>数控机床</span><span>维修电工</span><span>EPLAN</span><span>工业自动化</span>
       </div>
       <div class="hero-actions">
-        <a class="btn primary" href="#accounts">扫码直达账号 →</a>
+        <a class="btn primary" href="learn.html">开始系统学习 →</a>
+        <a class="btn" href="#tools">进入电气工具箱</a>
         <a class="btn" href="#videos">看视频</a>
-        <a class="btn" href="#tools">电气工具库</a>
+        <a class="btn" href="search.html">全站搜索</a>
         <button class="btn" id="shareBtn" type="button">分享主页</button>
       </div>
       <div class="stats" id="heroStats"></div>
@@ -133,8 +134,10 @@
   <section id="start" class="section">
     <div class="section-head">
       <div><span class="sec-no">02 / START HERE</span><h2>从哪里开始看</h2></div>
-      <p>按你遇到的问题选一个方向，点一下直接筛出对应内容。</p>
+      <p>三条核心学习路线，按顺序跟着学、自动记录进度；也可以按遇到的问题直接筛视频。</p>
     </div>
+    <div class="route-grid" id="routeGrid" aria-label="三大核心学习路线"></div>
+    <h3 class="start-sub">按问题找视频</h3>
     <div class="path-grid" id="pathGrid"></div>
     <div class="hscroll-hint">左右滑动查看更多方向 →</div>
     <div class="resource-strip">
@@ -147,6 +150,22 @@
         <a class="btn primary" href="https://space.bilibili.com/329544614/dynamic" target="_blank" rel="noopener">去 B站 动态置顶 ↗</a>
         <a class="btn" href="resources.html">资源中心：全部资料与软件 →</a>
         <button class="btn" type="button" data-copy="朱同学的工控笔记">复制账号名</button>
+      </div>
+    </div>
+    <div class="res-hub" id="resourceHub" aria-label="知识资源中心">
+      <div class="res-hub-head">
+        <div><span class="sec-no">KNOWLEDGE BASE</span><h3>知识资源中心</h3></div>
+        <a class="res-hub-all" href="resources.html">进入资源中心 →</a>
+      </div>
+      <div class="res-hub-grid">
+        <a class="res-hub-item" href="resources.html"><b>免费学习资料</b><span>仿真软件、博途、EPLAN、选型清单与领取说明</span></a>
+        <a class="res-hub-item" href="plc-roadmap.html"><b>PLC 学习资料</b><span>6 阶段学习路线导图与 7 份配套资料</span></a>
+        <a class="res-hub-item" href="course-route.html"><b>六关系统路线</b><span>6 关 34 课时 146 小节，按关推进</span></a>
+        <a class="res-hub-item" href="plc-interview.html"><b>电气面试题库</b><span>电气元件 / 编程 / 现场排查 300 题</span></a>
+        <a class="res-hub-item" href="electrical-terms.html"><b>工业自动化名词</b><span>105 个电气名词解释，随查随用</span></a>
+        <a class="res-hub-item" href="commissioning.html"><b>架线调试资料</b><span>11 步现场调试手册与 34 张配图</span></a>
+        <a class="res-hub-item" href="english-reading.html"><b>双语技术阅读</b><span>新概念第二册 60 篇，607 句英汉对照</span></a>
+        <a class="res-hub-item" href="english.html"><b>工控英语词汇</b><span>14 类 1,238 个词条，支持发音与搜词</span></a>
       </div>
     </div>
   </section>
@@ -195,6 +214,7 @@
       <div><span class="sec-no">04 / TOOLKIT</span><h2>电气工具库</h2></div>
       <p>现场常用的快速估算工具：电机电流、线径载流、线路压降、无功补偿、4–20mA、脉冲当量……</p>
     </div>
+    <div class="tool-bar" id="toolBar" role="group" aria-label="工具筛选"></div>
     <div class="tool-grid" id="toolGrid"></div>
     <p class="disclaimer">工具结果用于快速估算与学习参考；工程设计、选型与安全校验请以设备手册、现场条件和现行规范为准。</p>
   </section>
@@ -205,7 +225,7 @@
       <p>工控电气英语词汇与双语阅读、西门子数控维修调试工具、视频课程、PLC 面试题库与电气名词速查，独立成页、随查随用。</p>
     </div>
     <div class="column-grid">
-      <a class="english-banner" id="english" href="english.html?v=20261231r">
+      <a class="english-banner" id="english" href="english.html?v=20270101c">
         <div class="english-banner-main">
           <span class="english-banner-mark">EN</span>
           <div><b>工控电气英语词汇库</b><p>PLC / HMI、传感器、电机、通信、机器人等 14 个分类，共 <strong>1,238</strong> 个词条；点词条发音 / 复制，支持导出 Word / CSV。</p></div>
@@ -356,6 +376,7 @@
       <a href="#videos">视频图文</a>
       <a href="#tools">电气工具</a>
       <a href="resources.html">资源中心</a>
+      <a href="search.html">全站搜索</a>
       <a href="courses.html">视频课程</a>
       <a href="learn.html">学习路线</a>
       <a href="plc-interview.html">面试题库</a>
@@ -402,10 +423,13 @@
       <div class="result" id="toolResult"></div>
     </div>
     <div class="tool-actions">
+      <button class="btn" id="toolFav" type="button" aria-pressed="false">☆ 收藏工具</button>
       <button class="btn" id="toolCopy" type="button">复制结果</button>
       <button class="btn" id="toolReset" type="button">重置</button>
     </div>
+    <div class="tool-explain" id="toolExplain"></div>
     <p class="tool-note" id="toolNote"></p>
+    <p class="tool-note tool-disclaimer">以上为快速估算结果，仅用于学习与初步判断。实际电气设计、选型与施工必须按设备手册、现场条件和现行国家标准复核，不能直接当作施工依据。</p>
   </div>
 </div>
 
@@ -415,11 +439,15 @@
     <h3 id="deskTitle">更多入口</h3>
     <p class="desk-sub">手机版已适配，专栏与个人园地都可以直接打开。</p>
     <div class="desk-list">
+      <a class="desk-link" href="search.html">
+        <b>全站搜索</b>
+        <span>按分类搜视频、图文、工具、题库、词汇与专栏</span>
+      </a>
       <a class="desk-link" href="courses.html">
         <b>视频课程 · 筹备中</b>
         <span>PLC 入门 / 数控维修 / 现场排故系统课，先看课程计划与开课通知</span>
       </a>
-      <a class="desk-link" href="english.html?v=20261231r">
+      <a class="desk-link" href="english.html?v=20270101c">
         <b>英语专栏</b>
         <span>1,238 个工控电气词条；发音、复制、Word / CSV 序号中英对照导出</span>
       </a>
@@ -517,9 +545,9 @@
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261231r"></script>
-<script src="quotes.js?v=20261231r"></script>
-<script src="app.js?v=20261231r"></script>
-<script src="site.js?v=20261231r"></script>
+<script src="data.js?v=20270101c"></script>
+<script src="quotes.js?v=20270101c"></script>
+<script src="app.js?v=20270101c"></script>
+<script src="site.js?v=20270101c"></script>
 </body>
 </html>

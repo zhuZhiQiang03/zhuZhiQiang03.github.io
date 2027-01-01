@@ -6,15 +6,55 @@
   <atom:link href="https://zhuzhiqiang03.github.io/feed.xml" rel="self" type="application/rss+xml" />
   <description>工业自动化、电气控制、PLC、数控机床与工业机器人实战笔记：最新视频、公众号图文与视频课程进展。</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 31 Dec 2026 01:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 01:00:00 GMT</lastBuildDate>
   <generator>build-feed.mjs</generator>
   <item>
-    <title>视频课程筹备中：PLC 入门与实战 / 数控维修与调试 / 现场排故与电工进阶</title>
+    <title>视频课程：电工基础入门 筹备中</title>
     <link>https://zhuzhiqiang03.github.io/courses.html</link>
-    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#preparing</guid>
-    <pubDate>Thu, 31 Dec 2026 01:00:00 GMT</pubDate>
+    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#dg-basics</guid>
+    <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
     <category>视频课程</category>
-    <description>首门系统课程正在录制与整理，上线后会在本页与各平台同步公告。 方向：PLC 入门与实战、数控维修与调试、现场排故与电工进阶</description>
+    <description>先能上手接线，再谈原理 — 面向零基础和刚转行的同学：从万用表、接触器这些吃饭的家伙开始，到能照着电气图把一个启保停回路接对、查通。</description>
+  </item>
+  <item>
+    <title>视频课程：西门子 PLC 基础 筹备中</title>
+    <link>https://zhuzhiqiang03.github.io/courses.html</link>
+    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#plc-basics</guid>
+    <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
+    <category>视频课程</category>
+    <description>200SMART / 1200 入门与软件环境 — 从 PLC 是什么、能干什么讲起，带你把 200SMART 和 1200 的软件装上、程序写出来、接线接对并下载运行。</description>
+  </item>
+  <item>
+    <title>视频课程：PLC 编程实战 筹备中</title>
+    <link>https://zhuzhiqiang03.github.io/courses.html</link>
+    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#plc-practice</guid>
+    <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
+    <category>视频课程</category>
+    <description>从接线、组态到把一个小项目跑起来 — 以真实小项目为主线：组态远程 IO、写清手动与自动逻辑、接通触摸屏与通讯，最后做一次完整调试与记录。</description>
+  </item>
+  <item>
+    <title>视频课程：变频器与伺服控制 筹备中</title>
+    <link>https://zhuzhiqiang03.github.io/courses.html</link>
+    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#drive-servo</guid>
+    <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
+    <category>视频课程</category>
+    <description>调速、定位与常见故障 — 讲清变频器与伺服在现场最常打交道的部分：基本参数、启停与给定方式、定位控制，以及过流、过载、报警的排查顺序。</description>
+  </item>
+  <item>
+    <title>视频课程：电气故障排查 筹备中</title>
+    <link>https://zhuzhiqiang03.github.io/courses.html</link>
+    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#fault-finding</guid>
+    <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
+    <category>视频课程</category>
+    <description>现场排故的顺序与思路 — 把「先看什么、再查什么」讲成固定顺序：从现象和报警入手，依次查电源、信号、联锁与执行元件，配合真实案例复盘。</description>
+  </item>
+  <item>
+    <title>视频课程：数控维修基础 筹备中</title>
+    <link>https://zhuzhiqiang03.github.io/courses.html</link>
+    <guid isPermaLink="true">https://zhuzhiqiang03.github.io/courses.html#cnc-maintenance</guid>
+    <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
+    <category>视频课程</category>
+    <description>840D / 828D 认识、操作与报警查看 — 围绕西门子 840D / 828D 与发那科常见系统：认识组成、学会基本操作与回零、看懂报警号与梯形图查询，并用仿真器反复练。</description>
   </item>
   <item>
     <title>电气必会EPLAN图纸打印出来的PDF图纸无跳转怎么处理实操</title>
@@ -287,46 +327,6 @@
     <pubDate>Mon, 26 Jan 2026 01:00:00 GMT</pubDate>
     <category>抖音</category>
     <description>抖音 视频 · 2026-01-26 · 播放 1446</description>
-  </item>
-  <item>
-    <title>夜晚🌃在合适的房间放松听首淬炼，永远都别和自己说抱歉#黄霄雲#淬炼 #电竞房 #听音乐#桌搭</title>
-    <link>https://www.douyin.com/video/7599681154514583803</link>
-    <guid isPermaLink="true">https://www.douyin.com/video/7599681154514583803</guid>
-    <pubDate>Mon, 26 Jan 2026 01:00:00 GMT</pubDate>
-    <category>抖音</category>
-    <description>抖音 视频 · 2026-01-26 · 播放 716</description>
-  </item>
-  <item>
-    <title>手环手表佩戴史一路进化最后选择了佳明#小米手环#华为手环#佳明255 #佳明手表 #手环</title>
-    <link>https://www.douyin.com/video/7599691842788273125</link>
-    <guid isPermaLink="true">https://www.douyin.com/video/7599691842788273125</guid>
-    <pubDate>Mon, 26 Jan 2026 01:00:00 GMT</pubDate>
-    <category>抖音</category>
-    <description>抖音 视频 · 2026-01-26 · 播放 686</description>
-  </item>
-  <item>
-    <title>关键的时刻是现在 夜晚🌃休闲#黄霄雲 #征战 #电竞房  #听音乐#桌搭</title>
-    <link>https://www.douyin.com/video/7599682124912412793</link>
-    <guid isPermaLink="true">https://www.douyin.com/video/7599682124912412793</guid>
-    <pubDate>Mon, 26 Jan 2026 01:00:00 GMT</pubDate>
-    <category>抖音</category>
-    <description>抖音 视频 · 2026-01-26 · 播放 556</description>
-  </item>
-  <item>
-    <title>维修电工常用的工具介绍#电工 #电工工具 #维修电工 #电工工具推荐 #工具</title>
-    <link>https://www.douyin.com/video/7599137324789836709</link>
-    <guid isPermaLink="true">https://www.douyin.com/video/7599137324789836709</guid>
-    <pubDate>Sun, 25 Jan 2026 01:00:00 GMT</pubDate>
-    <category>抖音</category>
-    <description>抖音 视频 · 2026-01-25 · 播放 489365</description>
-  </item>
-  <item>
-    <title>2025年目前已有的工具合集整理了一下#工具箱#工具#电工工具#工具合集#工具推荐</title>
-    <link>https://www.douyin.com/video/7599141701291200185</link>
-    <guid isPermaLink="true">https://www.douyin.com/video/7599141701291200185</guid>
-    <pubDate>Sun, 25 Jan 2026 01:00:00 GMT</pubDate>
-    <category>抖音</category>
-    <description>抖音 视频 · 2026-01-25 · 播放 1611</description>
   </item>
 </channel>
 </rss>

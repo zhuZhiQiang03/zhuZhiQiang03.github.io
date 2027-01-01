@@ -31,6 +31,12 @@
   ],
   "shortcuts": [
     {
+      "name": "全站搜索",
+      "short_name": "全站搜索",
+      "url": "/search.html",
+      "description": "按分类搜视频、工具、题库、词汇与专栏"
+    },
+    {
       "name": "学习路线",
       "short_name": "学习路线",
       "url": "/learn.html",

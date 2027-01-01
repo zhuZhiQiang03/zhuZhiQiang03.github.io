@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全站搜索 · 视频、工具、题库、词汇与专栏一页搜 | 朱同学的工控笔记</title>
+<meta name="description" content="朱同学的工控笔记全站搜索：按关键词和分类查找视频、公众号图文、电气工具、PLC 面试题库、电气名词、工控英语词汇、双语阅读、学习路线、课程与资源，支持命中高亮与手机端使用。">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="全站搜索 · 朱同学的工控笔记">
+<meta property="og:description" content="一次搜索覆盖视频、图文、工具、面试题库、电气名词、英语词汇、学习路线与专栏。">
+<meta property="og:url" content="https://zhuzhiqiang03.github.io/search.html">
+<meta property="og:image" content="https://zhuzhiqiang03.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://zhuzhiqiang03.github.io/search.html">
+<link rel="alternate" type="application/rss+xml" title="朱同学的工控笔记 · 更新动态" href="https://zhuzhiqiang03.github.io/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20270101c">
+<link rel="stylesheet" href="search.css?v=20270101c">
+</head>
+<body>
+<a class="skip-link" href="#top">跳到主要内容</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回朱同学个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>全站搜索 · SEARCH</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#searchTools">搜索</a>
+      <a href="learn.html">学习路线</a>
+      <a href="resources.html">资源中心</a>
+      <a href="index.html">← 返回主页</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="courses-page sr-page" id="top">
+  <div class="courses-hero sr-hero">
+    <a class="courses-back" href="index.html">← 返回朱同学个人主页</a>
+    <div class="eyebrow">SEARCH · 全站搜索</div>
+    <h1>一个入口，<br><span>搜遍全站笔记与工具。</span></h1>
+    <p>视频、公众号图文、电气工具、面试题库、电气名词、工控英语词汇、双语阅读、学习路线、课程与资料都在这里。输入关键词，按分类筛选，点结果直达对应页面或原平台。</p>
+  </div>
+
+  <section class="courses-section sr-section" id="searchTools" aria-label="搜索">
+    <div class="sr-box" role="search">
+      <label class="sr-label" for="srInput">搜索全站内容</label>
+      <div class="sr-input-row">
+        <span class="sr-ico" aria-hidden="true">⌕</span>
+        <input id="srInput" class="sr-input" type="search" enterkeyhint="search" placeholder="例如：变频器、4–20mA、伺服报警、PLC 面试题、accuracy…" aria-label="搜索全站内容" autocomplete="off" spellcheck="false" aria-describedby="srSummary">
+        <button class="sr-clear" id="srClear" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
+      </div>
+      <p class="sr-hint">多个关键词用空格隔开（同时包含才命中）；按 <kbd>/</kbd> 快速聚焦搜索框，按 <kbd>Esc</kbd> 清空。</p>
+    </div>
+
+    <div class="sr-chips" id="srChips" role="tablist" aria-label="按分类筛选"></div>
+    <p class="sr-summary" id="srSummary" role="status" aria-live="polite">正在加载搜索索引…</p>
+    <div class="sr-list" id="srList"></div>
+    <div class="sr-more-row"><button class="btn" id="srMore" type="button" hidden>显示更多结果</button></div>
+    <div class="sr-empty" id="srEmpty" hidden>
+      <b id="srEmptyTitle">没有找到相关内容</b>
+      <p id="srEmptyText">换一个关键词试试，或者点下面的常见词。</p>
+      <div class="sr-sugs" id="srSugs"></div>
+      <button class="btn" id="srReset" type="button">清空搜索条件</button>
+    </div>
+    <div class="sr-error" id="srError" hidden>
+      <b>搜索索引没有加载成功</b>
+      <p>可能是网络波动或缓存过期，请重试。</p>
+      <button class="btn primary" id="srRetry" type="button">重新加载搜索索引</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <a href="learn.html" style="color:var(--muted);text-decoration:none">学习路线</a>
+    <a href="resources.html" style="color:var(--muted);text-decoration:none">资源中心</a>
+    <a href="about.html" style="color:var(--muted);text-decoration:none">关于我</a>
+    <span id="footerUpdated">内容更新于 2026-12-31</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="page-common.js?v=20270101c"></script>
+<script src="search.js?v=20270101c"></script>
+<script src="site.js?v=20270101c"></script>
+</body>
+</html>

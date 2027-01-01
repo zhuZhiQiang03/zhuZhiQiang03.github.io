@@ -1,6 +1,18 @@
 (function () {
   'use strict';
 
+  function showDataError() {
+    if (document.getElementById('dataError')) return;
+    var main = document.getElementById('top') || document.body;
+    var box = document.createElement('div');
+    box.id = 'dataError';
+    box.className = 'data-error';
+    box.setAttribute('role', 'alert');
+    box.innerHTML = '<b>站点数据没有加载成功</b><span>视频、粉丝与工具数据暂时读不到，可能是网络波动或缓存过期。</span><button type="button" class="btn primary sm">重新加载</button>';
+    box.querySelector('button').addEventListener('click', function () { location.reload(); });
+    main.insertBefore(box, main.firstChild);
+  }
+  if (!window.SITE_DATA) showDataError();
   const DATA = window.SITE_DATA || { accounts: [], videos: [], profile: {}, updatedAt: '' };
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -98,22 +110,28 @@
   const accounts = Array.isArray(DATA.accounts) ? DATA.accounts : [];
   const videos = Array.isArray(DATA.videos) ? DATA.videos : [];
   const totalFollowers = accounts.reduce(function (n, a) { return n + (Number(a.followers) || 0); }, 0);
+  const wechatCount = Array.isArray(DATA.wechatArticles) ? DATA.wechatArticles.length : 0;
+  const totalWorks = videos.length + wechatCount;
+  const totalViews = videos.reduce(function (n, v) { return n + (Number(v.views) || 0); }, 0);
 
   $('#heroStats').innerHTML =
     '<div class="stat"><b data-count="' + totalFollowers + '">' + fmt(totalFollowers) + '</b><span>全平台粉丝</span></div>' +
-    '<div class="stat"><b data-count="' + videos.length + '">' + fmt(videos.length) + '</b><span>视频与笔记</span></div>' +
+    '<div class="stat"><b data-count="' + totalWorks + '">' + fmt(totalWorks) + '</b><span>视频与图文</span></div>' +
+    '<div class="stat"><b data-count="' + totalViews + '" data-format="k">' + kfmt(totalViews) + '</b><span>视频累计播放</span></div>' +
     '<div class="stat"><b data-count="' + accounts.length + '">' + accounts.length + '</b><span>账号 / 平台</span></div>';
   if (!prefersReduced) {
     document.querySelectorAll('#heroStats [data-count]').forEach(function (el) {
       const target = Number(el.dataset.count) || 0;
       if (!target) return;
+      const fmtCount = el.dataset.format === 'k' ? kfmt : fmt;
       const start = performance.now();
       const duration = 900;
-      el.textContent = '0';
+      el.textContent = fmtCount(0);
       function tick(now) {
         const t = Math.min(1, (now - start) / duration);
-        el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        el.textContent = fmtCount(target * (1 - Math.pow(1 - t, 3)));
         if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = fmtCount(target);
       }
       requestAnimationFrame(tick);
     });
@@ -246,6 +264,40 @@
   }
   if (mobileMq.addEventListener) mobileMq.addEventListener('change', onBreakpointChange);
   else if (mobileMq.addListener) mobileMq.addListener(onBreakpointChange);
+
+  // 新手学习入口：三大核心学习路线（进度与 learn.html 共用 zhu-learn-progress）
+  const LEARN_STORE = 'zhu-learn-progress';
+  const ROUTES = [
+    { id: 'a', icon: '⚡', tag: '零基础 / 刚转行', title: '电工基础入门', content: '工具与仪表 · 接线与元件 · 电路仿真 · 选型购机 · 现场安全习惯', audience: '适合零基础、刚转行或还在读书的同学', steps: ['a1', 'a2', 'a3', 'a4', 'a5'] },
+    { id: 'b', icon: '🧠', tag: '想动手做项目', title: 'PLC 编程与自动化实战', content: '200SMART / 1200 入门 · 接线与调试 · 分布式 IO 组态 · 通讯与远程 · 仿真练习', audience: '适合有电工基础、想上手做项目的同学', steps: ['b1', 'b2', 'b3', 'b4', 'b5'] },
+    { id: 'c', icon: '🔧', tag: '设备维护 / 排故', title: '数控维修与现场故障排查', content: '认识数控系统 · 操作与参数 · 数控仿真 · 变频器与伺服 · 真实故障案例', audience: '适合设备维护、维修电工与调试岗位', steps: ['c1', 'c2', 'c3', 'c4', 'c5'] },
+  ];
+  function renderRoutes() {
+    const host = $('#routeGrid');
+    if (!host) return;
+    let doneMap = {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(LEARN_STORE) || '{}');
+      if (raw && typeof raw === 'object') doneMap = raw;
+    } catch (e) {}
+    host.innerHTML = ROUTES.map(function (r) {
+      const n = r.steps.filter(function (id) { return !!doneMap[id]; }).length;
+      const pct = Math.round(n / r.steps.length * 100);
+      const state = n === r.steps.length ? '已学完' : (n ? '进行中' : '未开始');
+      return '<a class="route-card" href="learn.html#path-' + r.id + '" data-route="' + r.id + '">' +
+        '<span class="route-top"><span class="route-ico" aria-hidden="true">' + r.icon + '</span><span class="route-tag">' + esc(r.tag) + '</span></span>' +
+        '<b>' + esc(r.title) + '</b>' +
+        '<span class="route-content">' + esc(r.content) + '</span>' +
+        '<span class="route-aud">' + esc(r.audience) + '</span>' +
+        '<span class="route-prog"><span class="route-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+        '<em>' + n + ' / ' + r.steps.length + ' 步 · ' + state + '</em></span>' +
+        '</a>';
+    }).join('');
+  }
+  renderRoutes();
+  window.addEventListener('pageshow', renderRoutes);
+  window.addEventListener('storage', function (e) { if (e.key === LEARN_STORE) renderRoutes(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) renderRoutes(); });
 
   // 学习路径：点一下直接筛出对应内容
   const PATHS = [
@@ -725,11 +777,75 @@
     },
   ];
 
-  $('#toolGrid').innerHTML = TOOLS.map(function (t) {
-    return '<button class="tool-card" type="button" data-tool="' + t.id + '">' +
-      '<span class="tool-icon">' + t.icon + '</span><b>' + esc(t.name) + '</b>' +
-      '<span>' + esc(t.desc) + '</span><em>打开工具 →</em></button>';
-  }).join('');
+  const TOOL_META = {
+    'motor-current': { hot: true, caseText: '7.5 kW 三相异步电机、380 V、cosφ 0.85、效率 90%，估算额定电流约 15 A，可用来校核接触器、热继电器与导线截面。' },
+    'cable': { hot: true, caseText: '负载 32 A、穿管敷设的铜芯线，按 0.8 折算需要约 40 A 载流量，表中最接近的是 6 mm²（约 38 A）→ 不够则升一档选 10 mm²，再核算压降。' },
+    'voltage-drop': { hot: true, caseText: '三相 380 V、32 A、100 m、10 mm² 铜芯线：压降约 9.7 V（约 2.6%），末端约 370 V，可作为加大线径或调整配电位置的依据。' },
+    'pf-comp': { hot: true, caseText: '有功 100 kW、功率因数从 0.8 提高到 0.95，估算需补偿约 42 kvar，可作为选择电容柜容量的初步参考。' },
+    'analog': { hot: true, caseText: 'S7-1200 模拟量输入 12 mA、量程 0–100 ℃：原始值约 16589，对应工程量约 50 ℃，可用于校核程序里的量程换算。' },
+    'motor-speed': { caseText: '50 Hz、4 极电机同步转速 1500 r/min；滑差 2% 时实际约 1470 r/min，变频后转速按频率近似成比例变化。' },
+    'pulse': { caseText: '丝杆导程 5 mm、每转 10000 脉冲、减速比 1:1：脉冲当量 0.0005 mm/脉冲，走 100 mm 需要 200000 个脉冲。' },
+    'ohm': { caseText: '24 V 直流回路、电阻 48 Ω：电流 0.5 A、功率 12 W，可选 24 V / 1 A 以上电源并留余量。' },
+    'transformer': { caseText: '315 kVA 变压器带 200 kW、cosφ 0.85 的负载：视在功率约 235 kVA，负载率约 75%，接近长期运行的合理上限，需评估扩容。' },
+    'motor-torque': { caseText: '4 kW 电机、额定转速 1440 r/min：额定转矩约 26.5 N·m，可用于校核减速机与联轴器的选型。' },
+    'electricity': { caseText: '7.5 kW 设备每天运行 8 小时、电价 0.8 元/kWh：日耗电约 60 kWh，日电费约 48 元，可用于估算产线能耗成本。' }
+  };
+  TOOLS.forEach(function (t) {
+    const m = TOOL_META[t.id];
+    if (m) { t.hot = !!m.hot; t.caseText = m.caseText || ''; }
+  });
+
+  const TOOL_FAV_KEY = 'zhu-tool-favs';
+  const TOOL_RECENT_KEY = 'zhu-tool-recent';
+  function loadToolList(key) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(raw) ? raw.filter(function (x) { return typeof x === 'string' && TOOLS.some(function (t) { return t.id === x; }); }) : [];
+    } catch (e) { return []; }
+  }
+  function saveToolList(key, list) { try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {} }
+  let toolFavs = loadToolList(TOOL_FAV_KEY);
+  let toolRecent = loadToolList(TOOL_RECENT_KEY);
+  const toolView = { mode: 'all' };
+
+  function renderToolBar() {
+    const bar = $('#toolBar');
+    if (!bar) return;
+    const defs = [['all', '全部工具', TOOLS.length], ['fav', '我的收藏', toolFavs.length], ['recent', '最近使用', toolRecent.length]];
+    bar.innerHTML = defs.map(function (d) {
+      const disabled = d[0] !== 'all' && d[2] === 0;
+      return '<button class="tool-tab' + (toolView.mode === d[0] ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (toolView.mode === d[0]) + '" data-tool-mode="' + d[0] + '"' + (disabled ? ' disabled' : '') + '>' +
+        esc(d[1]) + ' <em>' + d[2] + '</em></button>';
+    }).join('');
+  }
+  function renderToolGrid() {
+    const grid = $('#toolGrid');
+    if (!grid) return;
+    let list = TOOLS.slice();
+    if (toolView.mode === 'fav') list = toolFavs.map(function (id) { return TOOLS.find(function (t) { return t.id === id; }); }).filter(Boolean);
+    else if (toolView.mode === 'recent') list = toolRecent.map(function (id) { return TOOLS.find(function (t) { return t.id === id; }); }).filter(Boolean);
+    if (!list.length) {
+      grid.innerHTML = '<p class="tool-empty">' + (toolView.mode === 'fav' ? '还没有收藏工具。打开任意工具后点「收藏工具」，常用工具就会排在这里。' : '还没有最近使用记录，打开任意工具后会自动记在这里。') + '</p>';
+      return;
+    }
+    grid.innerHTML = list.map(function (t) {
+      return '<button class="tool-card' + (t.hot ? ' is-hot' : '') + '" type="button" data-tool="' + t.id + '">' +
+        (t.hot ? '<span class="tool-hot">热门</span>' : '') +
+        (toolFavs.indexOf(t.id) >= 0 ? '<span class="tool-star" aria-label="已收藏">★</span>' : '') +
+        '<span class="tool-icon" aria-hidden="true">' + t.icon + '</span><b>' + esc(t.name) + '</b>' +
+        '<span>' + esc(t.desc) + '</span><em>打开工具 →</em></button>';
+    }).join('');
+  }
+  const toolBar = $('#toolBar');
+  if (toolBar) toolBar.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-tool-mode]');
+    if (!b || b.disabled) return;
+    toolView.mode = b.getAttribute('data-tool-mode');
+    renderToolBar();
+    renderToolGrid();
+  });
+  renderToolBar();
+  renderToolGrid();
 
   let currentTool = null;
   let currentResultText = '';
@@ -782,14 +898,39 @@
     }).join('') + (out.warning ? '<div class="result-warning">' + esc(out.warning) + '</div>' : '');
   }
 
+  function renderToolExplain(t) {
+    const box = $('#toolExplain');
+    if (!box) return;
+    const paramText = t.fields.map(function (f) {
+      if (f.type === 'select') return esc(f.label) + '：可选 ' + f.options.map(function (o) { return esc(o.label); }).join(' / ');
+      return esc(f.label) + (f.unit ? '（' + esc(f.unit) + '）' : '') + '：数值' +
+        (f.min != null ? '，不小于 ' + f.min : '') + (f.max != null ? '，不超过 ' + f.max : '');
+    }).join('；');
+    box.innerHTML = (t.caseText ? '<div class="te-block"><b>实际应用案例</b><p>' + esc(t.caseText) + '</p></div>' : '') +
+      '<div class="te-block"><b>参数说明</b><p>' + paramText + '。</p></div>';
+  }
+  function syncToolFavBtn() {
+    const btn = $('#toolFav');
+    if (!btn || !currentTool) return;
+    const on = toolFavs.indexOf(currentTool.id) >= 0;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '★ 已收藏' : '☆ 收藏工具';
+  }
   function openTool(id) {
     const t = TOOLS.find(function (x) { return x.id === id; });
     if (!t) return;
     currentTool = t;
+    toolRecent = [t.id].concat(toolRecent.filter(function (x) { return x !== t.id; })).slice(0, 6);
+    saveToolList(TOOL_RECENT_KEY, toolRecent);
+    if (toolView.mode === 'recent' || toolView.mode === 'fav') { /* keep current view, refresh counts */ }
+    renderToolBar();
+    renderToolGrid();
     $('#toolIcon').textContent = t.icon;
     $('#toolTitle').textContent = t.name;
     $('#toolDesc').textContent = t.desc;
     $('#toolNote').textContent = t.note || '';
+    renderToolExplain(t);
+    syncToolFavBtn();
     $('#toolFields').innerHTML = t.fields.map(fieldHTML).join('');
     updateTool();
     rememberFocus();
@@ -798,6 +939,18 @@
     document.body.classList.add('no-scroll');
     $('#toolClose').focus();
   }
+  const toolFavBtn = $('#toolFav');
+  if (toolFavBtn) toolFavBtn.addEventListener('click', function () {
+    if (!currentTool) return;
+    const id = currentTool.id;
+    if (toolFavs.indexOf(id) >= 0) toolFavs = toolFavs.filter(function (x) { return x !== id; });
+    else toolFavs = [id].concat(toolFavs).slice(0, 12);
+    saveToolList(TOOL_FAV_KEY, toolFavs);
+    syncToolFavBtn();
+    renderToolBar();
+    renderToolGrid();
+    toast(toolFavs.indexOf(id) >= 0 ? '已收藏：' + currentTool.name : '已取消收藏');
+  });
   function closeTool() {
     $('#toolModal').hidden = true;
     if (!anyModalOpen()) document.body.classList.remove('no-scroll');
@@ -960,7 +1113,8 @@
     { type: 'section', id: 'columns', icon: '▤', title: '专题专栏', sub: '英语词汇库、数控维修工具与视频课程', kind: '板块', hay: '专栏 英语 数控 课程'.toLowerCase() },
     { type: 'section', id: 'garden', icon: '❖', title: '个人园地', sub: '书籍分享、高性价比人生、戒色资料库', kind: '板块', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
     { type: 'section', id: 'about', icon: '☺', title: '关于 & 常见问题', sub: '作者简介、合作方式与常见疑问', kind: '板块', hay: '关于 简介 合作 faq 常见问题 联系'.toLowerCase() },
-    { type: 'link', href: 'courses.html', icon: '▷', title: '视频课程', sub: 'PLC 入门、数控维修、现场排故系统课 · 筹备中', kind: '页面', hay: '课程 视频课 系统课 plc 数控 排故 开课 学习'.toLowerCase() },
+    { type: 'link', href: 'search.html', icon: '⌕', title: '全站搜索', sub: '按分类搜视频、图文、工具、面试题库、电气名词、英语词汇、学习路线与专栏', kind: '页面', hay: '搜索 全站 查找 search 找 题库 词汇 资料'.toLowerCase() },
+    { type: 'link', href: 'courses.html', icon: '▷', title: '视频课程', sub: '6 门规划课程：电工基础、西门子 PLC 基础、PLC 实战、变频器伺服、故障排查、数控维修 · 筹备中', kind: '页面', hay: '课程 视频课 系统课 plc 数控 排故 开课 学习 意向 登记'.toLowerCase() },
     { type: 'link', href: 'english.html', icon: 'EN', title: '工控电气英语词汇库', sub: '14 个分类、1,238 个词条，支持发音与导出', kind: '页面', hay: '英语 词汇 单词 english 翻译'.toLowerCase() },
     { type: 'link', href: 'english-reading.html', icon: '读', title: '英语双语阅读 · 新概念二 60 篇', sub: '60 篇课文、607 句英汉逐句对照：点句发音、遮中文自测、搜句子、记进度', kind: '页面', hay: '英语 阅读 课文 双语 新概念 新概念英语 第二册 精读 朗读 翻译 english reading'.toLowerCase() },
     { type: 'link', href: 'cnc.html', icon: 'CN', title: '数控维修调试小工具', sub: '840D / 828D / ONE 报警、M 代码与资料入口', kind: '页面', hay: '数控 840d 828d one 报警 m代码 维修 调试 cnc'.toLowerCase() },
@@ -1313,4 +1467,10 @@
   syncViewButtons();
   renderVideos();
   onScroll();
+  (function openToolFromQuery() {
+    try {
+      const id = new URLSearchParams(location.search).get('tool');
+      if (id && TOOLS.some(function (t) { return t.id === id; })) openTool(id);
+    } catch (e) {}
+  })();
 })();

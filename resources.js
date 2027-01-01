@@ -78,7 +78,7 @@
     var meta = w.isArticle
       ? ('公众号图文' + (w.date ? ' · ' + w.date : ''))
       : (fmt(w.views) + ' 播放' + (w.date ? ' · ' + w.date : ''));
-    return '<a class="rs-item" href="' + esc(w.url) + '" target="_blank" rel="noopener">' +
+    return '<a class="rs-item" href="' + esc(w.url) + '" target="_blank" rel="noopener" data-hay="' + esc((title + ' ' + meta + ' ' + p.label).toLowerCase()) + '">' +
       '<span class="u-badge ' + p.cls + '">' + p.label + '</span>' +
       '<span class="rs-item-main"><span class="rs-item-t">' + esc(title) + '</span>' +
       '<span class="rs-item-m">' + esc(meta) + '</span></span>' +
@@ -106,23 +106,99 @@
     });
   }
 
+  var GROUP_FACTS = {
+    sim: { version: '以原视频 / 原文说明为准，安装前确认与电脑系统兼容', badge: '仿真' },
+    plc: { version: '博途 V18（虚拟机镜像，原文说明）/ STEP7-Micro/WIN SMART，以原文为准', badge: 'PLC' },
+    cnc: { version: 'SinuTrain / 828D / 840D（以原文与软件版本为准）', badge: '数控' },
+    design: { version: 'EPLAN 2022（虚拟机内）/ CAD，以原文说明为准', badge: '设计' },
+    buy: { version: '不涉及软件版本，按原文选型清单与预算选购', badge: '选型' },
+    get: { version: '资料合集与群说明，以公众号原文为准', badge: '资料' }
+  };
+  var CHECKED = D.updatedAt || '2026-12-20';
+  var LICENSE = '原作者公开免费分享；以原视频 / 原文说明为准，本站不提供安装包，请勿用于商业转售';
+  var STATUS_TEXT = '入口可用 · 跳转外部平台（以实际访问为准）';
+  var rsState = { q: '', cat: 'all' };
+
   var host = document.getElementById('rsList');
   if (host) {
     host.innerHTML = GROUPS.map(function (g) {
       var list = pick(g);
+      var facts = GROUP_FACTS[g.id] || { version: '以原文说明为准' };
       var items = list.length
         ? list.map(itemHTML).join('')
         : '<p class="lp-empty">这一类的条目还在整理，可以先到 <a href="index.html#start">主页</a> 看对应方向的视频。</p>';
-      return '<article class="rs-group" id="res-' + g.id + '">' +
+      return '<article class="rs-group" id="res-' + g.id + '" data-group="' + g.id + '">' +
         '<span class="lp-path-no">' + g.no + ' / ' + g.id.toUpperCase() + '</span>' +
         '<h3>' + esc(g.name) + '</h3>' +
         '<p class="rs-desc">' + esc(g.desc) + '</p>' +
+        '<dl class="rs-facts">' +
+          '<div><dt>适用软件版本</dt><dd>' + esc(facts.version) + '</dd></div>' +
+          '<div><dt>来源</dt><dd>B站 / 抖音 / 小红书视频与公众号原文（点击条目跳转外部平台 ↗）</dd></div>' +
+          '<div><dt>授权说明</dt><dd>' + esc(LICENSE) + '</dd></div>' +
+          '<div><dt>最后核验</dt><dd>数据快照 ' + esc(CHECKED) + '（站内入口可用，外部平台状态以实际访问为准）</dd></div>' +
+          '<div><dt>当前状态</dt><dd>' + esc(STATUS_TEXT) + '</dd></div>' +
+        '</dl>' +
         '<div class="rs-list">' + items + '</div>' +
-        '<p class="rs-how">' + esc(g.how) + '</p>' +
+        '<p class="rs-how">获取方式：' + esc(g.how) + '</p>' +
       '</article>';
     }).join('');
     var total = GROUPS.reduce(function (n, g) { return n + pick(g).length; }, 0);
     var countEl = document.getElementById('rsCount');
-    if (countEl) countEl.textContent = GROUPS.length + ' 类 · ' + total + ' 条入口';
+    if (countEl) countEl.textContent = GROUPS.length + ' 类 · ' + total + ' 条入口 · 每条都是外部原平台入口';
+
+    // 搜索 + 分类筛选
+    var chipsEl = document.getElementById('rsChips');
+    var inputEl = document.getElementById('rsSearch');
+    var metaEl = document.getElementById('rsFilterMeta');
+    var emptyEl = document.getElementById('rsEmpty');
+    var resetEl = document.getElementById('rsReset');
+    if (chipsEl) {
+      chipsEl.innerHTML = '<button class="rs-chip" type="button" role="tab" aria-selected="true" data-rs-cat="all">全部分类</button>' +
+        GROUPS.map(function (g) { return '<button class="rs-chip" type="button" role="tab" aria-selected="false" data-rs-cat="' + g.id + '">' + esc((GROUP_FACTS[g.id] && GROUP_FACTS[g.id].badge) || g.name) + '</button>'; }).join('');
+    }
+    function applyRsFilter() {
+      var terms = rsState.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shownItems = 0, shownGroups = 0;
+      Array.prototype.forEach.call(host.querySelectorAll('.rs-group'), function (gEl) {
+        var gid = gEl.getAttribute('data-group');
+        var catOk = rsState.cat === 'all' || rsState.cat === gid;
+        var items = gEl.querySelectorAll('.rs-item');
+        var visible = 0;
+        Array.prototype.forEach.call(items, function (it) {
+          var hay = it.getAttribute('data-hay') || '';
+          var ok = catOk && terms.every(function (t) { return hay.indexOf(t) >= 0; });
+          it.hidden = !ok;
+          if (ok) visible++;
+        });
+        var emptyNote = gEl.querySelector('.lp-empty');
+        var groupOk = catOk && (items.length ? visible > 0 : terms.length === 0);
+        gEl.hidden = !groupOk;
+        if (emptyNote && terms.length && !items.length) emptyNote.hidden = true;
+        if (groupOk) { shownGroups++; shownItems += items.length ? visible : 0; }
+      });
+      if (emptyEl) emptyEl.hidden = shownGroups > 0;
+      if (metaEl) {
+        metaEl.textContent = (rsState.q.trim() || rsState.cat !== 'all')
+          ? '当前显示 ' + shownGroups + ' 个分类、' + shownItems + ' 条入口' + (rsState.q.trim() ? '（关键词：' + rsState.q.trim() + '）' : '')
+          : '';
+      }
+    }
+    if (chipsEl) chipsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-rs-cat]');
+      if (!b) return;
+      rsState.cat = b.getAttribute('data-rs-cat');
+      Array.prototype.forEach.call(chipsEl.querySelectorAll('.rs-chip'), function (c) {
+        c.setAttribute('aria-selected', c === b ? 'true' : 'false');
+      });
+      applyRsFilter();
+    });
+    if (inputEl) inputEl.addEventListener('input', function () { rsState.q = inputEl.value; applyRsFilter(); });
+    if (resetEl) resetEl.addEventListener('click', function () {
+      rsState.q = ''; rsState.cat = 'all';
+      if (inputEl) inputEl.value = '';
+      if (chipsEl) Array.prototype.forEach.call(chipsEl.querySelectorAll('.rs-chip'), function (c) { c.setAttribute('aria-selected', c.getAttribute('data-rs-cat') === 'all' ? 'true' : 'false'); });
+      applyRsFilter();
+    });
+    applyRsFilter();
   }
 })();

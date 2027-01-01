@@ -116,6 +116,32 @@
       '</div></details>';
   }
 
+  // ---------- 开课意向登记（只保存在本机浏览器，不上传） ----------
+  var INTENT_KEY = 'zhu-course-intent';
+  function loadIntents() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(INTENT_KEY) || '[]');
+      return Array.isArray(raw) ? raw.filter(function (x) { return typeof x === 'string'; }) : [];
+    } catch (e) { return []; }
+  }
+  var intents = loadIntents();
+  function intentNames() {
+    var all = Array.isArray(DATA.courses) ? DATA.courses : [];
+    return intents.map(function (id) {
+      var c = all.find(function (x) { return x.id === id; });
+      return c ? c.title : '';
+    }).filter(Boolean);
+  }
+  function renderIntentNote() {
+    var box = $('#intentBox'), note = $('#intentNote');
+    if (!box || !note) return;
+    var names = intentNames();
+    if (!names.length) { box.hidden = true; return; }
+    box.hidden = false;
+    note.innerHTML = '已在本机登记 <b>' + names.length + '</b> 门课的意向：' + names.map(function (n) { return esc(n); }).join('、') +
+      '。登记只保存在当前浏览器、不会上传；想让开课通知找到你，请同时关注公众号 / B站，或复制下面这段清单发到公众号后台。';
+  }
+
   function courseCard(c) {
     var st = STATUS[c.status] || STATUS.preparing;
     var tags = Array.isArray(c.tags) && c.tags.length
@@ -130,13 +156,27 @@
     if (c.price) {
       price = '<div class="course-price"><b>' + esc(c.price) + '</b>' +
         (c.originalPrice ? '<s>' + esc(c.originalPrice) + '</s>' : '') + '</div>';
+    } else if (c.plan === 'free') {
+      price = '<div class="course-price is-plan"><b>计划免费</b></div>';
+    } else if (c.plan === 'paid') {
+      price = '<div class="course-price is-plan"><b>计划收费</b><s>价格待定</s></div>';
     }
     var cover = c.cover
       ? '<img src="' + esc(c.cover) + '" alt="" loading="lazy" decoding="async">'
       : '<span class="course-cover-fallback">' + esc(c.category || '课程') + '</span>';
-    var cta = c.url
-      ? '<a class="btn primary course-go" href="' + esc(c.url) + '"' + (/^https?:/.test(c.url) ? ' target="_blank" rel="noopener"' : '') + '>' + (c.status === 'live' ? '进入课程 →' : '查看课程 →') + '</a>'
-      : '<span class="course-go is-disabled">' + esc(st.label) + ' · 可先看大纲</span>';
+    var cta = '';
+    if (c.url) {
+      cta = '<a class="btn primary course-go" href="' + esc(c.url) + '"' + (/^https?:/.test(c.url) ? ' target="_blank" rel="noopener"' : '') + '>' + (c.status === 'live' ? '进入课程 →' : '查看课程 →') + '</a>';
+    } else if (c.enroll) {
+      var on = intents.indexOf(c.id || '') >= 0;
+      cta = '<button class="btn primary course-go course-intent-btn" type="button" data-intent="' + esc(c.id || '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '已登记意向 ✓' : '登记开课意向') + '</button>';
+    } else {
+      cta = '<span class="course-go is-disabled">' + esc(st.label) + ' · 可先看大纲</span>';
+    }
+    var audHTML = c.audience ? '<p class="course-aud"><b>适合人群</b>' + esc(c.audience) + '</p>' : '';
+    var goalsHTML = Array.isArray(c.goals) && c.goals.length
+      ? '<div class="course-goals"><b>学习目标</b><ul>' + c.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div>'
+      : '';
     return '<article class="course-card" id="' + esc(c.id || '') + '">' +
       '<div class="course-cover"><span class="course-status ' + st.cls + '">' + esc(st.label) + '</span>' + cover + '</div>' +
       '<div class="course-body">' +
@@ -144,6 +184,7 @@
       '<h3>' + esc(c.title || '未命名课程') + '</h3>' +
       (c.subtitle ? '<p class="course-sub">' + esc(c.subtitle) + '</p>' : '') +
       (c.summary ? '<p class="course-summary">' + esc(c.summary) + '</p>' : '') +
+      audHTML + goalsHTML +
       meta + tags +
       '<div class="course-foot">' + price + cta + '</div>' +
       outlineHTML(c.outline) +
@@ -170,6 +211,30 @@
         '</div>';
     }
   }
+
+  // ---------- 课程意向按钮事件 ----------
+  if (listEl) listEl.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-intent]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-intent');
+    if (!id) return;
+    if (intents.indexOf(id) >= 0) intents = intents.filter(function (x) { return x !== id; });
+    else intents = intents.concat([id]);
+    try { localStorage.setItem(INTENT_KEY, JSON.stringify(intents)); } catch (err) {}
+    var on = intents.indexOf(id) >= 0;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '已登记意向 ✓' : '登记开课意向';
+    renderIntentNote();
+    toast(on ? '已在本机登记开课意向' : '已取消登记');
+  });
+  var intentCopy = $('#intentCopy');
+  if (intentCopy) intentCopy.addEventListener('click', async function () {
+    var names = intentNames();
+    if (!names.length) { toast('还没有登记任何课程'); return; }
+    var text = '我想学朱同学工控笔记的这些课程：' + names.join('、') + '（来自 zhuzhiqiang03.github.io）';
+    toast(await copyText(text) ? '已复制意向清单，可发到公众号后台或群里' : '复制失败，请手动复制');
+  });
+  renderIntentNote();
 
   // ---------- 课程计划 ----------
   var plansEl = $('#coursePlans');
