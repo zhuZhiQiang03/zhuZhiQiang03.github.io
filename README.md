@@ -420,3 +420,14 @@ GitHub Pages 会自动重新构建，通常 1 分钟内生效。临时公网隧�
 - **课程页 `courses.html`**：`courses-data.js` 录入 6 门规划课程（电工基础入门、西门子 PLC 基础、PLC 编程实战、变频器与伺服控制、电气故障排查、数控维修基础），均标注筹备中，展示适合人群、学习目标、章节大纲与计划免费 / 计划收费（价格待定），提供「登记开课意向」（仅保存在本机 `zhu-course-intent`，不上传，可复制意向清单），无虚假价格、购买入口或评价。
 - **资源中心 `resources.html`**：每个分类展示适用软件版本、来源、授权说明、最后核验（数据快照日期）、当前状态；新增关键词搜索、分类筛选与无结果提示。
 - **数据加载失败提示**：首页若 `data.js` 未加载成功会显示错误提示与「重新加载」按钮。
+
+
+## 工控 Skill 列表（skills.html）
+
+把《工控自动化工具速查与交互说明》整理成网站里的 Skill 列表页，数据来自源文档中的 `DATA`（17 条工具与技能）与 `INSTALL`（16 个可安装仓库 + 1 条失效记录）：
+
+- `skills-data.js`：由 `tools/build-skills-data.mjs` 从源 HTML 提取生成，包含 17 条工具（环节 / 状态 / 作者 / 形态 / 版本 / 输入 / 输出 / 提示词模板 / 本机情况 / 落位 / 前置条件 / 备注）以及每条对应的安装步骤、实测提交与自检命令、MCP 片段、总装提示词。
+- `skills.html` / `skills.css` / `skills.js`：Skill 列表页。支持关键词搜索（多词同时匹配、命中高亮）、按环节筛选（电气图 / PLC / 触摸屏 / 画面设计）、按状态筛选（现在能跑 / 缺件待补 / 待配置 / 不可用）、一键复制提示词；底部为「本机环境」与「换机安装」清单（可按技能 / 工具与服务 / 不可用筛选、展开安装步骤与自检命令、勾选已安装并保存到本机 `zhu-skills-installed`、复制 MCP 片段与总装提示词）。
+- 深链：`skills.html#skill-4` 打开对应 Skill 详情，`skills.html#install-16` 打开对应安装步骤。
+- 已接入：首页专题卡片、页脚、桌面入口、命令面板、全站搜索（新增「工控 Skill」分类，17 条）、`sw.js` 预缓存、`sitemap.xml`、`site.webmanifest`、`offline.html`。
+- 更新数据：改完源文档后重新运行 `node tools/build-skills-data.mjs` 生成 `skills-data.js`，再运行 `node build-search-index.mjs` 更新搜索索引。

@@ -37,6 +37,12 @@
       "description": "按分类搜视频、工具、题库、词汇与专栏"
     },
     {
+      "name": "工控 Skill 列表",
+      "short_name": "Skill 列表",
+      "url": "/skills.html",
+      "description": "17 条工控自动化工具与技能：提示词、安装自检与换机清单"
+    },
+    {
       "name": "学习路线",
       "short_name": "学习路线",
       "url": "/learn.html",

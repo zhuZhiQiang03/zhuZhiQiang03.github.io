@@ -102,7 +102,13 @@ if (CS && Array.isArray(CS.courses)) {
   ['get', '资料领取与交流群', '网盘资料、仿真软件合集与加群说明']
 ].forEach(g => add('resource', g[1], g[2], 'resources.html#res-' + g[0], '资源中心'));
 
-// 11) 数控专题（Siemens 资料链接）
+// 11) 工控 Skill 列表
+const SK = loadWindow('skills-data.js').SKILLS_DATA;
+if (SK && Array.isArray(SK.tools)) {
+  SK.tools.forEach(t => add('skill', t.name, [t.desc, t.input, t.output, t.kw].join(' '), 'skills.html#skill-' + t.id, [t.stage, t.statusText, t.author].filter(Boolean).join(' · ')));
+}
+
+// 11b) 数控专题（Siemens 资料链接）
 const CNC = loadWindow('cnc-data.js').CNC_DATA;
 if (CNC && Array.isArray(CNC.links)) {
   CNC.links.forEach(l => add('cnc', l.title, '', l.url || '', '数控专题 · 外部资料'));
@@ -111,6 +117,7 @@ if (CNC && Array.isArray(CNC.links)) {
 // 12) 页面与专栏
 [
   ['search.html', '全站搜索', '按分类搜索视频、图文、工具、面试题库、电气名词、英语词汇、学习路线与专栏'],
+  ['skills.html', '工控自动化 Skill 列表', '17 条工控工具与技能：EPLAN、TIA、威纶通、昆仑通态、三菱、AutoCAD 等，含输入输出、提示词与安装自检；附换机安装清单'],
   ['learn.html', '学习路线', '电工入门 / PLC 实战 / 数控与现场排故三条路线，每步配目标、知识点、实操任务、自测与进度'],
   ['resources.html', '资源中心', '仿真软件、博途、EPLAN、数控仿真、选型清单与资料领取'],
   ['courses.html', '视频课程', '电工基础入门、西门子 PLC 基础、PLC 编程实战、变频器与伺服控制、电气故障排查、数控维修基础 · 筹备中'],

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>工控自动化 Skill 列表 · 工具链速查与换机安装 | 朱同学的工控笔记</title>
+<meta name="description" content="朱同学的工控自动化 Skill 列表：17 条工具与技能逐条核对 GitHub 真实状态，写清输入输出、提示词模板、本机落位、适配结果和安装自检命令；支持按环节、状态筛选与关键词搜索，附换机安装清单。">
+<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:title" content="工控自动化 Skill 列表 · 朱同学的工控笔记">
+<meta property="og:description" content="17 条工控自动化工具与技能：EPLAN、TIA Portal、威纶通、昆仑通态、三菱 GX Works、AutoCAD 电气图纸等，按环节与状态筛选，附提示词与安装自检命令。">
+<meta property="og:url" content="https://zhutongxuegk.com/skills.html">
+<meta property="og:image" content="https://zhutongxuegk.com/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://zhutongxuegk.com/skills.html">
+<link rel="alternate" type="application/rss+xml" title="朱同学的工控笔记 · 更新动态" href="https://zhutongxuegk.com/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=20270101f">
+<link rel="stylesheet" href="skills.css?v=20270101f">
+</head>
+<body>
+<a class="skip-link" href="#top">跳到主要内容</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="返回朱同学个人主页">
+      <img class="brand-avatar" src="assets/avatar-64.webp" srcset="assets/avatar-64.webp 64w, assets/avatar-160.webp 160w" sizes="38px" width="38" height="38" alt="朱同学的工控笔记头像">
+      <span class="brand-text"><b>朱同学的工控笔记</b><small>Skill 列表 · SKILLS</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#skillsList">Skill 列表</a>
+      <a href="#env">本机环境</a>
+      <a href="#install">换机安装</a>
+      <a href="resources.html">资源中心</a>
+      <a href="index.html">← 返回主页</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="courses-page sk-page" id="top">
+  <div class="courses-hero sk-hero">
+    <a class="courses-back" href="index.html">← 返回朱同学个人主页</a>
+    <div class="eyebrow">SKILLS · 工控自动化工具链</div>
+    <h1>工控自动化 Skill，<br><span>一条条核对过再用。</span></h1>
+    <p>17 条工具与技能逐条核对 GitHub 真实状态，写清「要给它什么 → 能得到什么」、本机落位、适配结果和安装自检命令。按环节或状态筛选，找到你手头活对应的那一条；换电脑时直接看「换机安装」清单。</p>
+    <div class="updates-actions">
+      <a class="btn primary" href="#skillsList">看 Skill 列表 ↓</a>
+      <a class="btn" href="#install">换机安装清单</a>
+      <a class="btn" href="search.html">全站搜索</a>
+      <button class="btn" type="button" data-copy="朱同学的工控笔记">复制账号名</button>
+    </div>
+    <div class="sk-stats" id="skStats"></div>
+    <p class="updates-hint" id="skMeta"></p>
+  </div>
+
+  <section class="courses-section sk-section" id="skillsList" aria-label="Skill 列表">
+    <div class="sec-head">
+      <h2>Skill 列表</h2>
+      <p>按环节、状态筛选，或直接搜「威纶通 / 点表 / S7-200 / TIA」</p>
+    </div>
+    <div class="sk-toolbar">
+      <div class="sk-searchwrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="skSearch" class="sk-search" type="search" placeholder="搜工具名、厂家、用途、输入输出、关键词…" aria-label="搜索 Skill" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn sm" id="skReset" type="button">重置筛选</button>
+    </div>
+    <div class="sk-filter-row">
+      <span class="sk-filter-label">环节</span>
+      <div class="sk-chips" id="skStages" role="tablist" aria-label="按环节筛选"></div>
+    </div>
+    <div class="sk-filter-row">
+      <span class="sk-filter-label">状态</span>
+      <div class="sk-chips" id="skStatus" role="tablist" aria-label="按状态筛选"></div>
+    </div>
+    <p class="sk-count" id="skCount" role="status" aria-live="polite"></p>
+    <div class="sk-list" id="skList"></div>
+    <div class="sk-empty" id="skEmpty" hidden>
+      <b id="skEmptyTitle">没有找到匹配的 Skill</b>
+      <p id="skEmptyText">换个关键词，或点「重置筛选」查看全部 17 条。</p>
+      <button class="btn" id="skEmptyReset" type="button">重置筛选</button>
+    </div>
+  </section>
+
+  <section class="courses-section" id="env" aria-label="本机环境">
+    <div class="sec-head">
+      <h2>本机环境</h2>
+      <p>2027-01-01 探测 · 厂商软件缺口决定哪些工具只能「装好待用」</p>
+    </div>
+    <div class="sk-env">
+      <div class="sk-env-col has">
+        <b>本机已有</b>
+        <div class="sk-env-chips" id="skEnvHas"></div>
+      </div>
+      <div class="sk-env-col miss">
+        <b>本机缺少 / 未装</b>
+        <div class="sk-env-chips" id="skEnvMiss"></div>
+      </div>
+    </div>
+    <p class="sk-small" id="skEnvNote"></p>
+  </section>
+
+  <section class="courses-section" id="install" aria-label="换机安装">
+    <div class="sec-head">
+      <h2>换机安装</h2>
+      <p>16 个仓库 + 1 条失效记录；点任意一行展开安装步骤与自检命令，<code>@xxxxxxx</code> 是本机实测提交，可用来锁定版本</p>
+    </div>
+    <ol class="sk-steps4">
+      <li><b>装基础环境</b>Git、64 位 Python 3.10+（建议 3.13）、Windows PowerShell 5.1；要跑 mcgs-engineering 再装 PowerShell 7。</li>
+      <li><b>把源文档交给 AI</b>把《工控自动化工具速查与交互说明》HTML 拖给新电脑上的 AI，或告诉它文件路径，并粘贴下方「总装提示词」。</li>
+      <li><b>按清单安装并自检</b>克隆到 <code>~/.workbuddy/toolbox/&lt;仓库&gt;</code>，技能复制到 <code>~/.workbuddy/skills/&lt;技能名&gt;</code>，装依赖，跑每条 verify。</li>
+      <li><b>对照核对</b>用下面清单逐条勾选（进度只存本机浏览器）；缺厂商软件或缺 .NET SDK 的条目会如实标注，不硬装。</li>
+    </ol>
+    <div class="sk-ins-toolbar">
+      <div class="sk-chips" id="skInstallChips" role="tablist" aria-label="按类型筛选安装清单"></div>
+      <div class="sk-ins-progress">
+        <span id="skInsProgress">已装 <b>0</b> / 16</span>
+        <button class="btn sm" id="skInsReset" type="button">清空勾选</button>
+      </div>
+    </div>
+    <div class="sk-ins-list" id="skInstallList"></div>
+
+    <div class="sk-block">
+      <h3>装完后的 MCP 片段（已验 2 条）</h3>
+      <p>只把确认能启动的两条写进片段，路径需换成本机真实路径；<code>~/.workbuddy/mcp.json</code> 先别自动改，确认后再合并。</p>
+      <pre id="skMcp"></pre>
+      <div class="sk-block-actions">
+        <button class="btn sm" id="skCopyMcp" type="button">复制 MCP 片段</button>
+      </div>
+    </div>
+
+    <div class="sk-block">
+      <details>
+        <summary>总装提示词（复制给新电脑上的 AI）</summary>
+        <pre id="skMaster"></pre>
+        <div class="sk-block-actions">
+          <button class="btn sm" id="skCopyMaster" type="button">复制总装提示词</button>
+        </div>
+      </details>
+    </div>
+
+    <p class="sk-small">本页整理自《工控自动化工具速查与交互说明》（2027-01-01 版），仓库链接均指向 GitHub 原作者项目，请按各自开源协议与厂商软件授权使用。若链接失效或版本更新，以仓库实际内容为准。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 朱同学的工控笔记</span>
+    <a href="index.html" style="color:var(--muted);text-decoration:none">← 返回个人主页</a>
+    <a href="learn.html" style="color:var(--muted);text-decoration:none">学习路线</a>
+    <a href="resources.html" style="color:var(--muted);text-decoration:none">资源中心</a>
+    <a href="about.html" style="color:var(--muted);text-decoration:none">关于我</a>
+    <span id="footerUpdated">内容更新于 2027-01-01</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="skills-data.js?v=20270101f"></script>
+<script src="page-common.js?v=20270101f"></script>
+<script src="skills.js?v=20270101f"></script>
+<script src="site.js?v=20270101f"></script>
+</body>
+</html>
