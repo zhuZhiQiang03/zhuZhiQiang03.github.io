@@ -45,7 +45,7 @@ const PI = loadWindow('plc-interview-data.js').INTERVIEW_DATA || loadWindow('plc
 if (PI && Array.isArray(PI.groups)) {
   PI.groups.forEach(g => {
     (g.items || []).forEach((it, i) => {
-      add('interview', it.q, it.a || '', 'plc-interview.html#qi-' + g.id + '-' + (i + 1), (g.book || '') + ' · ' + g.title);
+      add('interview', it.q, it.a || '', 'plc-interview.html#qi-' + g.id + '-' + (i + 1), '网络整理 · ' + (g.book || '') + ' · ' + g.title + ' · 第 ' + it.n + ' 题');
     });
   });
 }

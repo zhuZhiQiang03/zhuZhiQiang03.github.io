@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20270102a">
+<link rel="stylesheet" href="styles.css?v=20270102c">
 </head>
 <body>
 <a class="skip-link" href="#bank">跳到主要内容</a>
@@ -65,10 +65,11 @@
     <div class="qi-tools">
       <div class="qi-search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="qiSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜题目或答案，例如：DDIV、看门狗、回原点、485…" aria-label="搜索题目或答案">
+        <input id="qiSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜题目、答案或出处，例如：DDIV、看门狗、基础篇、进阶篇、第 21 题…" aria-label="搜索题目、答案或出处">
         <button class="qi-clear" id="qiClear" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
       </div>
-      <div class="chips qi-chips" id="qiChips" role="group" aria-label="按类别筛选"></div>
+      <p class="qi-scope" id="qiScope">可搜题干、答案或出处：<b>基础篇 / 进阶篇</b>、<b>电气元件 / 编程 / 现场排查</b>、<b>难度 1 / 2</b>、<b>题号</b> 或 <b>网络整理</b>，多个词用空格分开。</p>
+      <div class="chips qi-chips" id="qiChips" role="group" aria-label="按出处 / 类别筛选"></div>
       <div class="qi-bar">
         <div class="qi-progress" aria-live="polite">
           <div class="qi-progress-copy">已掌握 <b id="qiKnownN">0</b> / <span id="qiTotal">300</span></div>
@@ -104,9 +105,9 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="page-common.js?v=20270102a"></script>
-<script src="plc-interview-data.js?v=20270102a"></script>
-<script src="plc-interview.js?v=20270102a"></script>
-<script src="site.js?v=20270102a"></script>
+<script src="page-common.js?v=20270102c"></script>
+<script src="plc-interview-data.js?v=20270102c"></script>
+<script src="plc-interview.js?v=20270102c"></script>
+<script src="site.js?v=20270102c"></script>
 </body>
 </html>

@@ -1760,3 +1760,12 @@ html[data-theme="dark"] .tool-note.tool-disclaimer{color:#fbbf24}
 .english-banner-mark.sk-mark{background:linear-gradient(140deg,#10b981,#0ea5e9);color:#fff;letter-spacing:.02em;box-shadow:0 8px 18px rgba(14,165,233,.22)}
 .sk-banner{background:linear-gradient(160deg,color-mix(in srgb,#10b981 9%,var(--panel)),var(--panel) 66%)}
 .sk-banner::before{background:linear-gradient(180deg,#34d399,transparent)}
+
+/* 面试题库：出处搜索提示 */
+.qi-scope{margin:0 2px;font-size:12px;line-height:1.7;color:var(--dim)}
+.qi-scope b{font-weight:600;color:var(--muted)}
+@media (max-width:760px){.qi-scope{font-size:11.5px}}
+
+/* 面试题库：长出处标签在手机上允许折行，避免横向溢出 */
+.qi-meta{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:760px){.qi-meta{white-space:normal;line-height:1.55}}

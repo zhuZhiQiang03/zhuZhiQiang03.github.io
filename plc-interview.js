@@ -11,6 +11,13 @@
   var copyText = Z.copyText || function () { return Promise.resolve(false); };
 
   /* ---------- 数据摊平 ---------- */
+  // 搜索范围：题干、答案与「出处」信息（来源、篇章、分组、难度、题号），支持不带空格的写法
+  function buildHay(it, g, seq) {
+    var part = (g.book || '') + ' ' + (g.title || '') + ' ' + (g.short || g.title || '');
+    var meta = '出处 网络整理 ' + part + ' 第 ' + seq + ' 题 第' + seq + '题 ' + it.n + ' ' + g.id + '-' + seq;
+    var all = (it.q || '') + ' ' + (it.a || '') + ' ' + meta + ' ' + meta.replace(/\s+/g, '') + ' ' + part.replace(/\s+/g, '');
+    return all.toLowerCase();
+  }
   var all = [];
   var groups = {};
   D.groups.forEach(function (g) {
@@ -30,7 +37,7 @@
         imgAlt: it.imgAlt || '题目配图',
         aimg: it.aimg || '',
         aimgAlt: it.aimgAlt || '答案配图',
-        hay: ((it.q || '') + ' ' + (it.a || '')).toLowerCase()
+        hay: buildHay(it, g, i + 1)
       });
     });
   });
@@ -151,7 +158,7 @@
     var isKnown = !!known[it.id];
     var hasA = !!it.a;
     var h = '<article class="qi-card' + (isKnown ? ' known' : '') + '" id="qi-' + it.id + '" data-id="' + it.id + '">';
-    h += '<div class="qi-top"><span class="qi-meta">' + esc(it.book) + ' · ' + esc(it.g === 'v2' ? it.gtitle : it.gshort) + ' · 第 ' + it.n + ' 题</span>' +
+    h += '<div class="qi-top"><span class="qi-meta" title="题目出处">出处：网络整理 · ' + esc(it.book) + ' · ' + esc(it.g === 'v2' ? it.gtitle : it.gshort) + ' · 第 ' + it.n + ' 题</span>' +
       '<span class="qi-spacer"></span>' +
       (hasA ? '' : '<span class="qi-tag">暂无答案</span>') +
       '<button class="btn sm qi-known-btn" type="button" data-known aria-pressed="' + (isKnown ? 'true' : 'false') + '">' + (isKnown ? '已掌握 ✓' : '标记已掌握') + '</button></div>';
