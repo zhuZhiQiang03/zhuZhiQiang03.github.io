@@ -1867,7 +1867,7 @@ html[data-theme="light"] .bgm-toggle{box-shadow:0 8px 22px rgba(13,35,64,.16)}
 @keyframes bgmBar{0%,100%{height:3px}50%{height:11px}}
 .bgm-player.is-playing .bgm-toggle::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);animation:bgmRing 2.4s ease-out infinite}
 @keyframes bgmRing{0%{opacity:.55;transform:scale(.92)}70%{opacity:0;transform:scale(1.18)}100%{opacity:0}}
-.bgm-panel{position:absolute;left:0;bottom:calc(100% + 12px);width:292px;max-height:min(74vh,540px);overflow:auto;padding:14px 14px 12px;border-radius:18px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--shadow-lg);animation:bgmIn .22s var(--ease);-webkit-overflow-scrolling:touch}
+.bgm-panel{position:absolute;left:0;bottom:calc(100% + 12px);width:292px;max-height:min(74vh,540px);overflow:auto;padding:14px 14px 12px;border-radius:18px;border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:var(--shadow-lg),inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent);animation:bgmIn .22s var(--ease);-webkit-overflow-scrolling:touch}
 .bgm-panel[hidden]{display:none}
 @keyframes bgmIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .bgm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -1875,7 +1875,9 @@ html[data-theme="light"] .bgm-toggle{box-shadow:0 8px 22px rgba(13,35,64,.16)}
 .bgm-hide{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
 .bgm-hide:hover{color:var(--text);border-color:var(--line2)}
 .bgm-now{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--grad-surface)}
-.bgm-cover{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(140deg,var(--accent2),var(--accent));box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 25%,transparent)}
+.bgm-cover{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:16px;font-weight:700;color:#fff;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.06) 0 1px,transparent 1px 5px),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 92%,#000) 0 34%,#1a2333 35% 100%);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 24%,transparent),inset 0 0 0 1px rgba(255,255,255,.08)}
+.bgm-player.is-playing .bgm-cover{animation:bgmSpin 14s linear infinite}
+@keyframes bgmSpin{to{transform:rotate(360deg)}}
 .bgm-now-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
 .bgm-now-txt b{font-size:15px;line-height:1.3}
 .bgm-now-txt span{font-size:12px;color:var(--muted)}
@@ -1912,18 +1914,19 @@ html[data-theme="light"] .bgm-toggle{box-shadow:0 8px 22px rgba(13,35,64,.16)}
 
 
 /* ============================================================
-   2027-01-02 动态背景：极光光斑缓动 + 网格呼吸 + 鼠标视差 + 轻量光点
+   2027-01-02 动态背景（v2）：极光光带 + 星云光晕 + 星尘 + 指针柔光 + 细颗粒
+   CSS 层负责底色柔光与网格，画布层（site.js initBgFx）负责流动极光与星尘
    ============================================================ */
-:root{--aur-accent:19%;--aur-blue:20%;--aur-good:13%;--aur-warm:12%}
-html[data-theme="light"]{--aur-accent:12%;--aur-blue:13%;--aur-good:9%;--aur-warm:8%}
+:root{--aur-accent:13%;--aur-blue:15%;--aur-good:9%;--aur-warm:8%}
+html[data-theme="light"]{--aur-accent:9%;--aur-blue:10%;--aur-good:7%;--aur-warm:5%}
 .bg-grid{overflow:hidden}
 .bg-grid::before{
   content:"";position:absolute;inset:-16%;z-index:0;pointer-events:none;
   background:
-    radial-gradient(38% 36% at 18% 24%,color-mix(in srgb,var(--accent) var(--aur-accent),transparent),transparent 68%),
-    radial-gradient(42% 40% at 84% 16%,color-mix(in srgb,var(--accent2) var(--aur-blue),transparent),transparent 70%),
-    radial-gradient(40% 38% at 72% 86%,color-mix(in srgb,var(--good) var(--aur-good),transparent),transparent 70%),
-    radial-gradient(36% 34% at 10% 84%,color-mix(in srgb,var(--accent-2) var(--aur-warm),transparent),transparent 70%);
+    radial-gradient(38% 36% at 14% 18%,color-mix(in srgb,var(--accent) var(--aur-accent),transparent),transparent 68%),
+    radial-gradient(44% 40% at 86% 12%,color-mix(in srgb,var(--accent2) var(--aur-blue),transparent),transparent 70%),
+    radial-gradient(40% 38% at 76% 88%,color-mix(in srgb,var(--good) var(--aur-good),transparent),transparent 70%),
+    radial-gradient(34% 32% at 6% 86%,color-mix(in srgb,var(--accent-2) var(--aur-warm),transparent),transparent 70%);
   translate:var(--bg-px,0px) var(--bg-py,0px);
   animation:bgAurora 52s ease-in-out infinite alternate;
   will-change:transform,opacity;
@@ -1944,9 +1947,13 @@ html[data-theme="light"]{--aur-accent:12%;--aur-blue:13%;--aur-good:9%;--aur-war
   100%{transform:translate3d(0,0,0) scale(1.04);opacity:.72}
 }
 .bg-fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+/* 细颗粒噪点：给大面积渐变加一点质感，暗部过渡更细腻 */
+.bg-noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .62 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
+html[data-theme="light"] .bg-noise{opacity:.03;filter:invert(1);mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){
   .bg-grid::before,.bg-grid::after{animation:none!important;translate:none!important}
   .bg-fx{display:none}
+  .bg-noise{display:none}
 }
 
 
