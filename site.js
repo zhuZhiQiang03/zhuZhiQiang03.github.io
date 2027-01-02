@@ -149,7 +149,213 @@
     else if (mq.addListener) mq.addListener(onChange);
   }
 
-  function go() { initToTop(); initPrefetch(); initSW(); initSystemTheme(); }
+  /* ---------- 5. 背景音乐：原创轻钢琴，多曲可切换（播放状态存本机） ---------- */
+  function initMusic() {
+    if (!document.querySelector('link[href*="styles.css"]')) return;
+    if (document.getElementById('bgmPlayer')) return;
+    var TRACKS = [
+      { file: 'assets/music/morning.mp3', title: '晨光', sub: '温暖明亮 · 轻钢琴' },
+      { file: 'assets/music/night.mp3', title: '静夜', sub: '安静舒缓 · 轻钢琴' },
+      { file: 'assets/music/stream.mp3', title: '流水', sub: '流动轻柔 · 轻钢琴' }
+    ];
+    var KEY = 'zhu-bgm';
+    var saved = { on: false, idx: 0, vol: 0.35 };
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        saved.on = !!raw.on;
+        saved.idx = (typeof raw.idx === 'number' && raw.idx >= 0 && raw.idx < TRACKS.length) ? raw.idx : 0;
+        saved.vol = (typeof raw.vol === 'number' && raw.vol >= 0 && raw.vol <= 1) ? raw.vol : 0.35;
+      }
+    } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+    function trackUrl(i) {
+      return new URL(TRACKS[i].file, base || new URL('./', location.href)).href;
+    }
+    var audio = new Audio();
+    audio.preload = 'none';
+    audio.volume = saved.vol;
+    var state = { idx: saved.idx, open: false, hasSrc: false, playing: false };
+    var resumePending = false;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'bgm-player';
+    wrap.id = 'bgmPlayer';
+    var listHtml = TRACKS.map(function (t, i) {
+      return '<button class="bgm-item" type="button" role="listitem" data-bgm-track="' + i + '">' +
+        '<span class="bgm-item-no">0' + (i + 1) + '</span>' +
+        '<span class="bgm-item-txt"><b>' + t.title + '</b><span>' + t.sub + '</span></span>' +
+        '<span class="bgm-item-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>';
+    }).join('');
+    wrap.innerHTML =
+      '<button class="bgm-toggle" id="bgmToggle" type="button" aria-label="打开背景音乐播放器" aria-expanded="false" aria-controls="bgmPanel" title="背景音乐 · 轻钢琴">' +
+        '<span class="bgm-note" aria-hidden="true">♪</span>' +
+        '<span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '</button>' +
+      '<div class="bgm-panel" id="bgmPanel" role="region" aria-label="背景音乐播放器" hidden>' +
+        '<div class="bgm-head"><span class="bgm-kicker">BGM · 原创轻钢琴</span><button class="bgm-hide" id="bgmHide" type="button" aria-label="收起播放器">×</button></div>' +
+        '<div class="bgm-now"><div class="bgm-cover" aria-hidden="true">♪</div><div class="bgm-now-txt"><b id="bgmTitle"></b><span id="bgmSub"></span></div></div>' +
+        '<div class="bgm-progress"><span id="bgmTime">0:00</span><div class="bgm-bar" id="bgmBar"><i id="bgmFill"></i></div><span id="bgmDur">0:00</span></div>' +
+        '<div class="bgm-ctrl">' +
+          '<button class="bgm-skip" id="bgmPrev" type="button" aria-label="上一首" title="上一首">⏮</button>' +
+          '<button class="bgm-play" id="bgmPlay" type="button" aria-label="播放" title="播放 / 暂停">▶</button>' +
+          '<button class="bgm-skip" id="bgmNext" type="button" aria-label="下一首" title="下一首">⏭</button>' +
+        '</div>' +
+        '<label class="bgm-vol"><span>音量</span><input id="bgmVol" type="range" min="0" max="100" step="5" value="' + Math.round(saved.vol * 100) + '" aria-label="背景音乐音量"></label>' +
+        '<div class="bgm-list" id="bgmList" role="list" aria-label="切换曲目">' + listHtml + '</div>' +
+        '<p class="bgm-foot">本站原创钢琴纯音乐 · 无第三方版权，可商用</p>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var toggle = document.getElementById('bgmToggle');
+    var panel = document.getElementById('bgmPanel');
+    var titleEl = document.getElementById('bgmTitle');
+    var subEl = document.getElementById('bgmSub');
+    var playBtn = document.getElementById('bgmPlay');
+    var timeEl = document.getElementById('bgmTime');
+    var durEl = document.getElementById('bgmDur');
+    var fillEl = document.getElementById('bgmFill');
+    var barEl = document.getElementById('bgmBar');
+    var volEl = document.getElementById('bgmVol');
+    var listEl = document.getElementById('bgmList');
+
+    function fmt(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function sync() {
+      var t = TRACKS[state.idx];
+      titleEl.textContent = t.title;
+      subEl.textContent = t.sub;
+      wrap.classList.toggle('is-playing', state.playing);
+      toggle.setAttribute('aria-label', state.playing ? '背景音乐播放中，点击打开播放器' : '打开背景音乐播放器');
+      playBtn.textContent = state.playing ? '❚❚' : '▶';
+      playBtn.setAttribute('aria-label', state.playing ? '暂停背景音乐' : '播放背景音乐');
+      playBtn.title = state.playing ? '暂停' : '播放';
+      Array.prototype.forEach.call(listEl.querySelectorAll('[data-bgm-track]'), function (b) {
+        var on = Number(b.getAttribute('data-bgm-track')) === state.idx;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      fillEl.style.width = '0%';
+      timeEl.textContent = '0:00';
+      durEl.textContent = '0:00';
+    }
+    function loadTrack(i, autoplay) {
+      state.idx = i;
+      saved.idx = i;
+      save();
+      state.hasSrc = true;
+      audio.preload = 'metadata';
+      audio.src = trackUrl(i);
+      sync();
+      if (autoplay) play();
+    }
+    function play() {
+      if (!state.hasSrc) {
+        loadTrack(state.idx, false);
+      }
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          state.playing = false;
+          resumePending = saved.on;
+          sync();
+        });
+      }
+    }
+    function pause() {
+      audio.pause();
+    }
+    function setOpen(open) {
+      state.open = !!open;
+      panel.hidden = !state.open;
+      toggle.setAttribute('aria-expanded', state.open ? 'true' : 'false');
+    }
+    toggle.addEventListener('click', function () {
+      var willOpen = !state.open;
+      setOpen(willOpen);
+      if (willOpen && !state.playing) play();
+    });
+    document.getElementById('bgmHide').addEventListener('click', function () { setOpen(false); });
+    playBtn.addEventListener('click', function () {
+      if (audio.paused) play(); else pause();
+    });
+    document.getElementById('bgmPrev').addEventListener('click', function () {
+      var playing = state.playing || !audio.paused;
+      var next = (state.idx - 1 + TRACKS.length) % TRACKS.length;
+      loadTrack(next, playing);
+    });
+    document.getElementById('bgmNext').addEventListener('click', function () {
+      var playing = state.playing || !audio.paused;
+      var next = (state.idx + 1) % TRACKS.length;
+      loadTrack(next, playing);
+    });
+    listEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bgm-track]') : null;
+      if (!b) return;
+      var i = Number(b.getAttribute('data-bgm-track'));
+      if (i === state.idx && !audio.paused) { pause(); return; }
+      loadTrack(i, true);
+    });
+    volEl.addEventListener('input', function () {
+      var v = Math.max(0, Math.min(1, Number(volEl.value) / 100));
+      audio.volume = v;
+      saved.vol = v;
+      save();
+    });
+    audio.addEventListener('playing', function () {
+      state.playing = true;
+      saved.on = true;
+      save();
+      sync();
+    });
+    audio.addEventListener('pause', function () {
+      if (!state.playing) return;
+      state.playing = false;
+      saved.on = false;
+      save();
+      sync();
+    });
+    audio.addEventListener('ended', function () {
+      loadTrack((state.idx + 1) % TRACKS.length, true);
+    });
+    function syncDuration() {
+      if (isFinite(audio.duration) && audio.duration > 0) durEl.textContent = fmt(audio.duration);
+    }
+    audio.addEventListener('loadedmetadata', syncDuration);
+    audio.addEventListener('durationchange', syncDuration);
+    audio.addEventListener('timeupdate', function () {
+      syncDuration();
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      var pct = Math.max(0, Math.min(100, audio.currentTime / audio.duration * 100));
+      fillEl.style.width = pct + '%';
+      timeEl.textContent = fmt(audio.currentTime);
+    });
+    barEl.addEventListener('click', function (e) {
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      var r = barEl.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      try { audio.currentTime = p * audio.duration; } catch (err) {}
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.open) setOpen(false);
+    });
+    // 跨页续播时如果被浏览器自动播放策略拦截，等用户下一次点击页面再恢复
+    document.addEventListener('pointerdown', function () {
+      if (resumePending && saved.on && audio.paused) {
+        resumePending = false;
+        audio.play().catch(function () {});
+      }
+    }, { passive: true });
+    sync();
+    if (saved.on) {
+      loadTrack(state.idx, true);
+    }
+  }
+
+  function go() { initToTop(); initPrefetch(); initSW(); initSystemTheme(); initMusic(); }
   if (document.readyState === 'complete') go();
   else window.addEventListener('load', go);
 })();

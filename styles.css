@@ -1849,3 +1849,63 @@ html[data-theme="light"] .motto-panel{box-shadow:0 16px 34px rgba(13,35,64,.16)}
   .motto-actions .btn.sm{flex:none}
   .motto-hint{flex:1 0 100%;font-size:11px}
 }
+
+/* ============================================================
+   背景音乐播放器（全站悬浮，site.js 注入）
+   ============================================================ */
+.bgm-player{position:fixed;left:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:65;font-family:inherit;line-height:1.4}
+.bgm-toggle{position:relative;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--accent);background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--accent) 14%,var(--panel)));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line2));box-shadow:0 10px 26px rgba(2,6,12,.24);font-size:22px;line-height:1;transition:transform .2s var(--ease),border-color .18s,box-shadow .18s}
+html[data-theme="light"] .bgm-toggle{box-shadow:0 8px 22px rgba(13,35,64,.16)}
+.bgm-toggle:hover{transform:translateY(-2px);border-color:var(--accent)}
+.bgm-note{display:block;font-family:Georgia,serif;font-weight:700;transform:translateY(-1px)}
+.bgm-eq{display:none;align-items:flex-end;gap:2px;height:12px}
+.bgm-player.is-playing .bgm-note{display:none}
+.bgm-player.is-playing .bgm-eq{display:flex}
+.bgm-eq i{width:2.5px;height:4px;border-radius:2px;background:var(--accent);animation:bgmBar .95s ease-in-out infinite}
+.bgm-eq i:nth-child(2){animation-delay:.18s}
+.bgm-eq i:nth-child(3){animation-delay:.36s}
+@keyframes bgmBar{0%,100%{height:3px}50%{height:11px}}
+.bgm-player.is-playing .bgm-toggle::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);animation:bgmRing 2.4s ease-out infinite}
+@keyframes bgmRing{0%{opacity:.55;transform:scale(.92)}70%{opacity:0;transform:scale(1.18)}100%{opacity:0}}
+.bgm-panel{position:absolute;left:0;bottom:calc(100% + 12px);width:292px;max-height:min(74vh,540px);overflow:auto;padding:14px 14px 12px;border-radius:18px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--shadow-lg);animation:bgmIn .22s var(--ease);-webkit-overflow-scrolling:touch}
+.bgm-panel[hidden]{display:none}
+@keyframes bgmIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.bgm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.bgm-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.bgm-hide{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
+.bgm-hide:hover{color:var(--text);border-color:var(--line2)}
+.bgm-now{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--grad-surface)}
+.bgm-cover{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(140deg,var(--accent2),var(--accent));box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 25%,transparent)}
+.bgm-now-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.bgm-now-txt b{font-size:15px;line-height:1.3}
+.bgm-now-txt span{font-size:12px;color:var(--muted)}
+.bgm-progress{display:flex;align-items:center;gap:8px;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.bgm-bar{flex:1;height:6px;border-radius:99px;background:var(--line);cursor:pointer;overflow:hidden}
+.bgm-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s linear}
+.bgm-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.bgm-skip{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.bgm-skip:hover{color:var(--text);border-color:var(--line2)}
+.bgm-play{width:46px;height:46px;padding:0;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--accent),var(--accent2));font-size:15px;line-height:1;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 32%,transparent)}
+.bgm-play:hover{filter:brightness(1.06)}
+.bgm-vol{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px;color:var(--muted)}
+.bgm-vol input{flex:1;min-width:0;accent-color:var(--accent);cursor:pointer}
+.bgm-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.bgm-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2,var(--panel));color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background .18s}
+.bgm-item:hover{border-color:var(--line2)}
+.bgm-item.is-active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.bgm-item-no{font-family:var(--mono);font-size:11px;color:var(--dim);flex:none}
+.bgm-item-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bgm-item-txt b{font-size:13px;font-weight:600;line-height:1.35}
+.bgm-item-txt span{font-size:11.5px;color:var(--muted);line-height:1.4}
+.bgm-item-eq{display:none;align-items:flex-end;gap:2px;height:11px;flex:none}
+.bgm-item.is-active .bgm-item-eq{display:flex}
+.bgm-item-eq i{width:2px;height:4px;border-radius:2px;background:var(--accent);animation:bgmBar .95s ease-in-out infinite}
+.bgm-item-eq i:nth-child(2){animation-delay:.18s}
+.bgm-item-eq i:nth-child(3){animation-delay:.36s}
+.bgm-player:not(.is-playing) .bgm-item-eq i{animation-play-state:paused}
+.bgm-foot{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--dim);text-align:center}
+@media (max-width:760px){
+  .bgm-player{left:14px;bottom:calc(78px + env(safe-area-inset-bottom))}
+  .bgm-panel{width:min(282px,calc(100vw - 28px));max-height:min(64vh,480px)}
+  .bgm-toggle{width:44px;height:44px;font-size:20px}
+}
