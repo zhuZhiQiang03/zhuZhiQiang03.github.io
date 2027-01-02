@@ -1948,3 +1948,10 @@ html[data-theme="light"]{--aur-accent:12%;--aur-blue:13%;--aur-good:9%;--aur-war
   .bg-grid::before,.bg-grid::after{animation:none!important;translate:none!important}
   .bg-fx{display:none}
 }
+
+
+/* 非标设备培训课件专栏卡片（index.html → training.html） */
+.english-banner-mark.tr-mark{background:linear-gradient(140deg,#2dd4bf,#0d9488);color:#04212a;letter-spacing:.02em;box-shadow:0 8px 18px rgba(13,148,136,.24)}
+.tr-banner{background:linear-gradient(160deg,color-mix(in srgb,#14b8a6 9%,var(--panel)),var(--panel) 66%)}
+.tr-banner::before{background:linear-gradient(180deg,#2dd4bf,transparent)}
+#columns .tr-banner{--cc:#14b8a6}

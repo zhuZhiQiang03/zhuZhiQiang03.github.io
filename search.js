@@ -19,6 +19,7 @@
     { k: 'resource', label: '学习资料' },
     { k: 'cnc', label: '数控专题' },
     { k: 'skill', label: '工控 Skill' },
+    { k: 'training', label: '培训课件' },
     { k: 'page', label: '专栏与页面' }
   ];
   var LABEL = {};
@@ -231,7 +232,7 @@
     });
   }
 
-  var INDEX_SRC = 'search-index.js?v=20270102i';
+  var INDEX_SRC = 'search-index.js?v=20270102m';
   function loadIndex(force) {
     if (state.loading) return;
     state.loading = true;

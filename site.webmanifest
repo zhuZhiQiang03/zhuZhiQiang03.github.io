@@ -37,6 +37,12 @@
       "description": "按分类搜视频、工具、题库、词汇与专栏"
     },
     {
+      "name": "非标设备培训课件",
+      "short_name": "培训课件",
+      "url": "/training.html",
+      "description": "5 门非标设备培训课件 1,148 页：逐页翻、章节跳转、文字搜索与进度"
+    },
+    {
       "name": "工控 Skill 列表",
       "short_name": "Skill 列表",
       "url": "/skills.html",

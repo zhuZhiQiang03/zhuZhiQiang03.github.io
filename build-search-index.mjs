@@ -108,6 +108,15 @@ if (SK && Array.isArray(SK.tools)) {
   SK.tools.forEach(t => add('skill', t.name, [t.desc, t.input, t.output, t.kw].join(' '), 'skills.html#skill-' + t.id, [t.stage, t.statusText].filter(Boolean).join(' · ')));
 }
 
+// 11a) 非标设备培训课件（课程 + 章节）
+const TR = loadWindow('training-data.js').TRAINING_DATA;
+if (TR && Array.isArray(TR.courses)) {
+  TR.courses.forEach(c => {
+    add('training', c.name, c.desc, 'training.html#' + c.id + '-1', '非标设备培训 · ' + c.pages + ' 页 · ' + c.chapters.length + ' 个章节');
+    c.chapters.forEach(ch => add('training', ch.title, c.short + ' · P' + ch.from + (ch.to > ch.from ? '–' + ch.to : '') + '（共 ' + (ch.to - ch.from + 1) + ' 页）' + (ch.kw ? ' · ' + ch.kw : ''), 'training.html#' + c.id + '-' + ch.from, '非标设备培训 · ' + c.short));
+  });
+}
+
 // 11b) 数控专题（Siemens 资料链接）
 const CNC = loadWindow('cnc-data.js').CNC_DATA;
 if (CNC && Array.isArray(CNC.links)) {
@@ -117,6 +126,7 @@ if (CNC && Array.isArray(CNC.links)) {
 // 12) 页面与专栏
 [
   ['search.html', '全站搜索', '按分类搜索视频、图文、工具、面试题库、电气名词、英语词汇、学习路线与专栏'],
+  ['training.html', '非标设备培训课件', '5 门课 1,148 页：非标设备电气技术培训、标准配件精讲、自动扫码枪调试、电气技术培训、28 款非标设备调试案例'],
   ['skills.html', '工控自动化 Skill 列表', '17 条工控工具与技能：EPLAN、TIA、威纶通、昆仑通态、三菱、AutoCAD 等，含输入输出、提示词与安装自检；附换机安装清单'],
   ['learn.html', '学习路线', '电工入门 / PLC 实战 / 数控与现场排故三条路线，每步配目标、知识点、实操任务、自测与进度'],
   ['resources.html', '资源中心', '仿真软件、博途、EPLAN、数控仿真、选型清单与资料领取'],

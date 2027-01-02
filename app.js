@@ -1583,6 +1583,7 @@
     { type: 'section', id: 'columns', icon: '▤', title: '专题专栏', sub: '英语词汇库、数控维修工具与视频课程', kind: '板块', hay: '专栏 英语 数控 课程'.toLowerCase() },
     { type: 'section', id: 'garden', icon: '❖', title: '个人园地', sub: '书籍分享、高性价比人生、戒色资料库', kind: '板块', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
     { type: 'section', id: 'about', icon: '☺', title: '关于 & 常见问题', sub: '作者简介、合作方式与常见疑问', kind: '板块', hay: '关于 简介 合作 faq 常见问题 联系'.toLowerCase() },
+    { type: 'link', href: 'training.html', icon: '🎓', title: '非标设备培训课件', sub: '5 门课 1,148 页：电气技术 / 标准配件选型 / 扫码枪调试 / 低压电器 / 28 款调试案例 · 逐页翻、可搜索、记进度', kind: '页面', hay: '培训 课件 非标设备 电气技术 标准件 配件 选型 扫码枪 扫码器 传感器 气缸 丝杆 线轨 伺服 减速机 分割器 调试 案例 电气控制 plc 低压电器 接触器 继电器 熔断器'.toLowerCase() },
     { type: 'link', href: 'skills.html', icon: '⚙', title: '工控自动化 Skill 列表', sub: '17 条工具与技能：EPLAN / TIA / 威纶通 / 昆仑通态 / 三菱 / AutoCAD · 输入输出、提示词、安装自检与换机清单', kind: '页面', hay: 'skill 技能 工具链 eplan tia 博途 威纶通 昆仑通态 三菱 gxworks autocad 安装 换机 提示词 mcp opensource 仓库'.toLowerCase() },
     { type: 'link', href: 'search.html', icon: '⌕', title: '全站搜索', sub: '按分类搜视频、图文、工具、面试题库、电气名词、英语词汇、学习路线与专栏', kind: '页面', hay: '搜索 全站 查找 search 找 题库 词汇 资料'.toLowerCase() },
     { type: 'link', href: 'courses.html', icon: '▷', title: '视频课程', sub: '6 门规划课程：电工基础、西门子 PLC 基础、PLC 实战、变频器伺服、故障排查、数控维修 · 筹备中', kind: '页面', hay: '课程 视频课 系统课 plc 数控 排故 开课 学习 意向 登记'.toLowerCase() },
