@@ -86,9 +86,9 @@ body.english-page{padding-bottom:0}
 }
 
 /* 双语阅读入口卡片（english.html → english-reading.html） */
-.en-read-cta{display:flex;align-items:center;gap:16px;margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent2) 13%,var(--panel)),var(--panel) 62%);color:var(--text);text-decoration:none;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+.en-read-cta{display:flex;align-items:center;gap:16px;margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent2) 13%,var(--panel)),var(--panel) 62%);color:var(--text);text-decoration:none;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
 .en-read-cta:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent2) 50%,var(--line2));box-shadow:0 12px 28px rgba(0,0,0,.16)}
-.en-read-mark{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,#0b63ce,#2563eb);color:#fff;font-family:var(--mono,Consolas,monospace);font-size:11px;font-weight:800;letter-spacing:.04em}
+.en-read-mark{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:8px;background:color-mix(in srgb,var(--accent2) 13%,var(--panel));color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 34%,transparent);font-family:var(--mono,Consolas,monospace);font-size:11px;font-weight:800;letter-spacing:.03em}
 .en-read-copy{flex:1;min-width:0}
 .en-read-copy b{display:block;font-size:15.5px;font-weight:700;line-height:1.35;margin-bottom:3px}
 .en-read-copy p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}

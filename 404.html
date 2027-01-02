@@ -6,21 +6,21 @@
 <title>404 · 页面走丢了 · 朱同学的工控笔记</title>
 <meta name="description" content="这个页面不存在或已调整，返回朱同学的工控笔记首页继续浏览。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f6fa" data-light="#f3f6fa" data-dark="#07111f">
+<meta name="theme-color" content="#f4efe5" data-light="#f4efe5" data-dark="#12110f">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root{
-    --bg:#f3f6fa;--panel:#fff;--line:rgba(15,35,60,.12);--text:#0c1a2b;--muted:#52647a;--dim:#7a8aa0;
-    --accent:#b45309;--accent2:#0969da;--shadow:0 18px 40px rgba(15,35,60,.12);
+    --bg:#f4efe5;--panel:#fbf8f1;--line:rgba(45,38,28,.14);--text:#231e17;--muted:#635a4c;--dim:#8b8171;
+    --accent:#b5451f;--accent2:#236a63;--shadow:0 18px 40px rgba(45,38,28,.12);
   }
   @media (prefers-color-scheme:dark){
-    :root{--bg:#07111f;--panel:#0e1c2e;--line:rgba(148,175,210,.16);--text:#e9f1fb;--muted:#93a5bb;--dim:#6a7d93;
-      --accent:#ffb454;--accent2:#62b0ff;--shadow:0 18px 50px rgba(0,0,0,.35);}
+    :root{--bg:#12110f;--panel:#1b1a17;--line:rgba(236,226,208,.12);--text:#ece6da;--muted:#a9a193;--dim:#7e776a;
+      --accent:#e3a15a;--accent2:#7fa89e;--shadow:0 18px 50px rgba(0,0,0,.4);}
   }
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;color:var(--text);
-    background:radial-gradient(900px 500px at 10% -10%,rgba(234,88,12,.10),transparent 60%),radial-gradient(800px 480px at 100% 0,rgba(76,201,240,.10),transparent 55%),var(--bg);
+    background:radial-gradient(900px 500px at 10% -10%,rgba(181,69,31,.08),transparent 60%),radial-gradient(800px 480px at 100% 0,rgba(35,106,99,.06),transparent 55%),var(--bg);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
     display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.65}
   .wrap{width:100%;max-width:640px}
@@ -28,22 +28,18 @@
   .brand img{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);object-fit:cover}
   .brand b{font-size:14.5px;display:block}
   .brand small{font-size:11px;color:var(--dim)}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 30px;box-shadow:var(--shadow)}
-  .code{font-size:clamp(76px,16vw,120px);font-weight:800;letter-spacing:-.04em;line-height:1;font-family:Consolas,"Cascadia Mono",monospace;
-    background:linear-gradient(135deg,#ea580c,#d97706);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ea580c}
-  @media (prefers-color-scheme:dark){
-    .code{background:linear-gradient(135deg,#ffc46b,#ff8a3d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffb454}
-  }
-  h1{font-size:clamp(20px,3vw,26px);margin:10px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 30px;box-shadow:var(--shadow)}
+  .code{font-size:clamp(72px,14vw,108px);font-weight:700;letter-spacing:-.04em;line-height:1;font-family:Georgia,"Times New Roman",serif;color:var(--accent)}
+  h1{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;font-size:clamp(20px,3vw,26px);margin:10px 0 8px}
   p{margin:0;color:var(--muted);font-size:14.5px}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:12px;
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:8px;
     border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-size:14px;font-weight:600;transition:.18s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
-  .btn.primary{background:linear-gradient(135deg,#ea580c,#d97706);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(234,88,12,.28)}
-  .btn.primary:hover{filter:brightness(1.07);color:#fff;border-color:transparent}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff9f1;box-shadow:0 6px 16px rgba(181,69,31,.2)}
+  .btn.primary:hover{background:var(--accent);filter:brightness(.94);color:#fff9f1;border-color:var(--accent)}
   .links{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 18px;font-size:13px}
-  .links span{color:var(--dim);width:100%;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .links span{color:var(--dim);width:100%;font-size:12px;letter-spacing:.06em}
   .links a{color:var(--muted);text-decoration:none;padding:7px 0}
   .links a:hover{color:var(--accent2)}
 </style>
@@ -73,6 +69,6 @@
     </div>
   </div>
 </main>
-<script src="/site.js?v=20270102q"></script>
+<script src="/site.js?v=20270102r"></script>
 </body>
 </html>

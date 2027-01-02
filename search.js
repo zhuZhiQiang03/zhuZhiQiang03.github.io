@@ -316,7 +316,7 @@
     });
   }
 
-  var INDEX_SRC = 'search-index.js?v=20270102q';
+  var INDEX_SRC = 'search-index.js?v=20270102r';
   function loadIndex(force) {
     if (state.loading) return;
     state.loading = true;

@@ -8,7 +8,7 @@
   } catch (e) {}
   var meta = document.querySelector('meta[name="theme-color"]');
   function paintMeta() {
-    if (meta) meta.setAttribute('content', root.dataset.theme === 'dark' ? '#07111f' : '#f3f6fa');
+    if (meta) meta.setAttribute('content', root.dataset.theme === 'dark' ? '#12110f' : '#f4efe5');
   }
   paintMeta();
   var themeBtn = document.getElementById('themeBtn');

@@ -67,8 +67,8 @@ html[data-theme="light"] .tr-course:hover{box-shadow:0 12px 24px rgba(13,35,64,.
 .tr-stage-wrap{min-width:0}
 .tr-stage-wrap[hidden],.tr-results[hidden],.tr-loading[hidden],.tr-lb[hidden]{display:none!important}
 .tr-stage{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:12px;overflow:hidden}
-.tr-imgbox{position:relative;border-radius:12px;background:#eef2f7;overflow:hidden;cursor:zoom-in;display:grid;place-items:center;min-height:140px}
-html[data-theme="dark"] .tr-imgbox{background:#0b1523}
+.tr-imgbox{position:relative;border-radius:10px;background:var(--panel2);overflow:hidden;cursor:zoom-in;display:grid;place-items:center;min-height:140px}
+html[data-theme="dark"] .tr-imgbox{background:#0d0d0c}
 .tr-imgbox img{display:block;width:100%;height:auto;aspect-ratio:842/595;object-fit:contain;background:#fff;opacity:0;transition:opacity .25s}
 .tr-imgbox img.is-ready{opacity:1}
 .tr-loading{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:color-mix(in srgb,var(--panel) 78%,transparent);color:var(--muted);font-size:13px;z-index:1}
@@ -115,7 +115,7 @@ body.tr-lb-open{overflow:hidden}
 .tr-orig{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line2));background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
 .tr-orig:hover{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
 .tr-lb-ind{font-family:var(--mono);font-size:12px;color:var(--muted);padding:0 4px;font-variant-numeric:tabular-nums}
-.tr-lb-stage{flex:1;min-height:0;overflow:auto;border-radius:12px;background:#0b1523;display:flex;align-items:center;justify-content:center;padding:8px}
+.tr-lb-stage{flex:1;min-height:0;overflow:auto;border-radius:10px;background:#0b0b0a;display:flex;align-items:center;justify-content:center;padding:8px}
 .tr-lb-stage img{display:block;max-width:100%;max-height:calc(95vh - 178px);width:auto;height:auto;border-radius:8px;background:#fff}
 .tr-lb-stage.is-zoom{display:block;text-align:left}
 .tr-lb-stage.is-zoom img{max-width:none;max-height:none;width:auto;height:auto}

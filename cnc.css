@@ -12,13 +12,12 @@ body.cnc-page{padding-bottom:0}
 .cnc-disclaimer{margin:16px 0 0;color:var(--dim);font-size:11.5px;line-height:1.7;max-width:780px}
 .cnc-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;margin-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cnc-tabs::-webkit-scrollbar{display:none}
-.cnc-tab{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:.16s;min-height:38px}
+.cnc-tab{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:8px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:.16s;min-height:38px}
 .cnc-tab:hover{color:var(--text);border-color:var(--line2)}
-.cnc-tab.on{background:var(--accent);border-color:var(--accent);color:#1a1204;font-weight:700}
-html[data-theme="light"] .cnc-tab.on{color:#fff}
+.cnc-tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .cnc-panel[hidden]{display:none!important}
 .cnc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cnc-card{background:linear-gradient(165deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;min-width:0}
+.cnc-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px;min-width:0}
 .cnc-grid .cnc-card{margin-bottom:0}
 .cnc-card h3{margin:0 0 10px;font-size:15px}
 .cnc-form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}

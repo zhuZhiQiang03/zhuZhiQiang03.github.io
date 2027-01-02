@@ -43,7 +43,7 @@
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#07111f' : '#f3f6fa');
+    if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#12110f' : '#f4efe5');
     syncThemeBtn();
     try { localStorage.setItem('zhu-theme', next); } catch (e) {}
   });
@@ -251,7 +251,7 @@
       '<div class="featured-cover">' +
       (featured.cover ? '<img src="' + esc(featured.cover) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(featured.pLabel) + '</span>') +
       '<span class="v-platform">' + (featured.pIcon ? '<img src="' + featured.pIcon + '" alt="" width="15" height="15">' : '') + esc(featured.pLabel) + ' · ' + (byNew ? '最新发布' : '播放最多') + '</span></div>' +
-      '<div class="featured-info"><span class="sec-no">FEATURED / ' + kind + '</span><h3>' + esc(featured.title) + '</h3>' +
+      '<div class="featured-info"><span class="sec-no">精选 · ' + kind + '</span><h3>' + esc(featured.title) + '</h3>' +
       '<div class="featured-meta"><span><b>' + esc(kfmt(featured.views)) + '</b> 播放</span><span><b>' + esc(fmt(featured.likes)) + '</b> 赞</span>' +
       (featured.date ? '<span>' + esc(featured.date) + '</span>' : '') + '</div>' +
       '<span class="featured-cta">去' + esc(featured.pLabel) + '看这个视频 ↗</span></div></a>';
@@ -268,9 +268,9 @@
   // 新手学习入口：三大核心学习路线（进度与 learn.html 共用 zhu-learn-progress）
   const LEARN_STORE = 'zhu-learn-progress';
   const ROUTES = [
-    { id: 'a', icon: '⚡', tag: '零基础 / 刚转行', title: '电工基础入门', content: '工具与仪表 · 接线与元件 · 电路仿真 · 选型购机 · 现场安全习惯', audience: '适合零基础、刚转行或准备入行的朋友', steps: ['a1', 'a2', 'a3', 'a4', 'a5'] },
-    { id: 'b', icon: '🧠', tag: '想动手做项目', title: 'PLC 编程与自动化实战', content: '200SMART / 1200 入门 · 接线与调试 · 分布式 IO 组态 · 通讯与远程 · 仿真练习', audience: '适合有电工基础、想上手做项目的同学', steps: ['b1', 'b2', 'b3', 'b4', 'b5'] },
-    { id: 'c', icon: '🔧', tag: '设备维护 / 排故', title: '数控维修与现场故障排查', content: '认识数控系统 · 操作与参数 · 数控仿真 · 变频器与伺服 · 真实故障案例', audience: '适合设备维护、维修电工与调试岗位', steps: ['c1', 'c2', 'c3', 'c4', 'c5'] },
+    { id: 'a', icon: '01', tag: '零基础 / 刚转行', title: '电工基础入门', content: '工具与仪表 · 接线与元件 · 电路仿真 · 选型购机 · 现场安全习惯', audience: '适合零基础、刚转行或准备入行的朋友', steps: ['a1', 'a2', 'a3', 'a4', 'a5'] },
+    { id: 'b', icon: '02', tag: '想动手做项目', title: 'PLC 编程与自动化实战', content: '200SMART / 1200 入门 · 接线与调试 · 分布式 IO 组态 · 通讯与远程 · 仿真练习', audience: '适合有电工基础、想上手做项目的同学', steps: ['b1', 'b2', 'b3', 'b4', 'b5'] },
+    { id: 'c', icon: '03', tag: '设备维护 / 排故', title: '数控维修与现场故障排查', content: '认识数控系统 · 操作与参数 · 数控仿真 · 变频器与伺服 · 真实故障案例', audience: '适合设备维护、维修电工与调试岗位', steps: ['c1', 'c2', 'c3', 'c4', 'c5'] },
   ];
   function renderRoutes() {
     const host = $('#routeGrid');
@@ -301,12 +301,12 @@
 
   // 学习路径：点一下直接筛出对应内容
   const PATHS = [
-    { icon: '⚡', title: 'PLC 入门与选型', tag: '刚入门', desc: '不知道从哪学、买什么设备？从 PLC 选型、接线到入门项目。', q: 'PLC' },
-    { icon: '🔧', title: '维修电工与现场排故', tag: '现场维修', desc: '工具使用、配电与电气故障排查，把现场经验讲清楚。', q: '电工' },
-    { icon: '🖥️', title: '数控机床与发那科', tag: '设备调试', desc: '数控参数、中文菜单、软限位、原点设置等实操。', q: '数控' },
-    { icon: '📈', title: '变频器与伺服', tag: '驱动控制', desc: '变频器参数、频率给定、伺服调试与常见问题。', q: '变频' },
-    { icon: '📐', title: 'EPLAN 与电气制图', tag: '电气设计', desc: 'EPLAN 入门、图纸打印、CAD 等电气设计技巧。', q: 'EPLAN' },
-    { icon: '🧰', title: '免费资料与软件', tag: '资料工具', desc: '仿真软件推荐、免费资料领取方式与现场工具。', q: '软件' },
+    { icon: '选型', title: 'PLC 入门与选型', tag: '刚入门', desc: '不知道从哪学、买什么设备？从 PLC 选型、接线到入门项目。', q: 'PLC' },
+    { icon: '排故', title: '维修电工与现场排故', tag: '现场维修', desc: '工具使用、配电与电气故障排查，把现场经验讲清楚。', q: '电工' },
+    { icon: '数控', title: '数控机床与发那科', tag: '设备调试', desc: '数控参数、中文菜单、软限位、原点设置等实操。', q: '数控' },
+    { icon: '驱动', title: '变频器与伺服', tag: '驱动控制', desc: '变频器参数、频率给定、伺服调试与常见问题。', q: '变频' },
+    { icon: '制图', title: 'EPLAN 与电气制图', tag: '电气设计', desc: 'EPLAN 入门、图纸打印、CAD 等电气设计技巧。', q: 'EPLAN' },
+    { icon: '资料', title: '免费资料与软件', tag: '资料工具', desc: '仿真软件推荐、免费资料领取方式与现场工具。', q: '软件' },
   ];
   function pathCount(q) {
     const key = String(q || '').toLowerCase();
@@ -523,7 +523,7 @@
   let openMottoModal = null;
   let closeMottoModal = null;
   function anyModalOpen() {
-    return !$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || (!!$('#cmdk') && !$('#cmdk').hidden);
+    return !$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || (!!$('#archiveModal') && !$('#archiveModal').hidden) || (!!$('#cmdk') && !$('#cmdk').hidden);
   }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return;
@@ -531,6 +531,7 @@
     if (!$('#qrModal').hidden) container = $('#qrModal').querySelector('.modal-panel');
     else if (!$('#toolModal').hidden) container = $('#toolModal').querySelector('.modal-panel');
     else if (!$('#deskModal').hidden) container = $('#deskModal').querySelector('.modal-panel');
+    else if ($('#archiveModal') && !$('#archiveModal').hidden) container = $('#archiveModal').querySelector('.modal-panel');
     else if ($('#cmdk') && !$('#cmdk').hidden) container = $('#cmdk').querySelector('.cmdk-panel');
     if (!container) return;
     const focusables = Array.prototype.slice.call(
@@ -549,7 +550,7 @@
 
   const TOOLS = [
     {
-      id: 'motor-current', icon: '⚡', name: '三相电机额定电流', desc: '输入功率、电压、功率因数、效率，估算额定电流与视在功率。',
+      id: 'motor-current', icon: 'I', name: '三相电机额定电流', desc: '输入功率、电压、功率因数、效率，估算额定电流与视在功率。',
       note: '公式：I = P × 1000 / (√3 × U × cosφ × η)。直接启动电流约为额定的 6–7 倍；星三角、软启、变频启动需另行校核。',
       fields: [
         { key: 'p', label: '额定功率 P', unit: 'kW', value: 7.5, step: 0.1, min: 0 },
@@ -570,7 +571,7 @@
       },
     },
     {
-      id: 'cable', icon: '🧵', name: '导线载流量估算', desc: '按电流、材质与敷设方式，从常用载流量表估算建议铜/铝线截面。',
+      id: 'cable', icon: 'S', name: '导线载流量估算', desc: '按电流、材质与敷设方式，从常用载流量表估算建议铜/铝线截面。',
       note: '参考常用铜芯明敷载流量表：1.5–95 mm² 约 18–280 A。穿管/暗敷按 ×0.8、铝芯按 ×0.78 折算；实际需按环境温度、并列敷设、压降与保护整定校核。',
       fields: [
         { key: 'i', label: '负载电流', unit: 'A', value: 32, step: 1, min: 0 },
@@ -591,7 +592,7 @@
       },
     },
     {
-      id: 'voltage-drop', icon: '📉', name: '线路压降估算', desc: '按电流、线长、截面积、材质与单/三相，估算末端压降与电压。',
+      id: 'voltage-drop', icon: 'ΔU', name: '线路压降估算', desc: '按电流、线长、截面积、材质与单/三相，估算末端压降与电压。',
       note: '公式：ΔU = k × ρ × L × I / S；k = 2（单相）/ √3（三相），ρ 铜 0.0175、铝 0.0282 Ω·mm²/m，L 为单程长度。',
       fields: [
         { key: 'i', label: '工作电流', unit: 'A', value: 32, step: 1, min: 0 },
@@ -617,7 +618,7 @@
       },
     },
     {
-      id: 'pf-comp', icon: '🎯', name: '无功补偿容量', desc: '按当前功率因数和目标功率因数，估算需要补偿的电容容量。',
+      id: 'pf-comp', icon: 'Q', name: '无功补偿容量', desc: '按当前功率因数和目标功率因数，估算需要补偿的电容容量。',
       note: '公式：Qc = P × (tanφ1 − tanφ2)。适用于中低压并联电容补偿的初步估算；分组投切、谐波与串联电抗需另行设计。',
       fields: [
         { key: 'p', label: '有功功率 P', unit: 'kW', value: 100, step: 1, min: 0 },
@@ -639,7 +640,7 @@
       },
     },
     {
-      id: 'motor-speed', icon: '🔄', name: '电机转速 / 极数', desc: '按频率和极数计算同步转速，并按滑差估算实际转速。',
+      id: 'motor-speed', icon: 'n', name: '电机转速 / 极数', desc: '按频率和极数计算同步转速，并按滑差估算实际转速。',
       note: '同步转速 n = 60f / p（p 为极对数，极数 = 2p）；实际转速按滑差估算，变频器输出频率变化时同步变化。',
       fields: [
         { key: 'f', label: '频率 f', unit: 'Hz', value: 50, step: 1, min: 0 },
@@ -658,7 +659,7 @@
       },
     },
     {
-      id: 'analog', icon: '📊', name: '4–20mA 模拟量换算', desc: '把 4–20mA 信号换算成 PLC 原始值和工程量，支持常见模块的原始值范围。',
+      id: 'analog', icon: 'mA', name: '4–20mA 模拟量换算', desc: '把 4–20mA 信号换算成 PLC 原始值和工程量，支持常见模块的原始值范围。',
       note: '工程量按 4–20mA 线性换算：工程量 = 下限 + (I−4)/16 × (上限−下限)。PLC 原始值按所选范围线性换算：raw = 原始下限 + (I−4)/16 × (原始上限−原始下限)。不同模块 4mA 对应的原始值不同，请以模块手册 / 组态为准（S7-200 SMART 常见 5530–27648）。',
       fields: [
         { key: 'ma', label: '电流信号', unit: 'mA', value: 12, step: 0.1, min: 0 },
@@ -686,7 +687,7 @@
       },
     },
     {
-      id: 'pulse', icon: '📐', name: '脉冲当量 / 定位', desc: '按丝杆导程、每转脉冲数和减速比，计算脉冲当量及目标距离脉冲数。',
+      id: 'pulse', icon: 'P', name: '脉冲当量 / 定位', desc: '按丝杆导程、每转脉冲数和减速比，计算脉冲当量及目标距离脉冲数。',
       note: '脉冲当量 = 导程 / (每转脉冲数 × 减速比)；减速比 = 电机转数 : 负载转数。伺服按电子齿轮折算后的每转脉冲数填写。',
       fields: [
         { key: 'lead', label: '丝杆导程', unit: 'mm/r', value: 5, step: 0.1, min: 0 },
@@ -706,7 +707,7 @@
       },
     },
     {
-      id: 'ohm', icon: '🔌', name: '欧姆定律 / 功率', desc: '已知电压与电阻，计算电流与功率。',
+      id: 'ohm', icon: 'Ω', name: '欧姆定律 / 功率', desc: '已知电压与电阻，计算电流与功率。',
       note: 'I = U / R，P = U × I = U² / R；只适用于纯电阻或直流估算，交流感性负载按阻抗计算。',
       fields: [
         { key: 'u', label: '电压 U', unit: 'V', value: 24, step: 1, min: 0 },
@@ -723,7 +724,7 @@
       },
     },
     {
-      id: 'transformer', icon: '🔋', name: '变压器负载率', desc: '按变压器容量、实际有功负载和功率因数，估算负载率。',
+      id: 'transformer', icon: 'kVA', name: '变压器负载率', desc: '按变压器容量、实际有功负载和功率因数，估算负载率。',
       note: '视在功率 S = P / cosφ；负载率 = S / 变压器容量 × 100%。长期运行建议结合温升、环境温度与扩容余量评估。',
       fields: [
         { key: 's', label: '变压器容量', unit: 'kVA', value: 400, step: 10, min: 0 },
@@ -744,7 +745,7 @@
       },
     },
     {
-      id: 'motor-torque', icon: '🛠️', name: '电机转矩估算', desc: '按功率与转速，估算电机额定转矩（T = 9550 × P / n）。',
+      id: 'motor-torque', icon: 'T', name: '电机转矩估算', desc: '按功率与转速，估算电机额定转矩（T = 9550 × P / n）。',
       note: '公式：T(N·m) = 9550 × P(kW) / n(r/min)。可配合「电机转速 / 极数」工具使用。',
       fields: [
         { key: 'p', label: '额定功率 P', unit: 'kW', value: 7.5, step: 0.1, min: 0 },
@@ -760,7 +761,7 @@
       },
     },
     {
-      id: 'electricity', icon: '💡', name: '电费估算', desc: '按设备功率、每天运行时间和电价，估算用电量与电费。',
+      id: 'electricity', icon: '¥', name: '电费估算', desc: '按设备功率、每天运行时间和电价，估算用电量与电费。',
       note: '用电量(kWh) = 功率(kW) × 每天小时 × 天数；电费 = 用电量 × 电价。未计负载率、功率因数与阶梯电价。',
       fields: [
         { key: 'p', label: '设备功率', unit: 'kW', value: 10, step: 0.1, min: 0 },
@@ -780,7 +781,7 @@
       },
     },
     {
-      id: 'breaker', icon: '🧰', name: '电机配电选型速查', desc: '按电机功率、电压与启动方式，估算额定电流并给出断路器、接触器、热继电器与铜芯线建议。',
+      id: 'breaker', icon: 'QF', name: '电机配电选型速查', desc: '按电机功率、电压与启动方式，估算额定电流并给出断路器、接触器、热继电器与铜芯线建议。',
       note: '按 Ie = P×1000/(√3×U×cosφ×η) 估算额定电流。断路器按 1.25×Ie 向上取标准档初选，建议 D 型脱扣或电机保护型断路器（MPCB，按厂家范围整定到 Ie）；接触器按 AC-3 类别，直接启动 ≥ Ie，星三角主接触器 ≥ Ie、角接触器 ≥ 0.58×Ie、星接触器 ≥ 0.34×Ie；热继电器按整定电流（直接启动约 Ie，星三角接在角内约 0.58×Ie、接在线路约 Ie）。导线按 1.25×Ie 从常用铜芯载流量表粗选，实际必须按厂家样本、启动方式、环境温度、敷设方式与短路保护校验。',
       fields: [
         { key: 'p', label: '电机额定功率 P', unit: 'kW', value: 7.5, step: 0.1, min: 0 },
@@ -828,7 +829,7 @@
       },
     },
     {
-      id: 'cylinder', icon: '💨', name: '气缸理论出力与耗气量', desc: '按缸径、杆径、气源压力、效率与行程，估算推出 / 拉回出力以及每次、每分钟耗气量。',
+      id: 'cylinder', icon: '缸', name: '气缸理论出力与耗气量', desc: '按缸径、杆径、气源压力、效率与行程，估算推出 / 拉回出力以及每次、每分钟耗气量。',
       note: '推出力 F = P × π/4 × D² × η，拉回力按环形面积 π/4 × (D²−d²) 计算；耗气量按自由空气量估算：V = (A推 + A拉) × 行程 × (P + 0.1013)/0.1013。未计余隙容积、接管与阀内泄漏；选型还需按负载率 50–70%、速度、缓冲与缸体强度校核。',
       fields: [
         { key: 'd', label: '缸径 D', unit: 'mm', value: 40, step: 1, min: 1 },
@@ -855,7 +856,7 @@
       },
     },
     {
-      id: 'modbus-crc', icon: '🔗', name: 'Modbus RTU CRC16 校验', desc: '输入一串十六进制报文，计算 Modbus RTU 的 CRC16 校验码与带校验的完整帧。',
+      id: 'modbus-crc', icon: 'CRC', name: 'Modbus RTU CRC16 校验', desc: '输入一串十六进制报文，计算 Modbus RTU 的 CRC16 校验码与带校验的完整帧。',
       note: 'Modbus RTU 使用 CRC-16/IBM：初始值 0xFFFF、多项式 0xA001（0x8005 反转），结果低字节先发、高字节后发。输入可带空格、逗号或 0x 前缀；本工具只计算校验码，不生成请求或响应功能码。',
       fields: [
         { key: 'hex', label: '报文（十六进制，不含 CRC）', type: 'text', value: '01 03 00 00 00 0A', placeholder: '例如：01 03 00 00 00 0A' },
@@ -886,7 +887,7 @@
       },
     },
     {
-      id: 'pt100', icon: '🌡️', name: 'PT100 温度 / 电阻换算', desc: '按 IEC 60751 公式在 PT100 温度与电阻之间互算，方便核对模块采样与现场测温。',
+      id: 'pt100', icon: 'RTD', name: 'PT100 温度 / 电阻换算', desc: '按 IEC 60751 公式在 PT100 温度与电阻之间互算，方便核对模块采样与现场测温。',
       note: 'IEC 60751：R0 = 100 Ω，A = 3.9083×10⁻³、B = −5.775×10⁻⁷、C = −4.183×10⁻¹²；t ≥ 0 用 R = R0(1 + At + Bt²)，t < 0 加 C(t−100)t³。常见核对点：0℃ = 100 Ω，100℃ = 138.51 Ω。实际接线需扣除引线电阻（两线制误差更大，优先三线制 / 四线制）。',
       fields: [
         { key: 'mode', label: '换算方向', type: 'select', value: 't2r', options: [{ value: 't2r', label: '温度 ℃ → 电阻 Ω' }, { value: 'r2t', label: '电阻 Ω → 温度 ℃' }] },
@@ -927,7 +928,7 @@
       },
     },
     {
-      id: 'encoder', icon: '⚙️', name: '伺服电子齿轮比 / 指令脉冲', desc: '按编码器分辨率、每转指令脉冲与减速比，计算电子齿轮比、负载轴每转脉冲与指令单位。',
+      id: 'encoder', icon: 'ENC', name: '伺服电子齿轮比 / 指令脉冲', desc: '按编码器分辨率、每转指令脉冲与减速比，计算电子齿轮比、负载轴每转脉冲与指令单位。',
       note: '电子齿轮比 = 编码器分辨率 ÷ 每转指令脉冲数；不同品牌（如安川、三菱、汇川）分子 / 分母的写法可能相反，设置前以驱动器手册为准。减速比按「电机转 n 圈 = 负载转 1 圈」填写；指令单位 = 360° ÷ 负载每转指令脉冲数。',
       fields: [
         { key: 'enc', label: '编码器分辨率', unit: 'pulse/r', value: 131072, step: 1, min: 1 },
@@ -948,7 +949,7 @@
       },
     },
     {
-      id: 'heater', icon: '🔥', name: '电加热功率估算', desc: '按介质质量、比热容、温升、加热时间与效率，估算所需加热功率、建议配置功率与工作电流。',
+      id: 'heater', icon: 'kW', name: '电加热功率估算', desc: '按介质质量、比热容、温升、加热时间与效率，估算所需加热功率、建议配置功率与工作电流。',
       note: 'P = m×c×ΔT / (t×60×η)；c 为比热容（水约 4.186、油约 2.0、空气约 1.005 kJ/(kg·℃)），功率单位 kW；电流按电阻性负载估算（三相 I = P×1000/(√3×U)，单相 I = P×1000/U）。未计容器散热、温度变化与安全裕量，工程选型请按散热、防爆与厂家样本复核。',
       fields: [
         { key: 'm', label: '介质质量', unit: 'kg', value: 100, step: 1, min: 0 },
@@ -1379,6 +1380,170 @@
   if ($('#deskClose')) $('#deskClose').addEventListener('click', closeDeskModal);
   if ($('#deskModal')) $('#deskModal').addEventListener('click', function (e) { if (e.target === $('#deskModal')) closeDeskModal(); });
 
+  // ---------- 我的学习档案（把本机各模块进度汇总到一处；为后续视频课程预留） ----------
+  const ARCHIVE_TRAINING = [
+    { id: 'tech', name: '非标设备电气技术培训', pages: 54 },
+    { id: 'parts', name: '标准配件精讲', pages: 109 },
+    { id: 'scanner', name: '自动扫码枪教程', pages: 29 },
+    { id: 'elec', name: '电气技术培训', pages: 62 },
+    { id: 'cases', name: '28 款调试案例', pages: 894 }
+  ];
+  function readLS(key, fb) {
+    try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fb : v; } catch (e) { return fb; }
+  }
+  function lsCount(key) {
+    const v = readLS(key, []);
+    return Array.isArray(v) ? v.filter(function (x) { return x !== null && x !== undefined && x !== '' && x !== false; }).length : 0;
+  }
+  function pctOf(n, total) { if (!(total > 0) || !(n > 0)) return 0; return Math.max(1, Math.min(100, Math.round(n / total * 100))); }
+  function archiveItems() {
+    const out = [];
+    /* 培训课件 */
+    const seen = readLS('zhu-training-seen', {});
+    const pos = readLS('zhu-training-pos', {});
+    let seenTotal = 0, seenCourses = 0;
+    ARCHIVE_TRAINING.forEach(function (c) {
+      const m = seen && seen[c.id];
+      let n = 0;
+      if (m && typeof m === 'object') Object.keys(m).forEach(function (k) { const v = parseInt(k, 10); if (v >= 1 && v <= c.pages && m[k]) n++; });
+      seenTotal += n;
+      if (n > 0) seenCourses++;
+    });
+    const last = ARCHIVE_TRAINING.filter(function (c) { return c.id === pos._last; })[0] || null;
+    let lastPage = last ? parseInt(pos[last.id], 10) || 1 : 1;
+    if (last && lastPage > last.pages) lastPage = last.pages;
+    out.push({
+      kicker: '培训课件 · 5 门 1,148 页',
+      title: last ? last.name + ' · 第 ' + lastPage + ' 页' : '还没开始看课件',
+      pct: pctOf(seenTotal, 1148), href: last ? 'training.html#' + last.id + '-' + lastPage : 'training.html',
+      meta: seenTotal ? '已看 ' + seenCourses + ' 门 · ' + seenTotal + ' 页' : '共 5 门课，可逐页看', action: seenTotal ? '继续看 →' : '去翻课件 →'
+    });
+    /* 学习路线（与 learn.html 共用 zhu-learn-progress） */
+    const doneMap = readLS(LEARN_STORE, {});
+    const stepTotal = ROUTES.reduce(function (a, r) { return a + r.steps.length; }, 0);
+    let learnDone = 0;
+    ROUTES.forEach(function (r) { r.steps.forEach(function (id) { if (doneMap && doneMap[id]) learnDone++; }); });
+    out.push({
+      kicker: '学习路线 · 3 条', title: learnDone ? '已完成 ' + learnDone + ' / ' + stepTotal + ' 步' : '三条路线还没开始',
+      pct: pctOf(learnDone, stepTotal), href: 'learn.html', meta: learnDone ? '按顺序继续走' : '电工 / PLC / 数控排故', action: learnDone ? '继续学 →' : '去看路线 →'
+    });
+    /* 面试题库 / 电气名词 */
+    const qi = lsCount('zhu-plc-known');
+    out.push({ kicker: 'PLC 面试题库 · 300 题', title: qi ? '已掌握 ' + qi + ' 题' : '还没标记已掌握', pct: pctOf(qi, 300), href: 'plc-interview.html', meta: '共 300 题，含答案与解析', action: qi ? '继续刷题 →' : '去刷题 →' });
+    const et = lsCount('zhu-et-known');
+    out.push({ kicker: '电气名词 · 105 条', title: et ? '已掌握 ' + et + ' 条' : '还没标记已掌握', pct: pctOf(et, 105), href: 'electrical-terms.html', meta: '六类常用电气名词', action: et ? '继续看 →' : '去查名词 →' });
+    /* 双语阅读 / 六关路线 / 架线调试 */
+    const rd = lsCount('zhu-reading-done');
+    out.push({ kicker: '英语双语阅读 · 60 篇', title: rd ? '已读完 ' + rd + ' 篇' : '还没读课文', pct: pctOf(rd, 60), href: 'english-reading.html', meta: '逐句对照，可点句朗读', action: rd ? '接着读 →' : '去读一篇 →' });
+    const cr = lsCount('zhu-course-done');
+    out.push({ kicker: '六关学习路线 · 146 小节', title: cr ? '已完成 ' + cr + ' 小节' : '还没开始', pct: pctOf(cr, 146), href: 'course-route.html', meta: '6 关 · 34 课时', action: cr ? '继续学 →' : '看路线 →' });
+    const cm = lsCount('zhu-cm-done');
+    out.push({ kicker: '设备架线调试 · 11 步', title: cm ? '已完成 ' + cm + ' / 11 步' : '还没开始', pct: pctOf(cm, 11), href: 'commissioning.html', meta: '现场调试可逐项打勾', action: cm ? '继续看 →' : '看流程 →' });
+    /* 视频课程（筹备中）：先记录意向登记，上线后接课程进度 */
+    const intent = lsCount('zhu-course-intent');
+    out.push({ kicker: '视频课程 · 筹备中', title: intent ? '已登记 ' + intent + ' 门课的开课提醒' : '6 门课正在筹备', pct: pctOf(intent, 6), href: 'courses.html', meta: intent ? '开课后进度记在这里' : '先看课程计划与大纲', action: '看课程计划 →' });
+    /* 工具收藏 */
+    const tf = lsCount('zhu-tool-favs');
+    out.push({ kicker: '电气工具箱 · 17 个', title: tf ? '收藏了 ' + tf + ' 个常用工具' : '还没收藏工具', pct: pctOf(tf, 17), href: 'index.html#tools', meta: '收藏的工具会排在前面', action: tf ? '去工具箱 →' : '去挑工具 →' });
+    return out;
+  }
+  function renderArchive() {
+    const grid = $('#archiveGrid');
+    if (!grid) return;
+    grid.innerHTML = archiveItems().map(function (it) {
+      return '<a class="ar-item" href="' + it.href + '">' +
+        '<span class="ar-kicker">' + esc(it.kicker) + '</span>' +
+        '<b>' + esc(it.title) + '</b>' +
+        '<span class="ar-bar" aria-hidden="true"><i style="width:' + it.pct + '%"></i></span>' +
+        '<span class="ar-meta"><span>' + esc(it.meta) + '</span><em>' + esc(it.action) + '</em></span>' +
+        '</a>';
+    }).join('');
+  }
+  function openArchive() {
+    const modal = $('#archiveModal');
+    if (!modal) return;
+    renderArchive();
+    rememberFocus();
+    modal.hidden = false;
+    document.body.classList.add('no-scroll');
+    const c = $('#archiveClose');
+    if (c) { try { c.focus(); } catch (e) {} }
+  }
+  function closeArchive() {
+    const modal = $('#archiveModal');
+    if (!modal) return;
+    modal.hidden = true;
+    if (!anyModalOpen()) {
+      document.body.classList.remove('no-scroll');
+      restoreFocus();
+    }
+  }
+  const PROGRESS_KEYS = ['zhu-learn-progress', 'zhu-training-seen', 'zhu-training-pos', 'zhu-plc-known', 'zhu-et-known', 'zhu-reading-done', 'zhu-course-done', 'zhu-cm-done', 'zhu-course-intent', 'zhu-tool-favs', 'zhu-favs', 'zhu-tool-recent', 'zhu-skills-installed'];
+  function exportArchive() {
+    const data = {};
+    PROGRESS_KEYS.forEach(function (k) {
+      const v = readLS(k, null);
+      if (v !== null && typeof v === 'object') data[k] = v;
+    });
+    const payload = { app: 'zhutongxue-gongkong-note', version: 1, exportedAt: new Date().toISOString(), data: data };
+    try {
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      const stamp = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+      a.href = url;
+      a.download = '工控笔记-学习进度-' + stamp + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      toast('已导出进度备份，换设备时导入即可');
+    } catch (e) {
+      toast('当前浏览器不支持导出，请换用 Chrome / Edge 再试');
+    }
+  }
+  function importArchiveFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const obj = JSON.parse(String(reader.result || ''));
+        if (!obj || obj.app !== 'zhutongxue-gongkong-note' || !obj.data || typeof obj.data !== 'object') throw new Error('bad');
+        let n = 0;
+        PROGRESS_KEYS.forEach(function (k) {
+          if (!Object.prototype.hasOwnProperty.call(obj.data, k)) return;
+          const v = obj.data[k];
+          if (v === null || typeof v !== 'object') return;
+          localStorage.setItem(k, JSON.stringify(v));
+          n++;
+        });
+        if (!n) throw new Error('empty');
+        renderArchive();
+        renderRoutes();
+        toast('已导入进度备份（' + n + ' 项）');
+      } catch (e) {
+        toast('备份文件格式不对，没有导入');
+      }
+    };
+    reader.onerror = function () { toast('读取备份文件失败，请再试一次'); };
+    reader.readAsText(file);
+  }
+  if ($('#archiveBtn')) $('#archiveBtn').addEventListener('click', openArchive);
+  if ($('#archiveClose')) $('#archiveClose').addEventListener('click', closeArchive);
+  if ($('#archiveExport')) $('#archiveExport').addEventListener('click', exportArchive);
+  if ($('#archiveImport') && $('#archiveImportFile')) {
+    $('#archiveImport').addEventListener('click', function () { $('#archiveImportFile').click(); });
+    $('#archiveImportFile').addEventListener('change', function () {
+      const f = this.files && this.files[0];
+      importArchiveFile(f);
+      this.value = '';
+    });
+  }
+  if ($('#archiveModal')) $('#archiveModal').addEventListener('click', function (e) { if (e.target === $('#archiveModal')) closeArchive(); });
+  window.addEventListener('pageshow', function () { if ($('#archiveModal') && !$('#archiveModal').hidden) renderArchive(); });
+  window.addEventListener('storage', function () { if ($('#archiveModal') && !$('#archiveModal').hidden) renderArchive(); });
+
   // ---------- 二维码大图弹窗 ----------
   function openQrModal(src, name, copy) {
     if (!src) return;
@@ -1417,6 +1582,7 @@
     if (!$('#qrModal').hidden) { closeQrModal(); return; }
     if (!$('#toolModal').hidden) { closeTool(); return; }
     if (!$('#deskModal').hidden) { closeDeskModal(); return; }
+    if ($('#archiveModal') && !$('#archiveModal').hidden) { closeArchive(); return; }
     if ($('#mottoModal') && !$('#mottoModal').hidden && closeMottoModal) closeMottoModal();
   });
 
@@ -1532,7 +1698,7 @@
       const book = names[q.b] || '';
       host.innerHTML =
         '<div class="dq-main">' +
-        '<div class="dq-head"><span class="dq-tag">今日一摘</span><span class="dq-en">DAILY QUOTE</span></div>' +
+        '<div class="dq-head"><span class="dq-tag">今日一摘</span><span class="dq-en">每天一句</span></div>' +
         '<blockquote class="dq-text">' + esc(q.t) + '</blockquote>' +
         '<div class="dq-src">— 《' + esc(book) + '》</div>' +
         '</div>' +
@@ -1602,6 +1768,10 @@
     { type: 'link', href: 'course-route.html', icon: '关', title: '六关学习路线 · 电气自动化入门', sub: '6 关、34 课时、146 小节：只提取课程里的学习路线，每课带教学目标与一句话总结', kind: '页面', hay: '六关 课程 大纲 路线 学习路线 入门 电气自动化 关卡 课时 教学目标 总结 course route'.toLowerCase() },
     { type: 'link', href: 'commissioning.html', icon: '⚙', title: '设备架线调试流程', sub: '11 步：定点定位 / 通电通气 / IO 与轴点位 / 仪表 / 视觉 / 数据 / 通讯 / 跑料 / 联机 / CT / 外观', kind: '页面', hay: '架线 架设 调试 流程 定点定位 脚杯 水平 通电 通气 通气压 io 点位 轴 示教 回原 千分表 视觉 数据收集 通讯 跑料 联机 ct 优化 外观 标签 走线 非标'.toLowerCase() },
   ].map(function (it) { return Object.assign({}, it, { hay: ((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.hay || '')).toLowerCase() }); });
+
+  const PALETTE_ACTIONS = [
+    { type: 'action', id: 'archive', icon: '▤', title: '我的学习档案', sub: '汇总这台设备上的学习进度：课件、路线、题库、阅读与课程登记', kind: '功能', hay: '学习档案 我的学习 进度 记录 继续学习 课程 档案'.toLowerCase() }
+  ];
 
   const PALETTE_TOOLS = TOOLS.map(function (t) {
     return { type: 'tool', toolId: t.id, icon: t.icon, title: t.name, sub: t.desc, kind: '工具', hay: ((t.name || '') + ' ' + (t.desc || '') + ' ' + (t.note || '')).toLowerCase() };
@@ -1714,12 +1884,14 @@
       pushGroup('热门搜索', HOT_TERMS.map(function (t) {
         return { type: 'query', icon: '⌕', title: t, sub: '查看相关内容', kind: '热词', q: t };
       }));
+      pushGroup('常用功能', PALETTE_ACTIONS);
       pushGroup('快速跳转', PALETTE_PAGES.filter(function (it) { return it.type === 'section'; }));
       pushGroup('专栏与页面', PALETTE_PAGES.filter(function (it) { return it.type === 'link'; }));
       pushGroup('常用工具', PALETTE_TOOLS.slice(0, 6));
     } else {
       pushGroup('板块与页面', paletteFilter(PALETTE_PAGES, terms).slice(0, 5));
       pushGroup('电气工具', paletteFilter(PALETTE_TOOLS, terms).slice(0, 6));
+      pushGroup('常用功能', paletteFilter(PALETTE_ACTIONS, terms).slice(0, 2));
       const works = paletteFilter(PALETTE_WORKS, terms).slice(0, 12);
       pushGroup('视频与图文' + (works.length ? ' · 前 ' + works.length + ' 条' : ''), works);
       pushGroup('更多结果', [{
@@ -1736,7 +1908,7 @@
 
   function openPalette() {
     if (!cmdk || !cmdk.hidden) return;
-    if (!$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden) return;
+    if (!$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || ($('#archiveModal') && !$('#archiveModal').hidden)) return;
     const active = document.activeElement;
     cmdkReturnFocus = active && active !== document.body ? active : ($('#heroSearch') || $('#headerSearch'));
     cmdk.hidden = false;
@@ -1774,6 +1946,7 @@
     }
     pushHist(cmdkInput.value);
     closePalette();
+    if (it.type === 'action') { if (it.id === 'archive') openArchive(); return; }
     if (it.type === 'tool') { openTool(it.toolId); return; }
     if (it.type === 'section') {
       const el = document.getElementById(it.id);

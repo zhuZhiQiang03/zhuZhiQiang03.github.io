@@ -37,7 +37,7 @@
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';
       root.dataset.theme = next;
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', next === 'dark' ? '#07111f' : '#f3f6fa');
+      if (m) m.setAttribute('content', next === 'dark' ? '#12110f' : '#f4efe5');
       syncThemeBtn();
       try { localStorage.setItem('zhu-theme', next); } catch (e) {}
     });
