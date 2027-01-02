@@ -37,7 +37,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20270102c">
+<link rel="stylesheet" href="styles.css?v=20270102e">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -213,7 +213,12 @@
   <section id="tools" class="section">
     <div class="section-head">
       <div><span class="sec-no">04 / TOOLKIT</span><h2>电气工具库</h2></div>
-      <p>现场常用的快速估算工具：电机电流、线径载流、线路压降、无功补偿、4–20mA、脉冲当量……</p>
+      <p>17 个现场常用计算与速查工具：电机选型、线径载流、线路压降、无功补偿、4–20mA、脉冲当量、气缸出力、Modbus CRC、PT100、电加热……支持收藏、最近使用与关键词搜索。</p>
+    </div>
+    <div class="tool-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="toolSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜工具：气缸、CRC、PT100、选型、压降、4–20mA…" aria-label="搜索工具">
+      <button class="tool-search-clear" id="toolSearchClear" type="button" aria-label="清空工具搜索" hidden>×</button>
     </div>
     <div class="tool-bar" id="toolBar" role="group" aria-label="工具筛选"></div>
     <div class="tool-grid" id="toolGrid"></div>
@@ -225,78 +230,78 @@
       <div><span class="sec-no">05 / COLUMNS</span><h2>专题专栏</h2></div>
       <p>工控自动化 Skill 列表、六关学习路线、英语词汇与双语阅读、数控维修调试工具、架线调试手册、视频课程、PLC 面试题库与电气名词速查，独立成页、随查随用。</p>
     </div>
-    <div class="column-grid">
-      <a class="english-banner" id="english" href="english.html?v=20270102c">
+    <div class="col-grid">
+      <a class="english-banner" data-no="01" id="english" href="english.html?v=20270102e">
         <div class="english-banner-main">
           <span class="english-banner-mark">EN</span>
           <div><b>工控电气英语词汇库</b><p>PLC / HMI、传感器、电机、通信、机器人等 14 个分类，共 <strong>1,238</strong> 个词条；点词条发音 / 复制，支持导出 Word / CSV。</p></div>
         </div>
         <span class="english-banner-go">进入英语专栏 →</span>
       </a>
-      <a class="english-banner er-banner" id="english-reading" href="english-reading.html">
+      <a class="english-banner er-banner" data-no="02" id="english-reading" href="english-reading.html">
         <div class="english-banner-main">
           <span class="english-banner-mark er-mark">阅读</span>
           <div><b>英语双语阅读 · 60 篇课文</b><p>60 篇课文、607 句英汉逐句对照：点英文句子听发音、遮住中文自测、全文搜句子、记录学习进度。</p></div>
         </div>
         <span class="english-banner-go">开始精读 →</span>
       </a>
-      <a class="english-banner" id="cnc" href="cnc.html">
+      <a class="english-banner" data-no="03" id="cnc" href="cnc.html">
         <div class="english-banner-main">
           <span class="english-banner-mark cnc-mark">CNC</span>
           <div><b>数控维修调试小工具</b><p>840D / 828D / ONE 常用换算、信号与资料入口；后续持续加入文章、软件和手册。</p></div>
         </div>
         <span class="english-banner-go">进入数控专栏 →</span>
       </a>
-    </div>
-    <a class="english-banner course-banner" id="courses" href="courses.html">
+    <a class="english-banner course-banner" data-no="04" id="courses" href="courses.html">
       <div class="english-banner-main">
         <span class="english-banner-mark course-mark">视频</span>
         <div><b>视频课程 <span class="course-badge">筹备中</span></b><p>把零散的视频整理成系统课程：PLC 入门、数控维修、现场排故。首门课程制作中，可先查看课程计划、章节大纲与开课通知，上线后第一时间在这里更新。</p></div>
       </div>
       <span class="english-banner-go">查看课程计划 →</span>
     </a>
-    <a class="english-banner qi-banner" id="interview" href="plc-interview.html">
+    <a class="english-banner qi-banner" data-no="05" id="interview" href="plc-interview.html">
       <div class="english-banner-main">
         <span class="english-banner-mark qi-mark">题库</span>
         <div><b>PLC 面试题库 · 300 题</b><p>电气元件 119、编程 61、现场排查 17，另有 100+ 道带答案的编程进阶题，含梯形图配图；支持搜索、折叠答案、标记已掌握。</p></div>
       </div>
       <span class="english-banner-go">去刷题 →</span>
     </a>
-    <a class="english-banner et-banner" id="electrical-terms" href="electrical-terms.html">
+    <a class="english-banner et-banner" data-no="06" id="electrical-terms" href="electrical-terms.html">
       <div class="english-banner-main">
         <span class="english-banner-mark et-mark">名词</span>
         <div><b>电气名词解释 · 105 条</b><p>电工基础、电力系统、电机与变压器、开关电器、接地安全、继电保护六类，共 105 条；支持搜索、标记已掌握、随机抽一条。</p></div>
       </div>
       <span class="english-banner-go">查名词 →</span>
     </a>
-    <a class="english-banner rmap-banner" id="roadmap" href="plc-roadmap.html">
+    <a class="english-banner rmap-banner" data-no="07" id="roadmap" href="plc-roadmap.html">
       <div class="english-banner-main">
         <span class="english-banner-mark rmap-mark">导图</span>
         <div><b>PLC 学习路线概览图</b><p>6 个阶段、7 个学习模块、956 个知识节点：可展开、可搜索、可缩放的思维导图，含选型公式、Modbus 报文、BOM 与项目开发流程。</p></div>
       </div>
       <span class="english-banner-go">看导图 →</span>
     </a>
-    <a class="english-banner cm-banner" id="commissioning" href="commissioning.html">
+    <a class="english-banner cm-banner" data-no="08" id="commissioning" href="commissioning.html">
       <div class="english-banner-main">
         <span class="english-banner-mark cm-mark">调试</span>
         <div><b>设备架线调试流程 · 11 步</b><p>从定点定位、通电通气到 IO / 轴点位、视觉、数据收集、通讯、跑料与 CT 优化：33 页资料整理成可勾选进度的现场手册，含 34 张现场配图与 20 种仪器仪表清单。</p></div>
       </div>
       <span class="english-banner-go">看流程 →</span>
     </a>
-    <a class="english-banner cr-banner" id="course-route" href="course-route.html">
+    <a class="english-banner cr-banner" data-no="09" id="course-route" href="course-route.html">
       <div class="english-banner-main">
         <span class="english-banner-mark cr-mark">六关</span>
         <div><b>电气自动化入门 · 六关学习路线</b><p>6 关、34 个课时、146 个小节：电路基础与安全规范 → 电气基础搭建 → PLC 入门 → 核心进阶 → 系统集成 → 项目案例库；只留路线，每课带教学目标与一句话总结。</p></div>
       </div>
       <span class="english-banner-go">看路线 →</span>
     </a>
-    <a class="english-banner sk-banner" id="skills" href="skills.html">
+    <a class="english-banner sk-banner" data-no="10" id="skills" href="skills.html">
       <div class="english-banner-main">
         <span class="english-banner-mark sk-mark">Skill</span>
         <div><b>工控自动化 Skill 列表 · 17 条</b><p>EPLAN、TIA Portal、威纶通、昆仑通态、三菱 GX Works、AutoCAD 电气图纸等 17 条工具与技能逐条核对 GitHub 真实状态：输入输出、提示词模板、本机落位与安装自检命令，支持按环节 / 状态筛选与搜索。</p></div>
       </div>
       <span class="english-banner-go">看 Skill 列表 →</span>
     </a>
+    </div>
   </section>
 
   <section id="garden" class="section">
@@ -442,6 +447,25 @@
   </div>
 </div>
 
+<div class="motto-layer" id="mottoModal" hidden>
+  <div class="motto-backdrop" data-motto-close></div>
+  <div class="motto-panel" role="dialog" aria-modal="true" aria-labelledby="mottoTitle">
+    <button class="motto-close" id="mottoClose" type="button" aria-label="关闭今日名言">×</button>
+    <div class="motto-head">
+      <span class="motto-badge" id="mottoTitle">今日名言</span>
+      <span class="motto-date" id="mottoDate"></span>
+    </div>
+    <blockquote class="motto-text" id="mottoText"></blockquote>
+    <p class="motto-src" id="mottoSrc"></p>
+    <div class="motto-actions">
+      <button class="btn primary" id="mottoCloseBtn" type="button">收下，开始浏览</button>
+      <button class="btn" id="mottoNext" type="button">换一句</button>
+      <button class="btn" id="mottoCopy" type="button">复制</button>
+    </div>
+    <p class="motto-foot">每天首次打开主页自动出现一则；关闭后当天不再弹出，也可在「今日一摘」处再次打开。</p>
+  </div>
+</div>
+
 <div class="modal" id="deskModal" hidden>
   <div class="modal-panel desk-panel" role="dialog" aria-modal="true" aria-labelledby="deskTitle">
     <button class="modal-close" id="deskClose" type="button" aria-label="关闭入口列表">×</button>
@@ -460,7 +484,7 @@
         <b>视频课程 · 筹备中</b>
         <span>PLC 入门 / 数控维修 / 现场排故系统课，先看课程计划与开课通知</span>
       </a>
-      <a class="desk-link" href="english.html?v=20270102c">
+      <a class="desk-link" href="english.html?v=20270102e">
         <b>英语专栏</b>
         <span>1,238 个工控电气词条；发音、复制、Word / CSV 序号中英对照导出</span>
       </a>
@@ -558,9 +582,9 @@
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20270102c"></script>
-<script src="quotes.js?v=20270102c"></script>
-<script src="app.js?v=20270102c"></script>
-<script src="site.js?v=20270102c"></script>
+<script src="data.js?v=20270102e"></script>
+<script src="quotes.js?v=20270102e"></script>
+<script src="app.js?v=20270102e"></script>
+<script src="site.js?v=20270102e"></script>
 </body>
 </html>

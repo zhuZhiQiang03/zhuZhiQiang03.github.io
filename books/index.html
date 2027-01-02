@@ -874,8 +874,8 @@ html[data-theme="dark"] .book-row .row-read:hover{border-color:#4a3f33}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
 
-<script src="covers.js?v=20270102c"></script>
-<script src="content.js?v=20270102c"></script>
+<script src="covers.js?v=20270102e"></script>
+<script src="content.js?v=20270102e"></script>
 <script>
 /* ================= 基础层：数据、存储、路由、搜索 ================= */
 const KB = window.__KB__ || { cats: [], themes: [], books: [], notext: [], en: [], passages: [], quotes: [] };
@@ -913,7 +913,7 @@ function ensurePassages(cb) {
   if (!_passPromise) {
     _passPromise = new Promise(function (res, rej) {
       const sc = document.createElement('script');
-      sc.src = 'passages.js?v=20270102c';
+      sc.src = 'passages.js?v=20270102e';
       sc.async = true;
       sc.onload = function () { try { buildPassageIndex(); res(true); } catch (e) { rej(e); } };
       sc.onerror = function () { rej(new Error('net')); };
@@ -2962,6 +2962,6 @@ function onReadScroll() {
   sync();
 })();
 </script>
-<script src="../site.js?v=20270102c"></script>
+<script src="../site.js?v=20270102e"></script>
 </body>
 </html>

@@ -520,13 +520,16 @@
     }
     modalReturnFocus = null;
   }
+  let openMottoModal = null;
+  let closeMottoModal = null;
   function anyModalOpen() {
-    return !$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || (!!$('#cmdk') && !$('#cmdk').hidden);
+    return !$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || (!!$('#mottoModal') && !$('#mottoModal').hidden) || (!!$('#cmdk') && !$('#cmdk').hidden);
   }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return;
     let container = null;
     if (!$('#qrModal').hidden) container = $('#qrModal').querySelector('.modal-panel');
+    else if ($('#mottoModal') && !$('#mottoModal').hidden) container = $('#mottoModal').querySelector('.motto-panel');
     else if (!$('#toolModal').hidden) container = $('#toolModal').querySelector('.modal-panel');
     else if (!$('#deskModal').hidden) container = $('#deskModal').querySelector('.modal-panel');
     else if ($('#cmdk') && !$('#cmdk').hidden) container = $('#cmdk').querySelector('.cmdk-panel');
@@ -775,6 +778,198 @@
         ] };
       },
     },
+    {
+      id: 'breaker', icon: '🧰', name: '电机配电选型速查', desc: '按电机功率、电压与启动方式，估算额定电流并给出断路器、接触器、热继电器与铜芯线建议。',
+      note: '按 Ie = P×1000/(√3×U×cosφ×η) 估算额定电流；断路器按 1.25×Ie 向上取标准档并建议 D 型或电机保护型，接触器按 AC-3 使用类别，星三角主/角接触器按约 0.58×Ie、星接触器按约 0.34×Ie，热继电器按整定电流。导线按 1.25×Ie 从常用铜芯载流量表粗选，实际必须按厂家样本、启动方式、环境温度、敷设方式与短路保护校验。',
+      fields: [
+        { key: 'p', label: '电机额定功率 P', unit: 'kW', value: 7.5, step: 0.1, min: 0 },
+        { key: 'u', label: '额定电压 U', unit: 'V', value: 380, step: 10, min: 0 },
+        { key: 'cos', label: '功率因数 cosφ', unit: '', value: 0.85, step: 0.01, min: 0, max: 1 },
+        { key: 'eff', label: '效率 η', unit: '%', value: 90, step: 1, min: 0, max: 100 },
+        { key: 'start', label: '启动方式', type: 'select', value: 'direct', options: [{ value: 'direct', label: '直接启动' }, { value: 'star-delta', label: '星三角启动' }, { value: 'vfd', label: '变频器启动' }] },
+      ],
+      calc: function (v) {
+        if (!(v.p > 0 && v.u > 0 && v.cos > 0 && v.cos <= 1 && v.eff > 0 && v.eff <= 100)) return null;
+        var STD = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 630];
+        function pick(x) { for (var i = 0; i < STD.length; i++) if (STD[i] >= x) return STD[i]; return Math.ceil(x); }
+        var Ie = v.p * 1000 / (Math.sqrt(3) * v.u * v.cos * (v.eff / 100));
+        var brk, cont, relay, startI, designI, warn = '';
+        if (v.start === 'star-delta') {
+          brk = pick(1.25 * Ie);
+          cont = '主 / 角接触器 ≥ ' + (0.58 * Ie).toFixed(1) + ' A，星接触器 ≥ ' + (0.34 * Ie).toFixed(1) + ' A';
+          relay = '约 ' + (0.58 * Ie).toFixed(1) + ' A（接在角内；接在线路时按 ' + Ie.toFixed(1) + ' A）';
+          startI = '约 ' + (2.3 * Ie).toFixed(1) + ' A（星三角降压启动）';
+          designI = Ie;
+        } else if (v.start === 'vfd') {
+          brk = pick(1.25 * Ie);
+          cont = '输入侧接触器 ≥ ' + Ie.toFixed(1) + ' A（按变频器输入电流校验）';
+          relay = '变频器内置电子过载保护，一般不再加热继电器';
+          startI = '约 ' + (1.1 * Ie).toFixed(1) + ' A（变频软启，按变频器额定电流核对）';
+          designI = 1.1 * Ie;
+        } else {
+          brk = pick(1.25 * Ie);
+          cont = '≥ ' + Ie.toFixed(1) + ' A（AC-3，按电机额定电流选）';
+          relay = '整定约 ' + Ie.toFixed(1) + ' A（范围 0.95–1.05×Ie）';
+          startI = '约 ' + (6.5 * Ie).toFixed(0) + ' A（直接启动按 6–7×Ie 估算）';
+          designI = 1.25 * Ie;
+          warn = '直接启动冲击电流大，需按电机保护型断路器 / D 型脱扣与接触器 AC-3 容量校验。';
+        }
+        var row = COPPER_OPEN.find(function (r) { return r[1] >= designI; });
+        var wire = row ? row[0] + ' mm²（参考明敷载流量 ' + row[1] + ' A）' : '超出 95 mm² 表范围，请按并联电缆或母线设计';
+        return { rows: [
+          { label: '电机额定电流 Ie', value: Ie.toFixed(1), unit: 'A' },
+          { label: '启动电流（估算）', value: startI, unit: '' },
+          { label: '断路器建议', value: '≥ ' + brk + ' A（D 型 / 电机保护型）', unit: '' },
+          { label: '接触器建议', value: cont, unit: '' },
+          { label: '热继电器', value: relay, unit: '' },
+          { label: '建议铜芯导线', value: wire, unit: '' },
+        ], warning: warn || undefined };
+      },
+    },
+    {
+      id: 'cylinder', icon: '💨', name: '气缸理论出力与耗气量', desc: '按缸径、杆径、气源压力、效率与行程，估算推出 / 拉回出力以及每次、每分钟耗气量。',
+      note: '推出力 F = P × π/4 × D² × η，拉回力按环形面积 π/4 × (D²−d²) 计算；耗气量按自由空气量估算：V = (A推 + A拉) × 行程 × (P + 0.1013)/0.1013。未计余隙容积、接管与阀内泄漏；选型还需按负载率 50–70%、速度、缓冲与缸体强度校核。',
+      fields: [
+        { key: 'd', label: '缸径 D', unit: 'mm', value: 40, step: 1, min: 1 },
+        { key: 'r', label: '活塞杆径 d', unit: 'mm', value: 16, step: 1, min: 0 },
+        { key: 'p', label: '气源压力', unit: 'MPa', value: 0.5, step: 0.05, min: 0 },
+        { key: 'eta', label: '效率 η', unit: '%', value: 85, step: 1, min: 10, max: 100 },
+        { key: 's', label: '行程', unit: 'mm', value: 100, step: 1, min: 1 },
+        { key: 'n', label: '动作频率', unit: '次/min', value: 10, step: 1, min: 0 },
+      ],
+      calc: function (v) {
+        if (!(v.d > 0 && v.r >= 0 && v.r < v.d && v.p > 0 && v.p <= 1.6 && v.eta > 0 && v.eta <= 100 && v.s > 0 && v.n >= 0)) return null;
+        var D = v.d / 1000, R = v.r / 1000, A1 = Math.PI / 4 * D * D, A2 = Math.PI / 4 * (D * D - R * R);
+        var P = v.p * 1e6, eta = v.eta / 100;
+        var fPush = P * A1 * eta, fPull = P * A2 * eta;
+        var freeAir = (A1 + A2) * (v.s / 1000) * ((P + 101325) / 101325) * 1000; // L/cycle
+        var out = { rows: [
+          { label: '推出理论出力', value: Math.round(fPush) + ' N（约 ' + (fPush / 9.81).toFixed(1) + ' kgf）', unit: '' },
+          { label: '拉回理论出力', value: Math.round(fPull) + ' N（约 ' + (fPull / 9.81).toFixed(1) + ' kgf）', unit: '' },
+          { label: '每次循环耗气量', value: freeAir.toFixed(2), unit: 'L/次' },
+          { label: '每分钟耗气量', value: (freeAir * v.n).toFixed(1), unit: 'L/min（自由空气）' },
+        ] };
+        if (v.p > 0.8) out.warning = '常规工厂气源多为 0.4–0.7 MPa；超过 0.8 MPa 请先确认管路、阀与气缸的耐压等级。';
+        return out;
+      },
+    },
+    {
+      id: 'modbus-crc', icon: '🔗', name: 'Modbus RTU CRC16 校验', desc: '输入一串十六进制报文，计算 Modbus RTU 的 CRC16 校验码与带校验的完整帧。',
+      note: 'Modbus RTU 使用 CRC-16/IBM：初始值 0xFFFF、多项式 0xA001（0x8005 反转），结果低字节先发、高字节后发。输入可带空格、逗号或 0x 前缀；本工具只计算校验码，不生成请求或响应功能码。',
+      fields: [
+        { key: 'hex', label: '报文（十六进制，不含 CRC）', type: 'text', value: '01 03 00 00 00 0A', placeholder: '例如：01 03 00 00 00 0A' },
+      ],
+      calc: function (v) {
+        var raw = String(v.hex || '').trim();
+        if (!raw) return { rows: [{ label: '状态', value: '请输入十六进制报文', unit: '' }], warning: '示例：01 03 00 00 00 0A（允许空格、逗号分隔）。' };
+        var clean = raw.replace(/0x/gi, '').replace(/[\s,;:_-]+/g, '');
+        if (!/^[0-9a-fA-F]+$/.test(clean) || clean.length % 2 !== 0 || clean.length === 0) {
+          return { rows: [{ label: '状态', value: '格式有误', unit: '' }], warning: '请输入有效的十六进制字节，每个字节两位，例如 01 03 00 00 00 0A。' };
+        }
+        var bytes = [];
+        for (var i = 0; i < clean.length; i += 2) bytes.push(parseInt(clean.slice(i, i + 2), 16));
+        var crc = 0xFFFF;
+        for (var b = 0; b < bytes.length; b++) {
+          crc ^= bytes[b];
+          for (var k = 0; k < 8; k++) crc = (crc & 1) ? ((crc >> 1) ^ 0xA001) : (crc >> 1);
+        }
+        var lo = crc & 0xFF, hi = (crc >> 8) & 0xFF;
+        function hx(n) { return ('0' + n.toString(16).toUpperCase()).slice(-2); }
+        var body = bytes.map(hx).join(' ');
+        return { rows: [
+          { label: 'CRC16 校验值', value: '0x' + hx(hi) + hx(lo), unit: '' },
+          { label: '校验字节（低 → 高）', value: hx(lo) + ' ' + hx(hi), unit: '' },
+          { label: '带校验完整帧', value: body + ' ' + hx(lo) + ' ' + hx(hi), unit: '' },
+          { label: '总字节数', value: String(bytes.length + 2), unit: '字节' },
+        ] };
+      },
+    },
+    {
+      id: 'pt100', icon: '🌡️', name: 'PT100 温度 / 电阻换算', desc: '按 IEC 60751 公式在 PT100 温度与电阻之间互算，方便核对模块采样与现场测温。',
+      note: 'IEC 60751：R0 = 100 Ω，A = 3.9083×10⁻³、B = −5.775×10⁻⁷、C = −4.183×10⁻¹²；t ≥ 0 用 R = R0(1 + At + Bt²)，t < 0 加 C(t−100)t³。常见核对点：0℃ = 100 Ω，100℃ = 138.51 Ω。实际接线需扣除引线电阻（两线制误差更大，优先三线制 / 四线制）。',
+      fields: [
+        { key: 'mode', label: '换算方向', type: 'select', value: 't2r', options: [{ value: 't2r', label: '温度 ℃ → 电阻 Ω' }, { value: 'r2t', label: '电阻 Ω → 温度 ℃' }] },
+        { key: 't', label: '温度（选温度→电阻时用）', unit: '℃', value: 100, step: 0.1, min: -200, max: 850 },
+        { key: 'r', label: '电阻（选电阻→温度时用）', unit: 'Ω', value: 138.51, step: 0.01, min: 18, max: 391 },
+      ],
+      calc: function (v) {
+        var R0 = 100, A = 3.9083e-3, B = -5.775e-7, C = -4.183e-12;
+        if (v.mode === 't2r') {
+          var t = v.t;
+          if (!(t >= -200 && t <= 850)) return null;
+          var R = R0 * (1 + A * t + B * t * t + (t < 0 ? C * (t - 100) * t * t * t : 0));
+          return { rows: [
+            { label: '对应电阻值', value: R.toFixed(2), unit: 'Ω' },
+            { label: '相对 0℃ 变化', value: (R - 100 >= 0 ? '+' : '') + (R - 100).toFixed(2), unit: 'Ω' },
+            { label: '平均灵敏度', value: (t !== 0 ? ((R - 100) / t).toFixed(3) : '0.385'), unit: 'Ω/℃' },
+          ] };
+        }
+        var Rv = v.r;
+        if (!(Rv >= 18.52 && Rv <= 390.48)) return null;
+        var tOut;
+        if (Rv >= 100) {
+          var disc = A * A - 4 * B * (1 - Rv / R0);
+          tOut = (-A + Math.sqrt(disc)) / (2 * B);
+        } else {
+          var x = Rv / R0;
+          tOut = (x - 1) / A;
+          for (var i = 0; i < 20; i++) {
+            var f = R0 * (1 + A * tOut + B * tOut * tOut + C * (tOut - 100) * tOut * tOut * tOut) - Rv;
+            var df = R0 * (A + 2 * B * tOut + C * (4 * tOut * tOut * tOut - 300 * tOut * tOut));
+            tOut -= f / df;
+          }
+        }
+        return { rows: [
+          { label: '对应温度', value: tOut.toFixed(2), unit: '℃' },
+          { label: '相对 0℃ 电阻变化', value: (Rv - 100 >= 0 ? '+' : '') + (Rv - 100).toFixed(2), unit: 'Ω' },
+        ] };
+      },
+    },
+    {
+      id: 'encoder', icon: '⚙️', name: '伺服电子齿轮比 / 指令脉冲', desc: '按编码器分辨率、每转指令脉冲与减速比，计算电子齿轮比、负载轴每转脉冲与指令单位。',
+      note: '电子齿轮比 = 编码器分辨率 ÷ 每转指令脉冲数；不同品牌（如安川、三菱、汇川）分子 / 分母的写法可能相反，设置前以驱动器手册为准。减速比按「电机转 n 圈 = 负载转 1 圈」填写；指令单位 = 360° ÷ 负载每转指令脉冲数。',
+      fields: [
+        { key: 'enc', label: '编码器分辨率', unit: 'pulse/r', value: 131072, step: 1, min: 1 },
+        { key: 'cmd', label: '每转指令脉冲', unit: 'pulse/r', value: 10000, step: 1, min: 1 },
+        { key: 'ratio', label: '减速比（电机 / 负载）', unit: ':1', value: 1, step: 0.1, min: 0.01 },
+      ],
+      calc: function (v) {
+        if (!(v.enc > 0 && v.cmd > 0 && v.ratio > 0)) return null;
+        function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+        var enc = Math.round(v.enc), cmd = Math.round(v.cmd), g = gcd(enc, cmd);
+        var loadPulse = v.cmd * v.ratio;
+        return { rows: [
+          { label: '电子齿轮比（编码器 : 指令）', value: (enc / g) + ' : ' + (cmd / g), unit: '' },
+          { label: '未约分比', value: enc + ' : ' + cmd, unit: '' },
+          { label: '负载轴每转指令脉冲', value: loadPulse.toFixed(0), unit: 'pulse/r' },
+          { label: '指令单位', value: (360 / loadPulse).toFixed(4), unit: '°/脉冲' },
+        ] };
+      },
+    },
+    {
+      id: 'heater', icon: '🔥', name: '电加热功率估算', desc: '按介质质量、比热容、温升、加热时间与效率，估算所需加热功率、建议配置功率与工作电流。',
+      note: 'P = m×c×ΔT / (t×60×η)；c 为比热容（水约 4.186、油约 2.0、空气约 1.005 kJ/(kg·℃)），功率单位 kW；电流按电阻性负载估算（三相 I = P×1000/(√3×U)，单相 I = P×1000/U）。未计容器散热、温度变化与安全裕量，工程选型请按散热、防爆与厂家样本复核。',
+      fields: [
+        { key: 'm', label: '介质质量', unit: 'kg', value: 100, step: 1, min: 0 },
+        { key: 'c', label: '比热容 c', unit: 'kJ/(kg·℃)', value: 4.186, step: 0.001, min: 0 },
+        { key: 'dt', label: '温升 ΔT', unit: '℃', value: 40, step: 1, min: 0 },
+        { key: 't', label: '加热时间', unit: 'min', value: 60, step: 1, min: 0 },
+        { key: 'eff', label: '热效率 η', unit: '%', value: 85, step: 1, min: 1, max: 100 },
+        { key: 'u', label: '电压', unit: 'V', value: 380, step: 10, min: 1 },
+        { key: 'phase', label: '供电方式', type: 'select', value: 'three', options: [{ value: 'three', label: '三相 380V' }, { value: 'single', label: '单相 220V' }] },
+      ],
+      calc: function (v) {
+        if (!(v.m > 0 && v.c > 0 && v.dt > 0 && v.t > 0 && v.eff > 0 && v.eff <= 100 && v.u > 0)) return null;
+        var p = v.m * v.c * v.dt / (v.t * 60 * (v.eff / 100));
+        var i = v.phase === 'three' ? p * 1000 / (Math.sqrt(3) * v.u) : p * 1000 / v.u;
+        return { rows: [
+          { label: '所需有效功率', value: p.toFixed(2), unit: 'kW' },
+          { label: '建议配置功率（×1.1）', value: (p * 1.1).toFixed(2), unit: 'kW' },
+          { label: '工作电流（估算）', value: i.toFixed(1), unit: 'A' },
+          { label: '加热元件总功率密度参考', value: (p * 1000 / Math.max(v.m, 1)).toFixed(1), unit: 'W/kg' },
+        ] };
+      },
+    },
   ];
 
   const TOOL_META = {
@@ -788,7 +983,13 @@
     'ohm': { caseText: '24 V 直流回路、电阻 48 Ω：电流 0.5 A、功率 12 W，可选 24 V / 1 A 以上电源并留余量。' },
     'transformer': { caseText: '315 kVA 变压器带 200 kW、cosφ 0.85 的负载：视在功率约 235 kVA，负载率约 75%，接近长期运行的合理上限，需评估扩容。' },
     'motor-torque': { caseText: '4 kW 电机、额定转速 1440 r/min：额定转矩约 26.5 N·m，可用于校核减速机与联轴器的选型。' },
-    'electricity': { caseText: '7.5 kW 设备每天运行 8 小时、电价 0.8 元/kWh：日耗电约 60 kWh，日电费约 48 元，可用于估算产线能耗成本。' }
+    'electricity': { caseText: '7.5 kW 设备每天运行 8 小时、电价 0.8 元/kWh：日耗电约 60 kWh，日电费约 48 元，可用于估算产线能耗成本。' },
+    'breaker': { hot: true, caseText: '7.5 kW、380 V、cosφ 0.85、效率 90% 的电机：额定电流约 15 A；直接启动时断路器按 1.25×Ie 选 20 A 左右（D 型 / 电机保护型），接触器 AC-3 ≥ 15 A，热继电器整定约 15 A，铜芯线从 2.5 mm² 起算并复核压降。' },
+    'cylinder': { hot: true, caseText: '缸径 40 mm、杆径 16 mm、气源 0.5 MPa、效率 85%：推出力约 534 N、拉回约 448 N；行程 100 mm、每分钟 10 次时耗气约 13.7 L/min（自由空气），可用来初选电磁阀与气管。' },
+    'modbus-crc': { hot: true, caseText: '读取保持寄存器报文 01 03 00 00 00 0A：CRC16 为 0xCDC5，低字节在前得到 C5 CD，完整帧 01 03 00 00 00 0A C5 CD；串口调试或写 PLC 通讯程序时可用来核对校验结果。' },
+    'pt100': { caseText: 'PT100 在 0℃ 为 100 Ω、100℃ 为 138.51 Ω；现场测得 138.5 Ω 时约为 100℃，可用来快速判断传感器、延伸线或模拟量模块采样是否正常。' },
+    'encoder': { caseText: '17 位编码器（131072 pulse/r）、上位机每转 10000 脉冲、减速比 1:1：电子齿轮比为 131072:10000 = 8192:625，1 个指令脉冲对应负载轴 0.036°。' },
+    'heater': { caseText: '100 kg 水从 20℃ 升到 60℃、60 分钟、效率 85%：所需有效功率约 5.5 kW，建议配置 6 kW 左右加热管，三相 380 V 电流约 8.3 A。' }
   };
   TOOLS.forEach(function (t) {
     const m = TOOL_META[t.id];
@@ -806,7 +1007,7 @@
   function saveToolList(key, list) { try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {} }
   let toolFavs = loadToolList(TOOL_FAV_KEY);
   let toolRecent = loadToolList(TOOL_RECENT_KEY);
-  const toolView = { mode: 'all' };
+  const toolView = { mode: 'all', q: '' };
 
   function renderToolBar() {
     const bar = $('#toolBar');
@@ -824,8 +1025,20 @@
     let list = TOOLS.slice();
     if (toolView.mode === 'fav') list = toolFavs.map(function (id) { return TOOLS.find(function (t) { return t.id === id; }); }).filter(Boolean);
     else if (toolView.mode === 'recent') list = toolRecent.map(function (id) { return TOOLS.find(function (t) { return t.id === id; }); }).filter(Boolean);
+    const q = String(toolView.q || '').trim().toLowerCase();
+    if (q) {
+      const terms = q.split(/\s+/).filter(Boolean);
+      list = list.filter(function (t) {
+        const hay = (t.name + ' ' + t.desc + ' ' + (t.kw || '') + ' ' + t.id).toLowerCase();
+        return terms.every(function (term) { return hay.indexOf(term) >= 0; });
+      });
+    }
     if (!list.length) {
-      grid.innerHTML = '<p class="tool-empty">' + (toolView.mode === 'fav' ? '还没有收藏工具。打开任意工具后点「收藏工具」，常用工具就会排在这里。' : '还没有最近使用记录，打开任意工具后会自动记在这里。') + '</p>';
+      let msg;
+      if (q) msg = '没有找到匹配「' + esc(toolView.q.trim()) + '」的工具，换个关键词，或切回「全部工具」。';
+      else if (toolView.mode === 'fav') msg = '还没有收藏工具。打开任意工具后点「收藏工具」，常用工具就会排在这里。';
+      else msg = '还没有最近使用记录，打开任意工具后会自动记在这里。';
+      grid.innerHTML = '<p class="tool-empty">' + msg + '</p>';
       return;
     }
     grid.innerHTML = list.map(function (t) {
@@ -843,6 +1056,24 @@
     toolView.mode = b.getAttribute('data-tool-mode');
     renderToolBar();
     renderToolGrid();
+  });
+  const toolSearchEl = $('#toolSearch');
+  const toolSearchClear = $('#toolSearchClear');
+  function syncToolSearchClear() { if (toolSearchClear) toolSearchClear.hidden = !(toolSearchEl && toolSearchEl.value); }
+  if (toolSearchEl) {
+    toolSearchEl.addEventListener('input', function () {
+      syncToolSearchClear();
+      toolView.q = toolSearchEl.value;
+      renderToolGrid();
+    });
+  }
+  if (toolSearchClear) toolSearchClear.addEventListener('click', function () {
+    if (!toolSearchEl) return;
+    toolSearchEl.value = '';
+    toolView.q = '';
+    syncToolSearchClear();
+    renderToolGrid();
+    toolSearchEl.focus();
   });
   renderToolBar();
   renderToolGrid();
@@ -1034,6 +1265,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if ($('#cmdk') && !$('#cmdk').hidden) { closePalette(); return; }
+    if ($('#mottoModal') && !$('#mottoModal').hidden && closeMottoModal) { closeMottoModal(); return; }
     if (!$('#qrModal').hidden) closeQrModal();
     if (!$('#toolModal').hidden) closeTool();
     if (!$('#deskModal').hidden) closeDeskModal();
@@ -1048,6 +1280,85 @@
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
     '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy" decoding="async"><span>微信扫一扫关注</span></button>';
+
+  // ---------- 今日名言：每天首次打开主页弹出一次 ----------
+  (function initDailyMotto() {
+    const modal = $('#mottoModal');
+    const textEl = $('#mottoText');
+    const srcEl = $('#mottoSrc');
+    const dateEl = $('#mottoDate');
+    const QD = window.DAILY_QUOTES || {};
+    const list = Array.isArray(QD.quotes) ? QD.quotes.filter(function (q) { return q && q.t; }) : [];
+    if (!modal || !textEl || !list.length) return;
+    const names = QD.books || {};
+    const SEEN_KEY = 'zhu-motto-seen';
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+    function dayIndex() {
+      const d = new Date();
+      return (d.getFullYear() * 400 + (d.getMonth() + 1) * 31 + d.getDate()) % list.length;
+    }
+    let cur = dayIndex();
+    let lastFocus = null;
+    function renderMotto() {
+      const q = list[cur];
+      if (!q) return;
+      const d = new Date();
+      const week = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+      dateEl.textContent = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' · 周' + week;
+      textEl.textContent = q.t;
+      const book = names[q.b] || '';
+      srcEl.textContent = book ? '—— 《' + book + '》' : '';
+    }
+    function markSeen() {
+      try { localStorage.setItem(SEEN_KEY, todayKey()); } catch (e) {}
+    }
+    function openMotto(opts) {
+      opts = opts || {};
+      if (!opts.keepQuote) cur = dayIndex();
+      renderMotto();
+      if (opts.remember) lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('motto-open');
+      if (opts.focus !== false) { try { $('#mottoClose').focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function closeMotto() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove('motto-open');
+      markSeen();
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      lastFocus = null;
+    }
+    openMottoModal = function () { openMotto({ remember: true }); };
+    closeMottoModal = closeMotto;
+    $('#mottoClose').addEventListener('click', closeMotto);
+    $('#mottoCloseBtn').addEventListener('click', closeMotto);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || (e.target.closest && e.target.closest('[data-motto-close]'))) closeMotto();
+    });
+    $('#mottoNext').addEventListener('click', function () {
+      cur = (cur + 1) % list.length;
+      renderMotto();
+      const btn = $('#mottoNext');
+      if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+    });
+    $('#mottoCopy').addEventListener('click', async function () {
+      const q = list[cur];
+      if (!q) return;
+      const book = names[q.b] || '';
+      const ok = await copyText(q.t + (book ? ' ——《' + book + '》' : ''));
+      toast(ok ? '已复制这句名言' : '复制失败，请手动选择文字');
+    });
+    let seen = '';
+    try { seen = localStorage.getItem(SEEN_KEY) || ''; } catch (e) {}
+    if (seen !== todayKey()) {
+      setTimeout(function () { if (modal.hidden) openMotto({ focus: false }); }, 550);
+    }
+  })();
 
   // ---------- 每日一摘（数据来自 books/content.js 的 quotes，见 quotes.js） ----------
   (function initDailyQuote() {
@@ -1073,6 +1384,7 @@
         '</div>' +
         '<div class="dq-actions">' +
         '<a class="btn primary" href="books/index.html#/books/' + encodeURIComponent(q.b) + '">去读这本书 →</a>' +
+        '<button class="btn" type="button" data-dq="motto">今日名言</button>' +
         '<button class="btn" type="button" data-dq="next">换一句</button>' +
         '<button class="btn" type="button" data-dq="copy">复制</button>' +
         '</div>';
@@ -1088,6 +1400,10 @@
         render();
         const btn = host.querySelector('[data-dq="next"]');
         if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) {} }
+        return;
+      }
+      if (b.dataset.dq === 'motto') {
+        if (openMottoModal) openMottoModal();
         return;
       }
       if (b.dataset.dq === 'copy') {
@@ -1109,7 +1425,7 @@
     { type: 'section', id: 'accounts', icon: '◎', title: '全平台直达', sub: 'B站 / 抖音 / 小红书 / 公众号 / 视频号二维码与入口', kind: '板块', hay: '账号 二维码 关注 平台 b站 抖音 小红书 公众号 视频号 粉丝 social'.toLowerCase() },
     { type: 'section', id: 'start', icon: '▸', title: '从哪里开始看', sub: '按问题筛选：PLC、电工、数控、变频器、EPLAN、资料', kind: '板块', hay: '学习路径 入门 开始 新手 方向'.toLowerCase() },
     { type: 'section', id: 'videos', icon: '▶', title: '视频与图文', sub: '全部视频与公众号图文，可按平台筛选和搜索', kind: '板块', hay: '视频 图文 作品 合集 b站 抖音 小红书 公众号'.toLowerCase() },
-    { type: 'section', id: 'tools', icon: '⚡', title: '电气工具库', sub: '电机电流、载流量、压降、无功补偿、4–20mA 等 11 个工具', kind: '板块', hay: '工具 计算 电气 电机 电缆 载流量 压降 补偿 模拟量 脉冲 欧姆 变压器 转矩 电费'.toLowerCase() },
+    { type: 'section', id: 'tools', icon: '⚡', title: '电气工具库', sub: '电机选型、载流量、压降、无功补偿、4–20mA、气缸、CRC、PT100 等 17 个工具', kind: '板块', hay: '工具 计算 电气 电机 电缆 载流量 压降 补偿 模拟量 脉冲 欧姆 变压器 转矩 电费 断路器 接触器 热继电器 气缸 耗气量 modbus crc pt100 温度 电阻 电子齿轮比 伺服 加热 功率'.toLowerCase() },
     { type: 'section', id: 'columns', icon: '▤', title: '专题专栏', sub: '英语词汇库、数控维修工具与视频课程', kind: '板块', hay: '专栏 英语 数控 课程'.toLowerCase() },
     { type: 'section', id: 'garden', icon: '❖', title: '个人园地', sub: '书籍分享、高性价比人生、戒色资料库', kind: '板块', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
     { type: 'section', id: 'about', icon: '☺', title: '关于 & 常见问题', sub: '作者简介、合作方式与常见疑问', kind: '板块', hay: '关于 简介 合作 faq 常见问题 联系'.toLowerCase() },
