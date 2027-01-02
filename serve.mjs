@@ -24,7 +24,28 @@ const server = http.createServer((req, res) => {
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Not found'); return; }
     const ext = path.extname(file).toLowerCase();
     const stat = fs.statSync(file);
-    const headers = { 'content-type': MIME[ext] || 'application/octet-stream', 'content-length': stat.size, 'cache-control': ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache' : 'public, max-age=3600' };
+    const headers = { 'content-type': MIME[ext] || 'application/octet-stream', 'content-length': stat.size, 'cache-control': ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache' : 'public, max-age=3600', 'accept-ranges': 'bytes' };
+    /* 支持 Range（206）：本地预览时音视频拖动进度、续播定位与线上 GitHub Pages 行为一致 */
+    const range = req.headers.range;
+    const m = range && /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (m) {
+      let start = m[1] === '' ? null : parseInt(m[1], 10);
+      let end = m[2] === '' ? null : parseInt(m[2], 10);
+      if (start === null && end !== null) { start = Math.max(0, stat.size - end); end = stat.size - 1; }
+      if (start === null) start = 0;
+      if (end === null || end >= stat.size) end = stat.size - 1;
+      if (isNaN(start) || isNaN(end) || start > end || start >= stat.size) {
+        res.writeHead(416, { 'content-range': 'bytes */' + stat.size });
+        res.end();
+        return;
+      }
+      headers['content-length'] = end - start + 1;
+      headers['content-range'] = 'bytes ' + start + '-' + end + '/' + stat.size;
+      if (req.method === 'HEAD') { res.writeHead(206, headers); res.end(); return; }
+      res.writeHead(206, headers);
+      fs.createReadStream(file, { start, end }).pipe(res);
+      return;
+    }
     if (req.method === 'HEAD') { res.writeHead(200, headers); res.end(); return; }
     res.writeHead(200, headers);
     fs.createReadStream(file).pipe(res);

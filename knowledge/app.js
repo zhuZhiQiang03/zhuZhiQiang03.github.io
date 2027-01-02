@@ -13,7 +13,7 @@ function loadOriginals(cb){
   if(ORIG_LOADING) return;
   ORIG_LOADING=true;
   var s=document.createElement('script');
-  s.src='originals.js?v=20270102o';
+  s.src='originals.js?v=20270102p';
   s.onload=function(){
     ORIGINALS=window.__KB_ORIGINALS__||[];
     ORIG_LOADING=false;

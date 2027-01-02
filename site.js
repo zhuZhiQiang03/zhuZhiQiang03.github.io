@@ -149,23 +149,29 @@
     else if (mq.addListener) mq.addListener(onChange);
   }
 
-  /* ---------- 5. 背景音乐：原创轻钢琴，多曲可切换（播放状态存本机） ---------- */
+  /* ---------- 5. 背景音乐：原创抒情钢琴（治愈系 / 抒情钢琴听感），进入站点自动播放 ---------- */
   function initMusic() {
     if (!document.querySelector('link[href*="styles.css"]')) return;
     if (document.getElementById('bgmPlayer')) return;
     var TRACKS = [
+      { file: 'assets/music/sunset.mp3', title: '落日弥漫', sub: '落日余晖 · 抒情钢琴', mood: 0 },
+      { file: 'assets/music/galaxy.mp3', title: '星河', sub: '梦幻星河 · 钢琴与星铃', mood: 1 },
+      { file: 'assets/music/firefly.mp3', title: '萤火', sub: '夜色微光 · 钢琴与弦乐', mood: 2 },
+      { file: 'assets/music/memory.mp3', title: '旧日回响', sub: '回忆流淌 · 钢琴与弦乐', mood: 3 },
       { file: 'assets/music/morning.mp3', title: '晨光', sub: '温暖明亮 · 轻钢琴', mood: 0 },
       { file: 'assets/music/night.mp3', title: '静夜', sub: '安静舒缓 · 轻钢琴', mood: 1 },
       { file: 'assets/music/stream.mp3', title: '流水', sub: '流动轻柔 · 轻钢琴', mood: 2 }
     ];
     var KEY = 'zhu-bgm';
-    var saved = { on: false, idx: 0, vol: 0.35 };
+    var saved = { on: true, idx: 0, vol: 0.35, time: 0, tIdx: 0 };
+    var resumePos = 0;
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (raw && typeof raw === 'object') {
-        saved.on = !!raw.on;
+        saved.on = (typeof raw.on === 'boolean') ? raw.on : true;
         saved.idx = (typeof raw.idx === 'number' && raw.idx >= 0 && raw.idx < TRACKS.length) ? raw.idx : 0;
         saved.vol = (typeof raw.vol === 'number' && raw.vol >= 0 && raw.vol <= 1) ? raw.vol : 0.35;
+        if (typeof raw.time === 'number' && raw.time > 0 && raw.time < 3600 && raw.tIdx === saved.idx) { resumePos = raw.time; saved.time = resumePos; }
       }
     } catch (e) {}
     function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
@@ -176,7 +182,7 @@
     audio.preload = 'none';
     audio.volume = saved.vol;
     var state = { idx: saved.idx, open: false, hasSrc: false, playing: false };
-    var resumePending = false;
+    var resumePending = false, lastPosSave = 0, playSeq = 0;
     /* 音量淡入淡出（切歌 / 暂停不再生硬截断）+ 音乐律动分析（背景随音乐轻轻呼吸） */
     var gain = 1, fadeRaf = 0, pausing = false, hadGesture = false;
     var audioCtx = null, analyser = null, freqData = null, anaRaf = 0, levelCur = 0, ctxFailed = false;
@@ -252,6 +258,7 @@
         '<span class="bgm-note" aria-hidden="true">♪</span>' +
         '<span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
       '</button>' +
+      '<button class="bgm-tip" id="bgmTip" type="button" hidden>点一下页面，音乐自动响起</button>' +
       '<div class="bgm-panel" id="bgmPanel" role="region" aria-label="背景音乐播放器" hidden>' +
         '<div class="bgm-head"><span class="bgm-kicker">BGM · 原创轻钢琴</span><button class="bgm-hide" id="bgmHide" type="button" aria-label="收起播放器">×</button></div>' +
         '<div class="bgm-now"><div class="bgm-cover" aria-hidden="true">♪</div><div class="bgm-now-txt"><b id="bgmTitle"></b><span id="bgmSub"></span></div></div>' +
@@ -278,6 +285,7 @@
     var barEl = document.getElementById('bgmBar');
     var volEl = document.getElementById('bgmVol');
     var listEl = document.getElementById('bgmList');
+    var tipEl = document.getElementById('bgmTip');
 
     function fmt(sec) {
       if (!isFinite(sec) || sec < 0) sec = 0;
@@ -289,8 +297,11 @@
       titleEl.textContent = t.title;
       subEl.textContent = t.sub;
       wrap.classList.toggle('is-playing', state.playing);
+      var waiting = !state.playing && resumePending && saved.on;
+      wrap.classList.toggle('is-waiting', waiting);
+      if (tipEl) tipEl.hidden = !waiting;
       if (bgFx) bgFx.mood(state.playing ? t.mood : null);
-      toggle.setAttribute('aria-label', state.playing ? '背景音乐播放中，点击打开播放器' : '打开背景音乐播放器');
+      toggle.setAttribute('aria-label', state.playing ? '背景音乐播放中，点击打开播放器' : (waiting ? '点一下页面即可播放背景音乐，点击可打开播放器' : '打开背景音乐播放器'));
       playBtn.textContent = state.playing ? '❚❚' : '▶';
       playBtn.setAttribute('aria-label', state.playing ? '暂停背景音乐' : '播放背景音乐');
       playBtn.title = state.playing ? '暂停' : '播放';
@@ -303,25 +314,35 @@
       timeEl.textContent = '0:00';
       durEl.textContent = '0:00';
     }
-    function loadTrack(i, autoplay) {
+    function loadTrack(i, autoplay, startAt) {
       state.idx = i;
       saved.idx = i;
+      saved.tIdx = i;
+      var at = (startAt && startAt > 1) ? Math.round(startAt * 10) / 10 : 0;
+      saved.time = at;
       save();
       state.hasSrc = true;
       audio.preload = 'metadata';
-      audio.src = trackUrl(i);
+      /* 续播位置用媒体片段 #t= 交给浏览器处理：元数据就绪即定位，自动播放被拦截后首次手势起播也能从该位置开始 */
+      audio.src = trackUrl(i) + (at ? '#t=' + at : '');
+      resumePos = 0;
       sync();
       if (autoplay) play();
     }
     function play() {
-      if (!state.hasSrc) loadTrack(state.idx, false);
+      if (!state.hasSrc) loadTrack(state.idx, false, resumePos);
       pausing = false;
+      saved.on = true;
+      save();
       if (!state.playing) { gain = 0; applyVol(); }
+      var seq = ++playSeq;
       var p = audio.play();
       if (p && typeof p.catch === 'function') {
         p.catch(function () {
+          if (seq !== playSeq) return;
+          if (!audio.paused) return;
           state.playing = false;
-          resumePending = saved.on;
+          resumePending = true;            /* 被浏览器自动播放策略拦截：等第一次点击 / 按键后续播 */
           sync();
         });
       }
@@ -347,6 +368,10 @@
       state.open = !!open;
       panel.hidden = !state.open;
       toggle.setAttribute('aria-expanded', state.open ? 'true' : 'false');
+      if (state.open) {
+        var act = listEl.querySelector('.bgm-item.is-active');
+        if (act && act.scrollIntoView) { try { act.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      }
     }
     toggle.addEventListener('click', function () {
       var willOpen = !state.open;
@@ -382,6 +407,7 @@
     audio.addEventListener('playing', function () {
       state.playing = true;
       saved.on = true;
+      resumePending = false;
       save();
       sync();
     });
@@ -389,6 +415,8 @@
       if (!state.playing) return;
       state.playing = false;
       saved.on = false;
+      saved.time = audio.currentTime || 0;
+      saved.tIdx = state.idx;
       save();
       sync();
     });
@@ -406,13 +434,24 @@
       var pct = Math.max(0, Math.min(100, audio.currentTime / audio.duration * 100));
       fillEl.style.width = pct + '%';
       timeEl.textContent = fmt(audio.currentTime);
+      var now = Date.now();
+      if (state.playing && audio.currentTime > 1 && now - lastPosSave > 1200) {
+        lastPosSave = now;
+        saved.time = Math.round(audio.currentTime * 10) / 10;
+        saved.tIdx = state.idx;
+        save();
+      }
     });
     barEl.addEventListener('click', function (e) {
       if (!isFinite(audio.duration) || audio.duration <= 0) return;
       var r = barEl.getBoundingClientRect();
       var p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
       try { audio.currentTime = p * audio.duration; } catch (err) {}
+      saved.time = Math.round(audio.currentTime * 10) / 10;
+      saved.tIdx = state.idx;
+      save();
     });
+    if (tipEl) tipEl.addEventListener('click', function (e) { e.stopPropagation(); play(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && state.open) setOpen(false);
     });
@@ -427,16 +466,23 @@
         startAnalyser();
       }
     }, { capture: true, passive: true });
-    document.addEventListener('keydown', function () { hadGesture = true; }, { capture: true, passive: true });
+    document.addEventListener('keydown', function (e) {
+      hadGesture = true;
+      if (e.key === 'Tab' || e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta') return;
+      if (resumePending && saved.on && audio.paused) {
+        resumePending = false;
+        play();
+      }
+    }, { capture: true, passive: true });
     sync();
     if (saved.on) {
-      loadTrack(state.idx, true);
+      loadTrack(state.idx, true, resumePos);
     }
   }
 
   /* ---------- 6. 动态背景：极光光带 + 星云光晕 + 星尘 + 指针柔光（canvas，随主题取色，跟随背景音乐律动） ---------- */
-  var bgFx = null;                 /* 背景音乐联动接口：bgFx.pulse(0..1) / bgFx.mood(0|1|2|null) */
-  var BG_MOODS = [[1.34, 0.76, 0.70], [0.60, 1.32, 0.86], [0.72, 0.92, 1.36]];  /* 晨光 / 静夜 / 流水 各自的色彩权重 */
+  var bgFx = null;                 /* 背景音乐联动接口：bgFx.pulse(0..1) / bgFx.mood(0|1|2|3|null) */
+  var BG_MOODS = [[1.34, 0.76, 0.70], [0.60, 1.32, 0.86], [0.72, 0.92, 1.36], [1.14, 1.10, 0.84]];  /* 暖（落日/晨光）/ 蓝（星河/静夜）/ 青（萤火/流水）/ 暖蓝交融（旧日回响） */
   function initBgFx() {
     if (document.getElementById('bgFx')) return;
     if (!document.querySelector('link[href*="styles.css"]')) return;

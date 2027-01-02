@@ -1,6 +1,6 @@
 /* 站点 Service Worker：联网优先，断网时回退到本机缓存（看过的页面离线也能打开）
  * 版本号由 release.mjs 在每次发布时自动更新；CACHE 名随版本变化，旧缓存在激活时清理。 */
-const VERSION = '20270102o';
+const VERSION = '20270102p';
 const CACHE = 'zhu-site-' + VERSION;
 const CORE = ['./', 'offline.html', 'site.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'assets/icons/icon-192.png', 'plc-interview.html', 'plc-interview-data.js?v=' + VERSION, 'plc-interview.js?v=' + VERSION, 'electrical-terms.html', 'electrical-terms-data.js?v=' + VERSION, 'electrical-terms.js?v=' + VERSION, 'plc-roadmap.html', 'plc-roadmap-data.js?v=' + VERSION, 'plc-roadmap.js?v=' + VERSION, 'commissioning.html', 'commissioning-data.js?v=' + VERSION, 'commissioning.js?v=' + VERSION, 'english-reading.html', 'english-reading.css?v=' + VERSION, 'english-reading-data.js?v=' + VERSION, 'english-reading.js?v=' + VERSION, 'course-route.html', 'course-route.css?v=' + VERSION, 'course-route-data.js?v=' + VERSION, 'course-route.js?v=' + VERSION, 'search.html', 'search.css?v=' + VERSION, 'search.js?v=' + VERSION, 'skills.html', 'skills.css?v=' + VERSION, 'skills-data.js?v=' + VERSION, 'skills.js?v=' + VERSION, 'training.html', 'training.css?v=' + VERSION, 'training-data.js?v=' + VERSION, 'training-data-tech.js?v=' + VERSION, 'training-data-parts.js?v=' + VERSION, 'training-data-scanner.js?v=' + VERSION, 'training-data-elec.js?v=' + VERSION, 'training-data-cases.js?v=' + VERSION, 'training.js?v=' + VERSION];
 const OFFLINE_URL = new URL('offline.html', self.location).href;
@@ -121,6 +121,8 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/sw.js') return;
   if (req.headers.has('range')) return;
+  /* 音频交给浏览器直连：保证 Range 请求、进度条拖动与续播定位（服务端 206）始终可用 */
+  if (/\.(?:mp3|m4a|ogg|wav|flac)$/i.test(url.pathname)) return;
   if (req.mode === 'navigate') { event.respondWith(handleNavigate(event, url)); return; }
   if (isStatic(url)) { event.respondWith(staleWhileRevalidate(event, req)); return; }
   event.respondWith(networkFirst(event, req));
