@@ -10,6 +10,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ee" data-light="#f7f4ee" data-dark="#14110e">
 <meta name="description" content="书籍分享：克里希那穆提觉察工作台，写下此刻的困惑，找到克氏谈过的原文与反问，并可通读全书。">
+<link rel="canonical" href="https://zhutongxuegk.com/books/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="朱同学的工控笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="书籍分享 · 克里希那穆提觉察工作台">
+<meta property="og:description" content="书籍分享：克里希那穆提觉察工作台，写下此刻的困惑，找到克氏谈过的原文与反问，并可通读全书。">
+<meta property="og:url" content="https://zhutongxuegk.com/books/">
+<meta property="og:image" content="https://zhutongxuegk.com/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="书籍分享 · 克里希那穆提觉察工作台">
+<meta name="twitter:description" content="书籍分享：克里希那穆提觉察工作台，写下此刻的困惑，找到克氏谈过的原文与反问，并可通读全书。">
+<meta name="twitter:image" content="https://zhutongxuegk.com/assets/og-cover.jpg">
 <title>书籍分享 · 克里希那穆提觉察工作台</title>
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#14110e':'#f7f4ee');}catch(e){}</script>
 <style>
@@ -874,8 +886,8 @@ html[data-theme="dark"] .book-row .row-read:hover{border-color:#4a3f33}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
 
-<script src="covers.js?v=20270102n"></script>
-<script src="content.js?v=20270102n"></script>
+<script src="covers.js?v=20270102o"></script>
+<script src="content.js?v=20270102o"></script>
 <script>
 /* ================= 基础层：数据、存储、路由、搜索 ================= */
 const KB = window.__KB__ || { cats: [], themes: [], books: [], notext: [], en: [], passages: [], quotes: [] };
@@ -913,7 +925,7 @@ function ensurePassages(cb) {
   if (!_passPromise) {
     _passPromise = new Promise(function (res, rej) {
       const sc = document.createElement('script');
-      sc.src = 'passages.js?v=20270102n';
+      sc.src = 'passages.js?v=20270102o';
       sc.async = true;
       sc.onload = function () { try { buildPassageIndex(); res(true); } catch (e) { rej(e); } };
       sc.onerror = function () { rej(new Error('net')); };
@@ -2962,6 +2974,6 @@ function onReadScroll() {
   sync();
 })();
 </script>
-<script src="../site.js?v=20270102n"></script>
+<script src="../site.js?v=20270102o"></script>
 </body>
 </html>

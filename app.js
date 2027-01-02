@@ -160,7 +160,7 @@
     const qr = PLATFORM_QR[a.id];
     const followers = a.followers == null ? '' : '<span class="acct-followers"><b>' + kfmt(a.followers) + '</b>' + esc(a.label || '粉丝') + '</span>';
     const sub = a.desc || (a.url ? (a.handle || '') : '微信扫码关注');
-    const head = '<div class="account-top"><div class="account-mark">' + (icon ? '<img src="' + icon + '" alt="">' : '') + '</div>' +
+    const head = '<div class="account-top"><div class="account-mark">' + (icon ? '<img src="' + icon + '" alt="" width="24" height="24">' : '') + '</div>' +
       '<div class="account-titles"><div class="account-name">' + esc(a.name) + '</div>' +
       (sub ? '<div class="account-handle">' + esc(sub) + '</div>' : '') + '</div></div>';
     const qrBlock = qr
@@ -249,8 +249,8 @@
     $('#featuredVideo').innerHTML =
       '<a class="featured" href="' + esc(featured.url) + '" target="_blank" rel="noopener" style="--ac:' + featured.pColor + '">' +
       '<div class="featured-cover">' +
-      (featured.cover ? '<img src="' + esc(featured.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(featured.pLabel) + '</span>') +
-      '<span class="v-platform">' + (featured.pIcon ? '<img src="' + featured.pIcon + '" alt="">' : '') + esc(featured.pLabel) + ' · ' + (byNew ? '最新发布' : '播放最多') + '</span></div>' +
+      (featured.cover ? '<img src="' + esc(featured.cover) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(featured.pLabel) + '</span>') +
+      '<span class="v-platform">' + (featured.pIcon ? '<img src="' + featured.pIcon + '" alt="" width="15" height="15">' : '') + esc(featured.pLabel) + ' · ' + (byNew ? '最新发布' : '播放最多') + '</span></div>' +
       '<div class="featured-info"><span class="sec-no">FEATURED / ' + kind + '</span><h3>' + esc(featured.title) + '</h3>' +
       '<div class="featured-meta"><span><b>' + esc(kfmt(featured.views)) + '</b> 播放</span><span><b>' + esc(fmt(featured.likes)) + '</b> 赞</span>' +
       (featured.date ? '<span>' + esc(featured.date) + '</span>' : '') + '</div>' +
@@ -344,7 +344,7 @@
       const key = it[0], label = it[1], icon = it[2], special = it[3], on = vState.platform === key;
       const iconHtml = special === 'star'
         ? '<span class="chip-star" aria-hidden="true">★</span>'
-        : (icon ? '<img class="chip-icon" src="' + icon + '" alt="">' : '');
+        : (icon ? '<img class="chip-icon" src="' + icon + '" alt="" width="15" height="15">' : '');
       return '<button type="button" class="chip' + (special ? ' chip-fav' : '') + (on ? ' on' : '') + '" data-platform="' + key + '" role="tab" aria-selected="' + on + '" aria-controls="videoGrid" tabindex="' + (on ? '0' : '-1') + '">' +
         iconHtml + label +
         ' <span class="chip-n">' + (key === 'all' ? allWorks.length : key === 'fav' ? favSet.size : counts[key]) + '</span></button>';
@@ -390,8 +390,8 @@
         return '<div class="work-item">' +
           '<a class="video-card" href="' + esc(v.url) + '" target="_blank" rel="noopener" style="--ac:' + v.pColor + '">' +
           '<div class="v-thumb">' +
-          (v.cover ? '<img src="' + esc(v.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(v.pLabel) + '</span>') +
-          '<span class="v-platform">' + (v.pIcon ? '<img src="' + v.pIcon + '" alt="">' : '') + esc(v.pLabel) + '</span>' + badge + '</div>' +
+          (v.cover ? '<img src="' + esc(v.cover) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '<span class="v-thumb-fallback">' + esc(v.pLabel) + '</span>') +
+          '<span class="v-platform">' + (v.pIcon ? '<img src="' + v.pIcon + '" alt="" width="15" height="15">' : '') + esc(v.pLabel) + '</span>' + badge + '</div>' +
           '<div class="v-body"><div class="v-title">' + esc(v.title) + '</div>' +
           '<div class="v-foot"><span>' + (v.date ? esc(v.date) : '发布信息见平台') + '</span><span>' + footRight + '</span></div></div></a>' +
           '<button class="work-fav' + (isFav ? ' on' : '') + '" type="button" data-fav="' + esc(v.id) + '" aria-pressed="' + (isFav ? 'true' : 'false') + '" aria-label="' + esc(favLabel) + '" title="' + (isFav ? '取消收藏' : '收藏，稍后再看') + '">' + STAR_SVG + '</button>' +
@@ -1423,7 +1423,7 @@
   // ---------- 公众号 ----------
   const wechat = accounts.find(function (a) { return a.id === 'wechat'; }) || { name: '微信公众号', copy: '朱同学的工控笔记' };
   $('#wechatCard').innerHTML =
-    '<div class="wechat-mark"><img src="' + PLATFORM_ICONS.wechat + '" alt=""></div>' +
+    '<div class="wechat-mark"><img src="' + PLATFORM_ICONS.wechat + '" alt="" width="34" height="34"></div>' +
     '<div class="wechat-copy"><h3>微信公众号 · ' + esc(profile.name || '朱同学的工控笔记') + '</h3>' +
     '<p>微信扫一扫二维码，或在微信里搜索「' + esc(wechat.copy || '朱同学的工控笔记') + '」关注公众号。视频里讲过的内容会整理成能反复查阅的图文，已汇总在下方「视频与图文」板块，可按「公众号」筛选查看。</p>' +
     '<div class="wechat-actions"><button class="btn" type="button" data-copy="' + esc(wechat.copy || '朱同学的工控笔记') + '">复制公众号名称</button>' +
@@ -1722,9 +1722,12 @@
       pushGroup('电气工具', paletteFilter(PALETTE_TOOLS, terms).slice(0, 6));
       const works = paletteFilter(PALETTE_WORKS, terms).slice(0, 12);
       pushGroup('视频与图文' + (works.length ? ' · 前 ' + works.length + ' 条' : ''), works);
-      if (!items.length) {
-        html = '<div class="cmdk-empty">没有找到「' + esc(q.trim()) + '」相关的内容。<br>试试搜：PLC、变频器、数控、电机、英语、课程。</div>';
-      }
+      pushGroup('更多结果', [{
+        type: 'link', icon: '⌕', kind: '搜索',
+        title: '在全站搜索里找「' + q.trim() + '」',
+        sub: '打开搜索页：查看全部匹配、按分类筛选并高亮关键词',
+        href: 'search.html?q=' + encodeURIComponent(q.trim())
+      }]);
     }
     cmdkState.items = items;
     cmdkList.innerHTML = html;

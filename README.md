@@ -496,3 +496,25 @@ GitHub Pages 会自动重新构建，通常 1 分钟内生效。临时公网隧�
   - 进度：`localStorage` 的 `zhu-training-seen`（每门课看过的页）与 `zhu-training-pos`（上次位置），仅保存在本机浏览器。
 - **接入**：首页专题专栏第 11 张卡片、知识资源中心「非标培训课件」、页脚与桌面入口、命令面板、全站搜索新增「培训课件」分类（课程 5 + 章节 75 = 80 条，索引总数 2,292）、`sw.js` 预缓存页面与数据、`sitemap.xml`、`site.webmanifest` 快捷方式、`offline.html`。
 - 更新资料后：重新导出 PDF 放到源目录 → `python tools/build_training.py` → `node build-search-index.mjs` → `node release.mjs`。
+
+
+## 2027-01-02 全面巡检与优化（search 增强 / 语义与 SEO 修复）
+
+**巡检方式与基线**
+- 24 个 HTML 静态内链 / 资源引用逐一核对（相对路径按页面目录解析）：0 缺失。
+- 24 页在 1440×900 下加载：0 脚本报错、0 失败请求、无横向溢出；逐页点击可见按钮 / 标签（19 页约 380 次）未发现脚本异常。
+- 专项扫描：`[hidden]` 是否被 CSS 覆盖、`aria-controls / aria-labelledby / label[for]` 引用、嵌套交互元素、`aria-hidden` 内可聚焦元素、标题层级跳级、图片宽高与 alt、无样式变量引用、内容安全（搜索特殊字符不注入 HTML）。
+
+**修复的问题**
+- **`[hidden]` 失效**（真实可见 bug）：`styles.css` 基础层新增 `[hidden]{display:none!important}`。修掉：
+  - 搜索页「显示更多结果」按钮在默认态、无结果、加载失败时仍显示（`.btn{display:inline-flex}` 覆盖了 `hidden`）；
+  - `#srList`、`english-reading.html#erResults` 在 `hidden` 时仍为 `display:flex`。
+- **语义与无障碍**：`about.html` 主标题由 `<b>` 改为 `<h1>`（字体字号保持 21px / 手机 19px）；`cnc.html` 补 `<h2 class="sr-only">数控维修调试工具</h2>` 修正 h1→h3 跳级；`knowledge/index.html` 弹窗关闭按钮补 `aria-label="关闭详情"`。
+- **SEO**：`books/`、`life/`、`knowledge/` 三个工作台补 `canonical` 与 Open Graph / Twitter 卡片；`sitemap.xml` 收录这 3 个入口（19 → 22 条）并把 `lastmod` 更新为 2027-01-02。
+- **图片尺寸（减少布局抖动）**：首页平台图标（36×36）、二维码大图（320×320）以及 `app.js` 动态生成的视频 / 图文封面（480×270）、平台角标（15×15）、账号卡图标（24×24）补 `width/height`。
+
+**功能升级（搜索）**
+- **最近搜索**：本机 `localStorage` 的 `zhu-search-recent`，最多 8 条；在搜索框按回车、点结果、点常见词时记录（去重且忽略大小写，最新在前）；输入框为空时在搜索框下方展示词条，可点选回填搜索，右侧「清除记录」一键清空；桌面回车记录时给出轻提示；手机端一行横向滑动不撑破页面。
+- **键盘选择结果**：输入框按 `↓` 聚焦第一条结果；结果之间 `↑` / `↓` / `Home` / `End` 移动，首条再按 `↑` 或任意位置 `Esc` 回到输入框；结果获得焦点有橙色描边；搜索提示语同步更新。
+- **命令面板直达搜索**：输入关键词后，面板末尾新增「在全站搜索里找「关键词」」，回车跳转 `search.html?q=…` 并自动出结果（保留原有热词、最近搜索、收藏、工具与作品条目）。
+- 测试：新增 `tools/test-polish.js` 34 项（静态 11 项 + 隐藏修复、最近搜索记录 / 去重 / 上限 / 清除、键盘上下选择、无结果状态、命令面板跳转、手机 390 不溢出、关于页 h1 与数控页标题层级）。

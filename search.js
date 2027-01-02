@@ -40,8 +40,13 @@
   var resetBtn = document.getElementById('srReset');
   var errorEl = document.getElementById('srError');
   var retryBtn = document.getElementById('srRetry');
+  var recentEl = document.getElementById('srRecent');
+  var recentListEl = document.getElementById('srRecentList');
+  var recentClearBtn = document.getElementById('srRecentClear');
+  var RECENT_KEY = 'zhu-search-recent';
+  var RECENT_MAX = 8;
 
-  var state = { q: '', cat: 'all', shown: PAGE, records: null, loading: false };
+  var state = { q: '', cat: 'all', shown: PAGE, records: null, loading: false, recent: [] };
 
   function readUrl() {
     try {
@@ -63,6 +68,42 @@
   }
 
   function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  /* 最近搜索：本机保存最多 8 条，输入框为空时展示，可点选或一键清除 */
+  function loadRecent() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, RECENT_MAX);
+    } catch (e) { return []; }
+  }
+  function saveRecent() {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(state.recent)); } catch (e) {}
+  }
+  function recordRecent(q) {
+    q = String(q || '').replace(/\s+/g, ' ').trim();
+    if (!q || q.length > 40) return;
+    var low = q.toLowerCase();
+    state.recent = [q].concat(state.recent.filter(function (x) { return x.toLowerCase() !== low; })).slice(0, RECENT_MAX);
+    saveRecent();
+    renderRecent();
+  }
+  function renderRecent() {
+    if (!recentEl) return;
+    var show = !input.value.trim() && state.recent.length > 0;
+    recentEl.hidden = !show;
+    if (!show) { recentListEl.innerHTML = ''; return; }
+    recentListEl.innerHTML = state.recent.map(function (q) {
+      return '<button class="sr-recent-chip" type="button" data-recent="' + esc(q) + '">' + esc(q) + '</button>';
+    }).join('');
+  }
+  function focusResult(i) {
+    var nodes = listEl.querySelectorAll('.sr-item');
+    if (!nodes.length) return false;
+    var idx = Math.max(0, Math.min(nodes.length - 1, i));
+    try { nodes[idx].focus(); } catch (e) {}
+    return true;
+  }
   function terms() { return state.q.trim().toLowerCase().split(/\s+/).filter(Boolean); }
   function hl(text, ts) {
     text = String(text == null ? '' : text);
@@ -192,6 +233,7 @@
     if (resetShown !== false) state.shown = PAGE;
     writeUrl();
     syncClear();
+    renderRecent();
     render();
     if (state.cat !== 'all' && state.q.trim() && listEl.hidden) { /* empty handled inside render */ }
   }
@@ -199,7 +241,32 @@
   function bind() {
     input.addEventListener('input', function () { refresh(true); });
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); input.value = ''; refresh(true); }
+      if (e.key === 'Escape') { e.preventDefault(); input.value = ''; refresh(true); return; }
+      if (e.key === 'ArrowDown') {
+        if (!listEl.hidden && listEl.querySelector('.sr-item')) { e.preventDefault(); focusResult(0); return; }
+      }
+      if (e.key === 'Enter' && state.q.trim()) {
+        e.preventDefault();
+        if (listEl.querySelector('.sr-item')) {
+          recordRecent(state.q);
+          if (Z.toast) Z.toast('已记入最近搜索');
+        }
+      }
+    });
+    listEl.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('.sr-item') : null;
+      if (a && state.q.trim()) recordRecent(state.q);
+    });
+    listEl.addEventListener('keydown', function (e) {
+      var a = e.target.closest ? e.target.closest('.sr-item') : null;
+      if (!a) return;
+      var nodes = Array.prototype.slice.call(listEl.querySelectorAll('.sr-item'));
+      var idx = nodes.indexOf(a);
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (idx >= 0 && idx < nodes.length - 1) nodes[idx + 1].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (idx > 0) nodes[idx - 1].focus(); else input.focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); if (nodes.length) nodes[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); if (nodes.length) nodes[nodes.length - 1].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); input.focus(); }
     });
     clearBtn.addEventListener('click', function () { input.value = ''; refresh(true); input.focus(); });
     chipsEl.addEventListener('click', function (e) {
@@ -220,9 +287,26 @@
       if (!b) return;
       input.value = b.getAttribute('data-sug');
       state.cat = 'all';
+      recordRecent(input.value);
       refresh(true);
       input.focus();
     });
+    if (recentEl) {
+      recentEl.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-recent]') : null;
+        if (!b) return;
+        input.value = b.getAttribute('data-recent');
+        state.cat = 'all';
+        refresh(true);
+        input.focus();
+      });
+      recentClearBtn.addEventListener('click', function () {
+        state.recent = [];
+        saveRecent();
+        renderRecent();
+        input.focus();
+      });
+    }
     document.addEventListener('keydown', function (e) {
       if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var t = e.target;
@@ -232,7 +316,7 @@
     });
   }
 
-  var INDEX_SRC = 'search-index.js?v=20270102n';
+  var INDEX_SRC = 'search-index.js?v=20270102o';
   function loadIndex(force) {
     if (state.loading) return;
     state.loading = true;
@@ -265,9 +349,11 @@
     emptyEl.hidden = true;
   }
 
+  state.recent = loadRecent();
   readUrl();
   bind();
   syncClear();
+  renderRecent();
   loadIndex(false);
   retryBtn.addEventListener('click', function () { loadIndex(true); });
 

@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20270102n">
-<link rel="stylesheet" href="search.css?v=20270102n">
+<link rel="stylesheet" href="styles.css?v=20270102o">
+<link rel="stylesheet" href="search.css?v=20270102o">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -63,7 +63,13 @@
         <input id="srInput" class="sr-input" type="search" enterkeyhint="search" placeholder="例如：变频器、4–20mA、伺服报警、PLC 面试题、accuracy…" aria-label="搜索全站内容" autocomplete="off" spellcheck="false" aria-describedby="srSummary">
         <button class="sr-clear" id="srClear" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
       </div>
-      <p class="sr-hint">多个关键词用空格隔开（同时包含才命中）；按 <kbd>/</kbd> 快速聚焦搜索框，按 <kbd>Esc</kbd> 清空。</p>
+      <p class="sr-hint">多个关键词用空格隔开（同时包含才命中）；按 <kbd>/</kbd> 快速聚焦，按 <kbd>↑</kbd> <kbd>↓</kbd> 在结果间移动，按 <kbd>Esc</kbd> 回到输入框 / 清空。</p>
+    </div>
+
+    <div class="sr-recent" id="srRecent" hidden>
+      <span class="sr-recent-lab">最近搜索</span>
+      <div class="sr-recent-list" id="srRecentList"></div>
+      <button class="sr-recent-clear" id="srRecentClear" type="button">清除记录</button>
     </div>
 
     <div class="sr-chips" id="srChips" role="tablist" aria-label="按分类筛选"></div>
@@ -96,8 +102,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="page-common.js?v=20270102n"></script>
-<script src="search.js?v=20270102n"></script>
-<script src="site.js?v=20270102n"></script>
+<script src="page-common.js?v=20270102o"></script>
+<script src="search.js?v=20270102o"></script>
+<script src="site.js?v=20270102o"></script>
 </body>
 </html>

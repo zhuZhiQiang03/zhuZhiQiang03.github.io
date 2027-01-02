@@ -54,6 +54,7 @@ body.no-scroll{overflow:hidden}
 a{color:inherit}
 button,input,select,textarea{font-family:inherit}
 img{max-width:100%}
+[hidden]{display:none!important}
 ::selection{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(--text)}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -971,7 +972,7 @@ html.reveal-ready .reveal.in{opacity:1;transform:none}
 .ab-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:30px 40px;align-items:center;padding:44px 0 8px}
 .ab-id{display:flex;align-items:center;gap:14px;margin:2px 0 14px}
 .ab-avatar{width:84px;height:84px;flex:none;border-radius:24px;object-fit:cover;border:1px solid var(--line2);box-shadow:var(--shadow-sm)}
-.ab-name b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.ab-name b,.ab-name h1{display:block;margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:var(--text)}
 .ab-name span{display:block;margin-top:3px;color:var(--muted);font-size:12.5px}
 .ab-bio{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.9}
 .ab-tags{display:flex;flex-wrap:wrap;gap:7px}
@@ -1089,7 +1090,7 @@ html.reveal-ready .reveal.in{opacity:1;transform:none}
   .rs-group{padding:16px}
   .ab-hero{grid-template-columns:1fr;gap:22px;padding-top:26px}
   .ab-avatar{width:68px;height:68px;border-radius:20px}
-  .ab-name b{font-size:19px}
+  .ab-name b,.ab-name h1{font-size:19px}
   .ab-fact{padding:12px 14px}
   .ab-fact b{font-size:18px}
   .ab-collab{grid-template-columns:1fr}
