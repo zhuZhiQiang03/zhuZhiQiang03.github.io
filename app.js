@@ -1117,7 +1117,7 @@
     { type: 'link', href: 'search.html', icon: '⌕', title: '全站搜索', sub: '按分类搜视频、图文、工具、面试题库、电气名词、英语词汇、学习路线与专栏', kind: '页面', hay: '搜索 全站 查找 search 找 题库 词汇 资料'.toLowerCase() },
     { type: 'link', href: 'courses.html', icon: '▷', title: '视频课程', sub: '6 门规划课程：电工基础、西门子 PLC 基础、PLC 实战、变频器伺服、故障排查、数控维修 · 筹备中', kind: '页面', hay: '课程 视频课 系统课 plc 数控 排故 开课 学习 意向 登记'.toLowerCase() },
     { type: 'link', href: 'english.html', icon: 'EN', title: '工控电气英语词汇库', sub: '14 个分类、1,238 个词条，支持发音与导出', kind: '页面', hay: '英语 词汇 单词 english 翻译'.toLowerCase() },
-    { type: 'link', href: 'english-reading.html', icon: '读', title: '英语双语阅读 · 新概念二 60 篇', sub: '60 篇课文、607 句英汉逐句对照：点句发音、遮中文自测、搜句子、记进度', kind: '页面', hay: '英语 阅读 课文 双语 新概念 新概念英语 第二册 精读 朗读 翻译 english reading'.toLowerCase() },
+    { type: 'link', href: 'english-reading.html', icon: '读', title: '英语双语阅读 · 60 篇课文', sub: '60 篇课文、607 句英汉逐句对照：点句发音、遮中文自测、搜句子、记进度', kind: '页面', hay: '英语 阅读 课文 双语 课文精读 朗读 翻译 english reading'.toLowerCase() },
     { type: 'link', href: 'cnc.html', icon: 'CN', title: '数控维修调试小工具', sub: '840D / 828D / ONE 报警、M 代码与资料入口', kind: '页面', hay: '数控 840d 828d one 报警 m代码 维修 调试 cnc'.toLowerCase() },
     { type: 'link', href: 'garden.html', icon: '❖', title: '个人园地（完整页）', sub: '三个离线工作台的完整入口', kind: '页面', hay: '园地 书籍 人生 资料 工作台'.toLowerCase() },
     { type: 'link', href: 'updates.html', icon: '↻', title: '更新动态', sub: '最新视频、图文与课程进展，支持 RSS 订阅', kind: '页面', hay: '更新 动态 rss 订阅 feed 最近 发布'.toLowerCase() },
@@ -1125,10 +1125,10 @@
     { type: 'link', href: 'resources.html', icon: '⇩', title: '资源中心', sub: '仿真软件、博途、EPLAN、数控仿真、选型清单与资料领取', kind: '页面', hay: '资源 资料 软件 仿真 博途 eplan 网盘 下载 领取 群'.toLowerCase() },
     { type: 'link', href: 'about.html', icon: '☺', title: '关于我', sub: '我的经历时间线、现在在做什么、合作方式与联系方式', kind: '页面', hay: '关于 我 简介 经历 时间线 合作 联系 反馈 现在'.toLowerCase() },
     { type: 'link', href: 'stats.html', icon: '▦', title: '数据看板', sub: '380 条作品：平台对比、更新节奏、播放 Top 10、内容结构', kind: '页面', hay: '数据 看板 统计 播放 粉丝 排行 节奏 平台'.toLowerCase() },
-    { type: 'link', href: 'plc-interview.html', icon: '✎', title: 'PLC 面试题库', sub: '电气元件 / 编程 / 现场排查 300 题，第 2 版含答案，可搜索与折叠答案', kind: '页面', hay: '面试 题库 刷题 面试题 电气 编程 排查 答案 求职 跳槽'.toLowerCase() },
+    { type: 'link', href: 'plc-interview.html', icon: '✎', title: 'PLC 面试题库', sub: '电气元件 / 编程 / 现场排查 300 题，含答案与解析，可搜索与折叠答案', kind: '页面', hay: '面试 题库 刷题 面试题 电气 编程 排查 答案 求职 跳槽'.toLowerCase() },
     { type: 'link', href: 'electrical-terms.html', icon: '❖', title: '电气名词解释', sub: '105 个电气名词：电工基础 / 电力系统 / 电机 / 开关 / 接地 / 继电保护，可搜索', kind: '页面', hay: '名词 术语 解释 词典 电气名词 电工 电力系统 继电保护 接地 电动机 变压器 速查'.toLowerCase() },
-    { type: 'link', href: 'plc-roadmap.html', icon: '◈', title: 'PLC 学习路线导图', sub: '6 个阶段 × 7 份资料：思维导图可展开搜索，含元器件选型、电气绘图、Modbus、BOM 与开发流程', kind: '页面', hay: '学习路线 导图 思维导图 路线图 大纲 自学 元器件 选型 bom 图纸 modbus 开发流程 概览 新手 入门'.toLowerCase() },
-    { type: 'link', href: 'course-route.html', icon: '关', title: '六关学习路线 · 电气自动化入门', sub: '6 关、34 课时、146 小节：只提取课程大纲的学习路线，每课带教学目标与一句话总结', kind: '页面', hay: '六关 课程 大纲 路线 学习路线 入门 电气自动化 关卡 课时 教学目标 总结 course route'.toLowerCase() },
+    { type: 'link', href: 'plc-roadmap.html', icon: '◈', title: 'PLC 学习路线导图', sub: '6 个阶段 × 7 个学习模块：思维导图可展开搜索，含元器件选型、电气绘图、Modbus、BOM 与开发流程', kind: '页面', hay: '学习路线 导图 思维导图 路线图 大纲 自学 元器件 选型 bom 图纸 modbus 开发流程 概览 新手 入门'.toLowerCase() },
+    { type: 'link', href: 'course-route.html', icon: '关', title: '六关学习路线 · 电气自动化入门', sub: '6 关、34 课时、146 小节：只提取课程里的学习路线，每课带教学目标与一句话总结', kind: '页面', hay: '六关 课程 大纲 路线 学习路线 入门 电气自动化 关卡 课时 教学目标 总结 course route'.toLowerCase() },
     { type: 'link', href: 'commissioning.html', icon: '⚙', title: '设备架线调试流程', sub: '11 步：定点定位 / 通电通气 / IO 与轴点位 / 仪表 / 视觉 / 数据 / 通讯 / 跑料 / 联机 / CT / 外观', kind: '页面', hay: '架线 架设 调试 流程 定点定位 脚杯 水平 通电 通气 通气压 io 点位 轴 示教 回原 千分表 视觉 数据收集 通讯 跑料 联机 ct 优化 外观 标签 走线 非标'.toLowerCase() },
   ].map(function (it) { return Object.assign({}, it, { hay: ((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.hay || '')).toLowerCase() }); });
 

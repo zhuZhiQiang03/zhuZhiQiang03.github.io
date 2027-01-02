@@ -82,7 +82,7 @@
       "name": "PLC 学习路线导图",
       "short_name": "学习导图",
       "url": "/plc-roadmap.html",
-      "description": "6 个阶段、7 份资料的可交互思维导图"
+      "description": "6 个阶段、7 个学习模块的可交互思维导图"
     },
     {
       "name": "设备架线调试流程",
@@ -94,7 +94,7 @@
       "name": "英语双语阅读",
       "short_name": "双语阅读",
       "url": "/english-reading.html",
-      "description": "新概念英语第二册 60 篇课文，逐句英汉对照"
+      "description": "60 篇英语课文，逐句英汉对照"
     },
     {
       "name": "六关学习路线",

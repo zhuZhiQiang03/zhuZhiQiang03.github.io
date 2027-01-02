@@ -1,11 +1,11 @@
-/* 由《PLC 面试问题汇总》第 1 版 / 第 2 版 / 第 2 版答案三份资料整理，原作者：余工工工工（B 站 / 抖音） */
+/* PLC 面试题库数据：300 题，资料来源网络整理 */
 window.PLC_INTERVIEW = {
  "updated": "2026-12-31",
- "source": "余工工工工（B 站 / 抖音）",
+ "source": "网络整理",
  "groups": [
   {
    "id": "elec",
-   "book": "第1版",
+   "book": "基础篇",
    "title": "电气元件",
    "short": "电气元件",
    "items": [
@@ -608,7 +608,7 @@ window.PLC_INTERVIEW = {
   },
   {
    "id": "prog1",
-   "book": "第1版",
+   "book": "基础篇",
    "title": "编程 · 难度 1",
    "short": "编程·难度1",
    "items": [
@@ -791,7 +791,7 @@ window.PLC_INTERVIEW = {
   },
   {
    "id": "prog2",
-   "book": "第1版",
+   "book": "基础篇",
    "title": "编程 · 难度 2（无答案）",
    "short": "编程·难度2",
    "items": [
@@ -929,7 +929,7 @@ window.PLC_INTERVIEW = {
   },
   {
    "id": "field",
-   "book": "第1版",
+   "book": "基础篇",
    "title": "现场排查",
    "short": "现场排查",
    "items": [
@@ -1022,9 +1022,9 @@ window.PLC_INTERVIEW = {
   },
   {
    "id": "v2",
-   "book": "第2版",
+   "book": "进阶篇",
    "title": "编程 100+ 题（含答案）",
-   "short": "第2版·编程",
+   "short": "编程·进阶",
    "items": [
     {
      "n": 1,

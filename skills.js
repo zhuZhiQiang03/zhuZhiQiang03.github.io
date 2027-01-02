@@ -174,7 +174,6 @@
           '<div class="sk-meta">' +
             '<span class="sk-stage-tag">' + esc(t.stage) + '</span>' +
             '<span class="sk-pill ' + st.cls + '">' + esc(t.statusText || st.label) + '</span>' +
-            '<span>作者：' + esc(t.author || '—') + '</span>' +
             '<span>形态：' + esc(t.form || '—') + '</span>' +
           '</div>' +
         '</div>' +

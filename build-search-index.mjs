@@ -105,7 +105,7 @@ if (CS && Array.isArray(CS.courses)) {
 // 11) 工控 Skill 列表
 const SK = loadWindow('skills-data.js').SKILLS_DATA;
 if (SK && Array.isArray(SK.tools)) {
-  SK.tools.forEach(t => add('skill', t.name, [t.desc, t.input, t.output, t.kw].join(' '), 'skills.html#skill-' + t.id, [t.stage, t.statusText, t.author].filter(Boolean).join(' · ')));
+  SK.tools.forEach(t => add('skill', t.name, [t.desc, t.input, t.output, t.kw].join(' '), 'skills.html#skill-' + t.id, [t.stage, t.statusText].filter(Boolean).join(' · ')));
 }
 
 // 11b) 数控专题（Siemens 资料链接）
@@ -121,13 +121,13 @@ if (CNC && Array.isArray(CNC.links)) {
   ['learn.html', '学习路线', '电工入门 / PLC 实战 / 数控与现场排故三条路线，每步配目标、知识点、实操任务、自测与进度'],
   ['resources.html', '资源中心', '仿真软件、博途、EPLAN、数控仿真、选型清单与资料领取'],
   ['courses.html', '视频课程', '电工基础入门、西门子 PLC 基础、PLC 编程实战、变频器与伺服控制、电气故障排查、数控维修基础 · 筹备中'],
-  ['plc-interview.html', 'PLC 面试题库', '电气元件 / 编程 / 现场排查 300 题，第 2 版含答案'],
+  ['plc-interview.html', 'PLC 面试题库', '电气元件 / 编程 / 现场排查 300 题，含答案与解析'],
   ['electrical-terms.html', '电气名词解释', '105 个电气名词：电工基础 / 电力系统 / 电机 / 开关 / 接地 / 继电保护'],
-  ['plc-roadmap.html', 'PLC 学习路线导图', '6 个阶段 × 7 份资料：思维导图可展开搜索'],
+  ['plc-roadmap.html', 'PLC 学习路线导图', '6 个阶段 × 7 个学习模块：思维导图可展开搜索'],
   ['commissioning.html', '设备架线调试流程', '11 步现场手册：定点定位 / 通电通气 / IO 与轴点位 / 仪表 / 视觉 / 数据 / 通讯 / 跑料 / 联机 / CT / 外观'],
   ['course-route.html', '六关学习路线', '6 关 34 课时 146 小节，每课带教学目标与一句话总结'],
   ['english.html', '工控电气英语词汇库', '14 个分类、1,238 个词条，支持发音与导出'],
-  ['english-reading.html', '英语双语阅读', '新概念英语第二册 60 篇、607 句英汉逐句对照'],
+  ['english-reading.html', '英语双语阅读', '60 篇课文、607 句英汉逐句对照'],
   ['cnc.html', '数控维修调试小工具', '840D / 828D / ONE 报警、M 代码、PLC 信号与资料入口'],
   ['about.html', '关于我', '我的经历时间线、现在在做什么、合作方式与联系方式'],
   ['stats.html', '数据看板', '平台对比、更新节奏、播放 Top 10 与内容结构'],

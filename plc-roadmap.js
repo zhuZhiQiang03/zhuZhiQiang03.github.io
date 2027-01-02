@@ -55,7 +55,7 @@
   MODS.forEach(function (m) { TOTAL_NODES += m.root.count; });
 
   var overviewRoot = {
-    t: D.title || 'PLC 学习路线', d: '6 个阶段 · ' + MODS.length + ' 份资料 · ' + TOTAL_NODES + ' 个知识点',
+    t: D.title || 'PLC 学习路线', d: '6 个阶段 · ' + MODS.length + ' 个学习模块 · ' + TOTAL_NODES + ' 个知识点',
     m: false, c: MODS.map(function (m) { return m.root; }),
     id: '__root', depth: -1, parent: null, mod: null, roof: false,
     overview: true, count: TOTAL_NODES + 1, hay: ''
@@ -95,7 +95,7 @@
   if (statsEl) {
     statsEl.innerHTML =
       '<div class="qi-stat"><b>' + STAGES.length + '</b><span>个学习阶段</span></div>' +
-      '<div class="qi-stat"><b>' + MODS.length + '</b><span>份原资料</span></div>' +
+      '<div class="qi-stat"><b>' + MODS.length + '</b><span>个学习模块</span></div>' +
       '<div class="qi-stat qi-stat-total"><b>' + TOTAL_NODES + '</b><span>个知识节点</span></div>';
  }
 
@@ -141,7 +141,7 @@
           '<p class="rm-card-lead">' + esc(s.tagline) + '</p>' +
           '<ul class="rm-pts">' + pts + '</ul>' +
           '<div class="rm-card-foot">' +
-            '<div class="rm-mods"><span class="rm-mods-k">对应资料</span>' + mods + '</div>' +
+            '<div class="rm-mods"><span class="rm-mods-k">对应模块</span>' + mods + '</div>' +
             '<button type="button" class="btn sm rm-done-btn" data-stage="' + s.id + '" aria-pressed="' + (isDone ? 'true' : 'false') + '">' + (isDone ? '✓ 已学完' : '标记已学完') + '</button>' +
           '</div>' +
         '</div>' +
@@ -546,8 +546,8 @@
     }
     if (crumbEl) {
       crumbEl.textContent = state.focus
-        ? ('资料 ' + modById[state.focus].no + ' · ' + modById[state.focus].title)
-        : ('总览 · ' + MODS.length + ' 份资料');
+        ? ('模块 ' + modById[state.focus].no + ' · ' + modById[state.focus].title)
+        : ('总览 · ' + MODS.length + ' 个学习模块');
     }
   }
 
@@ -651,7 +651,7 @@
     if (!countEl) return;
     countEl.textContent = state.q
       ? ('匹配 ' + state.matches.length + ' 个节点')
-      : ('共 ' + MODS.length + ' 份资料 · ' + TOTAL_NODES + ' 个知识点');
+      : ('共 ' + MODS.length + ' 个学习模块 · ' + TOTAL_NODES + ' 个知识点');
   }
 
   function jumpMatch(i) {
@@ -762,7 +762,7 @@
       html += '<details class="rm-mod' + (rootHit ? ' is-hit' : '') + '" style="--c:' + m.color + '" data-mod="' + m.id + '" open>' +
         '<summary><span class="rm-modno">' + esc(m.no) + '</span><span class="rm-modtitle">' + (rootHit ? hl(m.title) : esc(m.title)) + '</span><span class="rm-modmeta">' + meta + '</span><span class="rm-moddesc">' + hl(m.desc) + '</span></summary>' +
         '<ul class="rm-tree">' + body + '</ul>' +
-        '<p class="rm-modsrc">原资料：' + esc(m.source) + ' · ' + esc(m.tag) + '</p>' +
+        '<p class="rm-modsrc">来源：网络整理' + (m.tag ? ' · ' + esc(m.tag) : '') + '</p>' +
       '</details>';
     });
     listEl.innerHTML = html;
@@ -966,7 +966,7 @@
   }
 
   /* ============================================================
-   * 14. 滚动到模块（阶段卡片里的「对应资料」）
+   * 14. 滚动到模块（阶段卡片里的「对应模块」）
    * ============================================================ */
   function goToModule(id) {
     if (!modById[id]) return;

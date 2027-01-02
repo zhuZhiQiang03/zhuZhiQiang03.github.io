@@ -115,7 +115,7 @@
     get: { version: '资料合集与群说明，以公众号原文为准', badge: '资料' }
   };
   var CHECKED = D.updatedAt || '2026-12-20';
-  var LICENSE = '原作者公开免费分享；以原视频 / 原文说明为准，本站不提供安装包，请勿用于商业转售';
+  var LICENSE = '网络公开资料整理，仅供学习交流；本站不提供安装包，请勿用于商业转售';
   var STATUS_TEXT = '入口可用 · 跳转外部平台（以实际访问为准）';
   var rsState = { q: '', cat: 'all' };
 
@@ -133,7 +133,7 @@
         '<p class="rs-desc">' + esc(g.desc) + '</p>' +
         '<dl class="rs-facts">' +
           '<div><dt>适用软件版本</dt><dd>' + esc(facts.version) + '</dd></div>' +
-          '<div><dt>来源</dt><dd>B站 / 抖音 / 小红书视频与公众号原文（点击条目跳转外部平台 ↗）</dd></div>' +
+          '<div><dt>来源</dt><dd>网络整理（点击条目跳转外部平台查看原文 ↗）</dd></div>' +
           '<div><dt>授权说明</dt><dd>' + esc(LICENSE) + '</dd></div>' +
           '<div><dt>最后核验</dt><dd>数据快照 ' + esc(CHECKED) + '（站内入口可用，外部平台状态以实际访问为准）</dd></div>' +
           '<div><dt>当前状态</dt><dd>' + esc(STATUS_TEXT) + '</dd></div>' +

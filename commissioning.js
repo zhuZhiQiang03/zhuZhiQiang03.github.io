@@ -54,7 +54,7 @@
   if (STATS) {
     STATS.innerHTML =
       '<div class="qi-stat"><b>' + STEPS.length + '</b><span>个调试步骤</span></div>' +
-      '<div class="qi-stat"><b>' + (D.slides || 33) + '</b><span>页原课件</span></div>' +
+      '<div class="qi-stat"><b>' + (D.slides || 33) + '</b><span>页资料</span></div>' +
       '<div class="qi-stat"><b>' + INSTR + '</b><span>种常用仪器仪表</span></div>' +
       '<div class="qi-stat"><b>' + POINTS + '</b><span>条操作要点</span></div>' +
       '<div class="qi-stat qi-stat-total"><b>' + FIG_COUNT + '</b><span>张现场配图</span></div>';

@@ -1,4 +1,4 @@
-/* 英语双语阅读页（english-reading.html）：新概念英语第二册 60 篇 · 逐句英汉对照
+/* 英语双语阅读页（english-reading.html）：60 篇课文 · 逐句英汉对照
  * 依赖：page-common.js（window.ZHU）、english-reading-data.js（window.ENGLISH_READING） */
 (function () {
   'use strict';

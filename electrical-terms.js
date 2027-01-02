@@ -123,7 +123,7 @@
   function cardHtml(it) {
     var isKnown = !!known[it.n];
     var h = '<article class="et-card' + (isKnown ? ' known' : '') + '" id="term-' + it.n + '" data-n="' + it.n + '">';
-    h += '<div class="et-top"><span class="et-no" title="原资料编号">' + pad(it.n) + '</span>' +
+    h += '<div class="et-top"><span class="et-no" title="条目编号">' + pad(it.n) + '</span>' +
       '<h3 class="et-term">' + mark(it.term) + '</h3>';
     if (it.aka) h += '<span class="et-aka">又称「' + mark(it.aka) + '」</span>';
     h += '<span class="et-spacer"></span>' +

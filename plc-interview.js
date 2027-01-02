@@ -151,9 +151,9 @@
     var isKnown = !!known[it.id];
     var hasA = !!it.a;
     var h = '<article class="qi-card' + (isKnown ? ' known' : '') + '" id="qi-' + it.id + '" data-id="' + it.id + '">';
-    h += '<div class="qi-top"><span class="qi-meta">' + esc(it.book) + ' · ' + esc(it.book === '第2版' ? it.gtitle : it.gshort) + ' · 第 ' + it.n + ' 题</span>' +
+    h += '<div class="qi-top"><span class="qi-meta">' + esc(it.book) + ' · ' + esc(it.g === 'v2' ? it.gtitle : it.gshort) + ' · 第 ' + it.n + ' 题</span>' +
       '<span class="qi-spacer"></span>' +
-      (hasA ? '' : '<span class="qi-tag">原资料无答案</span>') +
+      (hasA ? '' : '<span class="qi-tag">暂无答案</span>') +
       '<button class="btn sm qi-known-btn" type="button" data-known aria-pressed="' + (isKnown ? 'true' : 'false') + '">' + (isKnown ? '已掌握 ✓' : '标记已掌握') + '</button></div>';
     h += '<div class="qi-q">' + esc(it.q) + '</div>';
     h += figureHtml(it.img, it.imgAlt, 'q');
@@ -164,7 +164,7 @@
         (isOpen ? renderAnswer(it.a) : '') +
         figureHtml(it.aimg, it.aimgAlt, 'a') + '</div>';
     } else {
-      h += '<p class="qi-note">原资料这部分只有题目、没有附答案，建议先自己写一遍思路，再对照第 2 版编程题的同类问法。</p>';
+      h += '<p class="qi-note">这部分目前只有题目、没有附答案，建议先自己写一遍思路，再对照进阶篇编程题里的同类问法。</p>';
     }
     h += '</article>';
     return h;
