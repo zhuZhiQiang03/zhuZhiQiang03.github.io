@@ -53,6 +53,18 @@
   }
   function pad3(n) { return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
   function imgUrl(cid, n) { return 'assets/training/' + cid + '/p' + pad3(n) + '.webp'; }
+  /* 更新「看原图」链接：当前页高清原图，新标签页直接打开 */
+  function syncOrig() {
+    var c = byId[state.cid];
+    if (!c) return;
+    var href = imgUrl(state.cid, state.page);
+    var label = c.short + ' 第 ' + state.page + ' 页高清原图（新标签页打开）';
+    var ids = ['trOrig', 'trLbOrig'], i, a;
+    for (i = 0; i < ids.length; i++) {
+      a = $(ids[i]);
+      if (a) { a.href = href; a.title = label; a.setAttribute('aria-label', label); }
+    }
+  }
   function pagesOf(cid) { return PAGE_CACHE[cid] || null; }
   function pageOf(cid, n) {
     var list = pagesOf(cid);
@@ -236,6 +248,7 @@
 
   var imgRetry = 0;
   function showImage(cid, n, force) {
+    syncOrig();
     var img = $('trImg');
     var loading = $('trLoading');
     var c = byId[cid];
@@ -457,6 +470,7 @@
     var c = byId[state.cid];
     var n = state.page;
     var p = pageOf(state.cid, n);
+    syncOrig();
     if (img) {
       img.src = imgUrl(state.cid, n);
       img.alt = c.short + ' 第 ' + n + ' 页' + (p ? '：' + p.t : '');

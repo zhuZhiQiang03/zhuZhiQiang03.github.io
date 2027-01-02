@@ -480,7 +480,7 @@
     }
   }
 
-  /* ---------- 6. 动态背景：极光光带 + 星云光晕 + 星尘 + 指针柔光（canvas，随主题取色，跟随背景音乐律动） ---------- */
+  /* ---------- 6. 动态背景：极光光带 + 星云光晕 + 星尘 + 指针/触摸追光（canvas，随主题取色，跟随背景音乐律动） ---------- */
   var bgFx = null;                 /* 背景音乐联动接口：bgFx.pulse(0..1) / bgFx.mood(0|1|2|3|null) */
   var BG_MOODS = [[1.34, 0.76, 0.70], [0.60, 1.32, 0.86], [0.72, 0.92, 1.36], [1.14, 1.10, 0.84]];  /* 暖（落日/晨光）/ 蓝（星河/静夜）/ 青（萤火/流水）/ 暖蓝交融（旧日回响） */
   function initBgFx() {
@@ -492,32 +492,28 @@
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (reduce) return;
     var root = document.documentElement;
-    var fine = false;
-    try { fine = window.matchMedia('(pointer: fine)').matches; } catch (e) {}
-    var ptr = { x: 0.5, y: 0.34 };
+    var IDLE_MS = 2600;              /* 超过这个时间没有操作，追光自动漫游（手机端未触摸时也是漫游态） */
+    var ptr = { x: 0.5, y: 0.38, lx: 0.5, ly: 0.38, last: -1e9 };
+    var touchUsed = false;
 
-    /* 6.1 鼠标视差：CSS 极光层轻微位移（仅精确指针设备） */
-    if (fine) {
-      var ax = 0, ay = 0, tx = 0, ty = 0, rafA = 0;
-      var stepA = function () {
-        rafA = 0;
-        ax += (tx - ax) * 0.09;
-        ay += (ty - ay) * 0.09;
-        root.style.setProperty('--bg-px', ax.toFixed(2) + 'px');
-        root.style.setProperty('--bg-py', ay.toFixed(2) + 'px');
-        if (Math.abs(tx - ax) > 0.05 || Math.abs(ty - ay) > 0.05) rafA = requestAnimationFrame(stepA);
-      };
-      var onMove = function (e) {
-        if (e.pointerType === 'touch') return;
-        tx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * -20;
-        ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * -14;
-        if (!rafA) rafA = requestAnimationFrame(stepA);
-      };
-      document.addEventListener('pointermove', onMove, { passive: true });
-      document.addEventListener('mouseleave', function () { tx = 0; ty = 0; if (!rafA) rafA = requestAnimationFrame(stepA); });
+    /* 6.1 指针 / 触摸视差：CSS 极光层轻微位移（鼠标幅度大，触摸幅度小，始终有阻尼过渡） */
+    var cssX = 0, cssY = 0, cssTX = 0, cssTY = 0, cssRaf = 0;
+    function stepCss() {
+      cssRaf = 0;
+      cssX += (cssTX - cssX) * 0.12;
+      cssY += (cssTY - cssY) * 0.12;
+      root.style.setProperty('--bg-px', cssX.toFixed(2) + 'px');
+      root.style.setProperty('--bg-py', cssY.toFixed(2) + 'px');
+      if (Math.abs(cssTX - cssX) > 0.05 || Math.abs(cssTY - cssY) > 0.05) cssRaf = requestAnimationFrame(stepCss);
     }
+    function setCssTarget(nx, ny, amp) {
+      cssTX = (nx - 0.5) * -26 * amp;
+      cssTY = (ny - 0.5) * -18 * amp;
+      if (!cssRaf) cssRaf = requestAnimationFrame(stepCss);
+    }
+    document.addEventListener('mouseleave', function () { cssTX = 0; cssTY = 0; if (!cssRaf) cssRaf = requestAnimationFrame(stepCss); });
 
-    /* 6.2 画布：低分辨率极光层放大铺满 + 全分辨率星尘 */
+    /* 6.2 画布：低分辨率极光层放大铺满 + 全分辨率星尘与追光 */
     var cv = document.createElement('canvas');
     cv.id = 'bgFx';
     cv.className = 'bg-fx';
@@ -536,7 +532,7 @@
     if (!actx) return;
 
     var AUR = 0.2;                     /* 极光层离屏比例：越小越柔，也更省电 */
-    var W = 0, H = 0, DPR = 1, AW = 0, AH = 0, raf = 0, last = 0, running = false;
+    var W = 0, H = 0, DPR = 1, AW = 0, AH = 0, raf = 0, last = 0, running = false, mobile = false;
     var light = root.getAttribute('data-theme') === 'light';
     var TH = null;                     /* 当前主题色板 */
 
@@ -557,12 +553,12 @@
 
     function themePack() {
       return light
-        ? { rgb: ['226,132,44', '88,132,236', '36,168,148'], mix: 'source-over', m: 0.44, glow: '255,150,60', glowA: 0.05, starCols: ['176,104,24', '40,92,190', '16,132,116'], core: '96,118,150' }
-        : { rgb: ['255,170,70', '96,150,255', '46,204,180'], mix: 'lighter', m: 1, glow: '255,186,90', glowA: 0.075, starCols: ['255,176,46', '90,169,255', '53,208,170'], core: '255,255,255' };
+        ? { rgb: ['226,132,44', '88,132,236', '36,168,148'], mix: 'source-over', m: 0.44, glow: '255,150,60', glowA: 0.065, starCols: ['176,104,24', '40,92,190', '16,132,116'], core: '96,118,150' }
+        : { rgb: ['255,170,70', '96,150,255', '46,204,180'], mix: 'lighter', m: 1, glow: '255,186,90', glowA: 0.10, starCols: ['255,176,46', '90,169,255', '53,208,170'], core: '255,255,255' };
     }
 
-    /* 星尘：预渲染精灵，按主题换色 */
-    var sprites = [], spCore = null, parts = [];
+    /* 星尘与追光精灵：预渲染，按主题换色 */
+    var sprites = [], spCore = null, glowSprite = null, parts = [];
     function makeSprite(rgb, isCore) {
       var sp = document.createElement('canvas');
       sp.width = sp.height = 64;
@@ -577,10 +573,25 @@
       c.fillRect(0, 0, 64, 64);
       return sp;
     }
+    function makeGlow(rgb) {
+      var sp = document.createElement('canvas');
+      sp.width = sp.height = 128;
+      var c = sp.getContext('2d');
+      if (!c) return sp;
+      var g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(' + rgb + ',0.58)');
+      g.addColorStop(0.32, 'rgba(' + rgb + ',0.24)');
+      g.addColorStop(0.68, 'rgba(' + rgb + ',0.07)');
+      g.addColorStop(1, 'rgba(' + rgb + ',0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 128, 128);
+      return sp;
+    }
     function buildSprites() {
       TH = themePack();
       sprites = TH.starCols.map(function (c) { return makeSprite(c, false); });
       spCore = makeSprite(TH.core, !light);
+      glowSprite = makeGlow(TH.glow);
     }
     function makeParticle(anywhere) {
       var big = Math.random() < (light ? 0.05 : 0.12);
@@ -600,23 +611,68 @@
     function resize() {
       DPR = Math.min(2, window.devicePixelRatio || 1);
       W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+      mobile = W < 760;
       cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       AW = Math.max(48, Math.round(W * AUR)); AH = Math.max(48, Math.round(H * AUR));
       aur.width = AW; aur.height = AH;
-      var target = W < 760 ? 22 : 46;
+      var target = mobile ? 22 : 46;
       while (parts.length < target) parts.push(makeParticle(true));
       if (parts.length > target) parts.length = target;
     }
 
-    /* 6.3 逐帧绘制：极光层（光晕 + 光带 + 指针柔光）→ 铺满 → 星尘 → 大星点连线 */
+    /* 6.3 跟随输入：鼠标移动 / 触摸拖动都会更新追光位置，并在轨迹上留下光点与涟漪 */
     var pulseT = 0, pulseCur = 0, moodT = null, moodCur = [1, 1, 1];
-    var gx = 0.5, gy = 0.34;
+    var gx = 0.5, gy = 0.38, idleMix = 1, hotCur = 0;
+    var sparks = [], ripples = [];
+
+    function spawnSpark(nx, ny, count) {
+      var max = mobile ? 10 : 24, i;
+      for (i = 0; i < count; i++) {
+        if (sparks.length >= max) sparks.shift();
+        var life = 0.65 + Math.random() * 0.75;
+        sparks.push({
+          x: nx + (Math.random() - 0.5) * 0.014,
+          y: ny + (Math.random() - 0.5) * 0.014,
+          vx: (Math.random() - 0.5) * 0.000055,
+          vy: -0.000025 - Math.random() * 0.00005,
+          life: life, max: life,
+          r: (mobile ? 6 : 8) + Math.random() * 10,
+          ci: Math.random() < 0.45 ? -1 : (Math.random() < 0.6 ? 0 : (Math.random() < 0.5 ? 1 : 2))
+        });
+      }
+    }
+    function addRipple(nx, ny) {
+      var now = performance.now(), i, r;
+      for (i = 0; i < ripples.length; i++) {
+        r = ripples[i];
+        if (now - r.t0 < 120 && Math.abs(r.x - nx) < 0.03 && Math.abs(r.y - ny) < 0.03) return;
+      }
+      if (ripples.length >= 3) ripples.shift();
+      ripples.push({ x: nx, y: ny, t0: now, dur: 1500 });
+    }
+    function markInput(x, y, isTouch) {
+      if (!W || !H) return;
+      var nx = Math.max(0, Math.min(1, x / W));
+      var ny = Math.max(0, Math.min(1, y / H));
+      var dx = (nx - ptr.lx) * W, dy = (ny - ptr.ly) * H;
+      var moved = Math.sqrt(dx * dx + dy * dy);
+      ptr.x = nx; ptr.y = ny; ptr.last = performance.now();
+      if (isTouch) touchUsed = true;
+      setCssTarget(nx, ny, isTouch ? 0.55 : 1);
+      if (moved > (isTouch ? 26 : 15)) {
+        ptr.lx = nx; ptr.ly = ny;
+        spawnSpark(nx, ny, isTouch ? 1 : 2);
+      }
+    }
+
+    /* 6.4 逐帧绘制：极光层（光晕 + 光带 + 追光 + 涟漪）→ 铺满 → 星尘（近光吸附）→ 光点与连线 */
     function drawAurora(now) {
-      var p = TH, M = p.m * (1 + pulseCur * 0.22), maxA = Math.max(AW, AH), i, b, mb;
+      var pal = TH, M = pal.m * (1 + pulseCur * 0.22), maxA = Math.max(AW, AH), i, b, mb;
       actx.globalAlpha = 1;
+      actx.globalCompositeOperation = 'source-over';
       actx.clearRect(0, 0, AW, AH);
-      actx.globalCompositeOperation = p.mix;
+      actx.globalCompositeOperation = pal.mix;
       for (i = 0; i < BLOBS.length; i++) {
         b = BLOBS[i]; mb = moodCur[b.ci];
         var x = (b.x + Math.sin(now * b.sp + b.ph) * b.ax) * AW;
@@ -625,10 +681,10 @@
         var a = b.a * M * mb;
         if (a <= 0.002) continue;
         var g = actx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, 'rgba(' + p.rgb[b.ci] + ',' + a.toFixed(3) + ')');
-        g.addColorStop(0.36, 'rgba(' + p.rgb[b.ci] + ',' + (a * 0.5).toFixed(3) + ')');
-        g.addColorStop(0.7, 'rgba(' + p.rgb[b.ci] + ',' + (a * 0.14).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(' + p.rgb[b.ci] + ',0)');
+        g.addColorStop(0, 'rgba(' + pal.rgb[b.ci] + ',' + a.toFixed(3) + ')');
+        g.addColorStop(0.36, 'rgba(' + pal.rgb[b.ci] + ',' + (a * 0.5).toFixed(3) + ')');
+        g.addColorStop(0.7, 'rgba(' + pal.rgb[b.ci] + ',' + (a * 0.14).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + pal.rgb[b.ci] + ',0)');
         actx.fillStyle = g;
         actx.fillRect(x - r, y - r, r * 2, r * 2);
       }
@@ -646,24 +702,47 @@
         actx.rotate(rot);
         actx.scale(1, ry / rx);
         var bg2 = actx.createRadialGradient(0, 0, 0, 0, 0, rx);
-        bg2.addColorStop(0, 'rgba(' + p.rgb[b.ci] + ',' + ba.toFixed(3) + ')');
-        bg2.addColorStop(0.45, 'rgba(' + p.rgb[b.ci] + ',' + (ba * 0.42).toFixed(3) + ')');
-        bg2.addColorStop(0.8, 'rgba(' + p.rgb[b.ci] + ',' + (ba * 0.10).toFixed(3) + ')');
-        bg2.addColorStop(1, 'rgba(' + p.rgb[b.ci] + ',0)');
+        bg2.addColorStop(0, 'rgba(' + pal.rgb[b.ci] + ',' + ba.toFixed(3) + ')');
+        bg2.addColorStop(0.45, 'rgba(' + pal.rgb[b.ci] + ',' + (ba * 0.42).toFixed(3) + ')');
+        bg2.addColorStop(0.8, 'rgba(' + pal.rgb[b.ci] + ',' + (ba * 0.10).toFixed(3) + ')');
+        bg2.addColorStop(1, 'rgba(' + pal.rgb[b.ci] + ',0)');
         actx.fillStyle = bg2;
         actx.fillRect(-rx, -rx, rx * 2, rx * 2);
         actx.restore();
       }
-      /* 指针柔光：跟随鼠标慢慢游走，音乐响起时略微增强 */
-      var gr = 0.40 * maxA * (1 + pulseCur * 0.08);
+      /* 追光（指针柔光）：跟随鼠标 / 触摸（空闲时自动漫游）的暖色柔光，内层更亮、外层更大，移动时更明显 */
       var qx = gx * AW, qy = gy * AH;
-      var ga = p.glowA * (1 + pulseCur * 0.9);
+      var gr = 0.46 * maxA * (1 + pulseCur * 0.10);
+      var ga = pal.glowA * (0.85 + hotCur * 0.75) * (1 + pulseCur * 0.9) * (1 + 0.06 * Math.sin(now * 0.0021));
       var pg = actx.createRadialGradient(qx, qy, 0, qx, qy, gr);
-      pg.addColorStop(0, 'rgba(' + p.glow + ',' + ga.toFixed(3) + ')');
-      pg.addColorStop(0.5, 'rgba(' + p.glow + ',' + (ga * 0.38).toFixed(3) + ')');
-      pg.addColorStop(1, 'rgba(' + p.glow + ',0)');
+      pg.addColorStop(0, 'rgba(' + pal.glow + ',' + ga.toFixed(3) + ')');
+      pg.addColorStop(0.5, 'rgba(' + pal.glow + ',' + (ga * 0.38).toFixed(3) + ')');
+      pg.addColorStop(1, 'rgba(' + pal.glow + ',0)');
       actx.fillStyle = pg;
       actx.fillRect(qx - gr, qy - gr, gr * 2, gr * 2);
+      var cr = 0.17 * maxA * (1 + pulseCur * 0.2 + hotCur * 0.15);
+      var pg2 = actx.createRadialGradient(qx, qy, 0, qx, qy, cr);
+      pg2.addColorStop(0, 'rgba(' + pal.glow + ',' + (ga * 0.8).toFixed(3) + ')');
+      pg2.addColorStop(0.55, 'rgba(' + pal.glow + ',' + (ga * 0.26).toFixed(3) + ')');
+      pg2.addColorStop(1, 'rgba(' + pal.glow + ',0)');
+      actx.fillStyle = pg2;
+      actx.fillRect(qx - cr, qy - cr, cr * 2, cr * 2);
+      /* 涟漪：点击 / 触摸时扩散的柔光环 */
+      for (i = 0; i < ripples.length; i++) {
+        var rp = ripples[i];
+        var rpAge = (now - rp.t0) / rp.dur;
+        if (rpAge < 0 || rpAge >= 1) continue;
+        var rr = (0.05 + 0.40 * rpAge) * maxA;
+        var ra = Math.pow(1 - rpAge, 1.7) * 0.30 * (hotCur * 0.5 + 0.5);
+        actx.save();
+        actx.globalCompositeOperation = pal.mix;
+        actx.strokeStyle = 'rgba(' + pal.glow + ',' + ra.toFixed(3) + ')';
+        actx.lineWidth = Math.max(1, 4.2 * (1 - rpAge));
+        actx.beginPath();
+        actx.arc(rp.x * AW, rp.y * AH, rr, 0, Math.PI * 2);
+        actx.stroke();
+        actx.restore();
+      }
     }
 
     function frame(now) {
@@ -676,8 +755,17 @@
         var mt = moodT ? moodT[m] : 1;
         moodCur[m] += (mt - moodCur[m]) * 0.025;
       }
-      gx += (ptr.x - gx) * 0.045;
-      gy += (ptr.y - gy) * 0.045;
+      /* 空闲漫游：Lissajous 轨迹在画面上缓慢游走；输入到来时快速跟手，松开后慢慢回到漫游 */
+      var idleOn = (now - ptr.last) > IDLE_MS;
+      idleMix += ((idleOn ? 1 : 0) - idleMix) * (idleOn ? 0.02 : 0.12);
+      var autoX = 0.5 + 0.24 * Math.sin(now * 0.00011) + 0.10 * Math.sin(now * 0.00027 + 1.1);
+      var autoY = 0.42 + 0.19 * Math.sin(now * 0.00014 + 1.3) + 0.07 * Math.cos(now * 0.00033);
+      var tx = idleMix * autoX + (1 - idleMix) * ptr.x;
+      var ty = idleMix * autoY + (1 - idleMix) * ptr.y;
+      var ease = 1 - Math.pow(0.90, dt / 16.67);
+      gx += (tx - gx) * ease;
+      gy += (ty - gy) * ease;
+      hotCur += (((now - ptr.last) < 1000 ? 1 : 0) - hotCur) * 0.06;
 
       drawAurora(now);
 
@@ -687,8 +775,38 @@
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(aur, 0, 0, W, H);
 
+      var fx = gx * W, fy = gy * H;
+      /* 追光光晕（全分辨率画布上再叠一层，跟随更清晰） */
+      if (glowSprite) {
+        var hs = (mobile ? 150 : 230) * (1 + pulseCur * 0.12);
+        ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+        ctx.globalAlpha = Math.min(1, (light ? 0.20 : 0.28) + hotCur * 0.10 + pulseCur * 0.10);
+        ctx.drawImage(glowSprite, fx - hs / 2, fy - hs / 2, hs, hs);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+      }
+
+      /* 追光星环：几颗小光点绕着追光缓慢旋转，移动 / 触摸时更亮，让跟随感更明确 */
+      var orbA = (0.20 + hotCur * 0.58 + pulseCur * 0.28) * (light ? 0.50 : 0.92);
+      if (orbA > 0.02) {
+        for (var oi = 0; oi < 6; oi++) {
+          var oa = now * (0.00026 + oi * 0.000045) * (oi % 2 ? -1 : 1) + oi * 1.07;
+          var or = (mobile ? 24 : 36) + oi * (mobile ? 7 : 11) + Math.sin(now * 0.0011 + oi) * 5;
+          var oxp = fx + Math.cos(oa) * or, oyp = fy + Math.sin(oa) * or * 0.82;
+          var osz = (mobile ? 7 : 9) + (oi % 3) * 3;
+          var osp = sprites[oi % 3];
+          if (!osp) continue;
+          ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+          ctx.globalAlpha = Math.max(0, Math.min(1, orbA * (0.5 + 0.5 * Math.sin(now * 0.0017 + oi * 1.9))));
+          ctx.drawImage(osp, oxp - osz / 2, oyp - osz / 2, osz, osz);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+      }
+
       var ox = gx - 0.5, oy = gy - 0.5, twBoost = 1 + pulseCur * 0.35;
       var bx = [], by = [], bi = [];
+      var reach = mobile ? 130 : 190;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         p.y -= p.vy * dt;
@@ -697,21 +815,53 @@
         var nx = p.x + Math.sin(now * p.w + p.ph) * p.sway;
         var px = (nx + ox * 0.024 * (0.4 + depth)) * W;
         var py = (p.y + oy * 0.02 * (0.4 + depth)) * H;
+        /* 靠近追光的星点会被轻轻吸过去并变亮，形成跟随感 */
+        var dx = px - fx, dy = py - fy;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var pull = 0;
+        if (dist < reach) {
+          pull = 1 - dist / reach;
+          if (dist > 0.01) {
+            var pk = pull * (mobile ? 9 : 15);
+            px -= dx / dist * pk;
+            py -= dy / dist * pk;
+          }
+        }
         var tw = 0.55 + 0.45 * Math.sin(now * p.tw + p.ph * 1.7);
         var size = p.r * (p.big ? 22 : 15);
         var sp = p.big ? sprites[p.ci] : spCore;
         if (!sp) continue;
-        ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha * tw * (p.big ? 1 : twBoost)));
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha * tw * (p.big ? 1 : twBoost) * (1 + pull * 0.95)));
         ctx.drawImage(sp, px - size / 2, py - size / 2, size, size);
         if (p.big && !light) { bx.push(px); by.push(py); bi.push(p.ci); }
       }
-      /* 大星点之间的极淡连线（星座感，仅深色桌面） */
-      if (W >= 900 && bx.length > 1) {
+
+      /* 光点拖尾：沿着移动轨迹淡出的细小光斑 */
+      if (sparks.length) {
+        for (var si = sparks.length - 1; si >= 0; si--) {
+          var sk = sparks[si];
+          sk.life -= dt / 1000;
+          if (sk.life <= 0) { sparks.splice(si, 1); continue; }
+          sk.x += sk.vx * dt; sk.y += sk.vy * dt;
+          var k2 = sk.life / sk.max;
+          var ss = sk.r * (0.6 + 0.7 * k2) * (mobile ? 2.1 : 2.5);
+          var ssp = sk.ci < 0 ? glowSprite : sprites[sk.ci];
+          if (!ssp) continue;
+          ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+          ctx.globalAlpha = Math.max(0, Math.min(1, k2 * (light ? 0.55 : 0.82)));
+          ctx.drawImage(ssp, sk.x * W - ss / 2, sk.y * H - ss / 2, ss, ss);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+      }
+
+      /* 大星点之间的极淡连线（星座感，仅深色桌面）+ 靠近追光的星点与追光连线 */
+      if (W >= 900 && !light && bx.length > 1) {
         ctx.lineWidth = 1;
         for (var a2 = 0; a2 < bx.length; a2++) {
           for (var b2 = a2 + 1; b2 < bx.length; b2++) {
-            var dx = bx[a2] - bx[b2], dy = by[a2] - by[b2];
-            var d2 = dx * dx + dy * dy;
+            var ddx = bx[a2] - bx[b2], ddy = by[a2] - by[b2];
+            var d2 = ddx * ddx + ddy * ddy;
             if (d2 > 21000) continue;
             var al = (1 - Math.sqrt(d2) / 145) * 0.12;
             if (al < 0.02) continue;
@@ -721,7 +871,27 @@
           }
         }
       }
+      if (bx.length) {
+        var lr = mobile ? 130 : 175;
+        for (var li = 0; li < bx.length; li++) {
+          var ldx = fx - bx[li], ldy = fy - by[li];
+          var ld = Math.sqrt(ldx * ldx + ldy * ldy);
+          if (ld > lr || ld < 1) continue;
+          var la = (1 - ld / lr) * (light ? 0.16 : 0.24);
+          if (la < 0.02) continue;
+          ctx.globalAlpha = la;
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(' + TH.rgb[bi[li]] + ',1)';
+          ctx.beginPath(); ctx.moveTo(bx[li], by[li]); ctx.lineTo(fx, fy); ctx.stroke();
+        }
+      }
       ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+
+      /* 清理过期的点击涟漪 */
+      for (var ri = ripples.length - 1; ri >= 0; ri--) {
+        if (now - ripples[ri].t0 >= ripples[ri].dur) ripples.splice(ri, 1);
+      }
       raf = requestAnimationFrame(frame);
     }
 
@@ -732,10 +902,25 @@
     }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
+    /* 鼠标移动 / 触摸滑动 / 点击与轻触都会驱动追光；全部 passive，不拦截滚动与点击 */
     document.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      ptr.x = e.clientX / W; ptr.y = e.clientY / H;
+      markInput(e.clientX, e.clientY, e.pointerType === 'touch' || e.pointerType === 'pen');
     }, { passive: true });
+    document.addEventListener('pointerdown', function (e) {
+      markInput(e.clientX, e.clientY, e.pointerType === 'touch' || e.pointerType === 'pen');
+      if (W && H) addRipple(e.clientX / W, e.clientY / H);
+    }, { passive: true });
+    function onTouchMove(e) {
+      var t = e.touches && e.touches[0];
+      if (t) markInput(t.clientX, t.clientY, true);
+    }
+    document.addEventListener('touchstart', function (e) {
+      onTouchMove(e);
+      var t = e.touches && e.touches[0];
+      if (t && W && H) addRipple(t.clientX / W, t.clientY / H);
+    }, { passive: true });
+    document.addEventListener('touchmove', onTouchMove, { passive: true });
+
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop(); else start();
     });
@@ -762,7 +947,16 @@
       mood: function (i) { moodT = (typeof i === 'number' && BG_MOODS[i]) ? BG_MOODS[i] : null; }
     };
     window.__bgFx = function () {
-      return { pulse: +pulseCur.toFixed(3), mood: [+moodCur[0].toFixed(2), +moodCur[1].toFixed(2), +moodCur[2].toFixed(2)], light: light, count: parts.length, bands: BANDS.length };
+      var now = performance.now();
+      return {
+        pulse: +pulseCur.toFixed(3),
+        mood: [+moodCur[0].toFixed(2), +moodCur[1].toFixed(2), +moodCur[2].toFixed(2)],
+        light: light, count: parts.length, bands: BANDS.length,
+        gx: +gx.toFixed(3), gy: +gy.toFixed(3),
+        idle: (now - ptr.last) > IDLE_MS, auto: +idleMix.toFixed(2),
+        hot: +hotCur.toFixed(2), sparks: sparks.length, ripples: ripples.length,
+        touch: touchUsed, mobile: mobile
+      };
     };
   }
 
