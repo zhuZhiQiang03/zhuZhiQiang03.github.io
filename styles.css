@@ -1909,3 +1909,42 @@ html[data-theme="light"] .bgm-toggle{box-shadow:0 8px 22px rgba(13,35,64,.16)}
   .bgm-panel{width:min(282px,calc(100vw - 28px));max-height:min(64vh,480px)}
   .bgm-toggle{width:44px;height:44px;font-size:20px}
 }
+
+
+/* ============================================================
+   2027-01-02 动态背景：极光光斑缓动 + 网格呼吸 + 鼠标视差 + 轻量光点
+   ============================================================ */
+:root{--aur-accent:19%;--aur-blue:20%;--aur-good:13%;--aur-warm:12%}
+html[data-theme="light"]{--aur-accent:12%;--aur-blue:13%;--aur-good:9%;--aur-warm:8%}
+.bg-grid{overflow:hidden}
+.bg-grid::before{
+  content:"";position:absolute;inset:-16%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38% 36% at 18% 24%,color-mix(in srgb,var(--accent) var(--aur-accent),transparent),transparent 68%),
+    radial-gradient(42% 40% at 84% 16%,color-mix(in srgb,var(--accent2) var(--aur-blue),transparent),transparent 70%),
+    radial-gradient(40% 38% at 72% 86%,color-mix(in srgb,var(--good) var(--aur-good),transparent),transparent 70%),
+    radial-gradient(36% 34% at 10% 84%,color-mix(in srgb,var(--accent-2) var(--aur-warm),transparent),transparent 70%);
+  translate:var(--bg-px,0px) var(--bg-py,0px);
+  animation:bgAurora 52s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+.bg-grid::after{
+  will-change:transform,opacity;
+  animation:bgGridDrift 38s ease-in-out infinite;
+}
+@keyframes bgAurora{
+  0%{transform:translate3d(-3%,-2%,0) scale(1) rotate(0deg);opacity:.62}
+  35%{transform:translate3d(2%,2%,0) scale(1.07) rotate(1.6deg);opacity:.9}
+  70%{transform:translate3d(-1%,3%,0) scale(1.04) rotate(-1.4deg);opacity:.75}
+  100%{transform:translate3d(3%,-1%,0) scale(1.1) rotate(1deg);opacity:.95}
+}
+@keyframes bgGridDrift{
+  0%{transform:translate3d(0,0,0) scale(1.04);opacity:.72}
+  50%{transform:translate3d(0,12px,0) scale(1.07);opacity:.95}
+  100%{transform:translate3d(0,0,0) scale(1.04);opacity:.72}
+}
+.bg-fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .bg-grid::before,.bg-grid::after{animation:none!important;translate:none!important}
+  .bg-fx{display:none}
+}

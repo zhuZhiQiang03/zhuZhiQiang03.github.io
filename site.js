@@ -355,7 +355,181 @@
     }
   }
 
-  function go() { initToTop(); initPrefetch(); initSW(); initSystemTheme(); initMusic(); }
+  /* ---------- 6. 动态背景：极光缓动 + 鼠标视差 + 轻量光点（canvas，随主题取色） ---------- */
+  function initBgFx() {
+    if (document.getElementById('bgFx')) return;
+    if (!document.querySelector('link[href*="styles.css"]')) return;
+    var bg = document.querySelector('.bg-grid');
+    if (!bg) return;
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) return;
+    var root = document.documentElement;
+    var fine = false;
+    try { fine = window.matchMedia('(pointer: fine)').matches; } catch (e) {}
+    var ptr = { x: 0.5, y: 0.5 };
+
+    /* 6.1 鼠标视差：极光层轻微位移（仅精确指针设备） */
+    if (fine) {
+      var ax = 0, ay = 0, tx = 0, ty = 0, rafA = 0;
+      var stepA = function () {
+        rafA = 0;
+        ax += (tx - ax) * 0.09;
+        ay += (ty - ay) * 0.09;
+        root.style.setProperty('--bg-px', ax.toFixed(2) + 'px');
+        root.style.setProperty('--bg-py', ay.toFixed(2) + 'px');
+        if (Math.abs(tx - ax) > 0.05 || Math.abs(ty - ay) > 0.05) rafA = requestAnimationFrame(stepA);
+      };
+      var onMove = function (e) {
+        if (e.pointerType === 'touch') return;
+        tx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * -20;
+        ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * -14;
+        if (!rafA) rafA = requestAnimationFrame(stepA);
+      };
+      document.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('mouseleave', function () { tx = 0; ty = 0; if (!rafA) rafA = requestAnimationFrame(stepA); });
+    }
+
+    /* 6.2 悬浮光点 canvas */
+    var cv = document.createElement('canvas');
+    cv.id = 'bgFx';
+    cv.className = 'bg-fx';
+    cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    if (!ctx) { if (cv.parentNode) cv.parentNode.removeChild(cv); return; }
+
+    var W = 0, H = 0, DPR = 1, raf = 0, last = 0, running = false;
+    var parts = [], sprites = [], palette = [];
+    var colorCache = {};
+    function toRgba(color, a) {
+      var key = color + '|' + a;
+      if (colorCache[key]) return colorCache[key];
+      try {
+        var c = document.createElement('canvas'); c.width = 1; c.height = 1;
+        var x = c.getContext('2d');
+        x.fillStyle = '#000'; x.fillStyle = color; x.fillRect(0, 0, 1, 1);
+        var d = x.getImageData(0, 0, 1, 1).data;
+        var out = 'rgba(' + d[0] + ',' + d[1] + ',' + d[2] + ',' + a + ')';
+        colorCache[key] = out;
+        return out;
+      } catch (e) { return color; }
+    }
+    function readColors() {
+      var cs = getComputedStyle(root);
+      return [
+        (cs.getPropertyValue('--accent') || '').trim() || '#ffb454',
+        (cs.getPropertyValue('--accent2') || '').trim() || '#5aa9ff',
+        (cs.getPropertyValue('--good') || '').trim() || '#35d0aa'
+      ];
+    }
+    function buildSprites() {
+      var colors = readColors();
+      palette = colors.map(function (c) { return toRgba(c, 1); });
+      sprites = colors.map(function (color) {
+        var sp = document.createElement('canvas'); sp.width = sp.height = 64;
+        var c = sp.getContext('2d');
+        var g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, toRgba(color, 0.95));
+        g.addColorStop(0.18, toRgba(color, 0.6));
+        g.addColorStop(0.48, toRgba(color, 0.18));
+        g.addColorStop(1, toRgba(color, 0));
+        c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+        return sp;
+      });
+    }
+    function makeParticle(anywhere) {
+      var depth = Math.random();
+      return {
+        x: Math.random(), y: anywhere ? Math.random() : 1.05,
+        r: 0.9 + Math.random() * 1.5 + depth * 0.7,
+        vy: 0.000012 + Math.random() * 0.000022,
+        sway: 0.008 + Math.random() * 0.026,
+        w: 0.00022 + Math.random() * 0.00038,
+        ph: Math.random() * Math.PI * 2,
+        tw: 0.0014 + Math.random() * 0.002,
+        alpha: 0.26 + Math.random() * 0.4,
+        depth: depth,
+        ci: Math.random() < 0.52 ? 0 : (Math.random() < 0.7 ? 1 : 2)
+      };
+    }
+    function resize() {
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var target = W < 760 ? 13 : (W < 1080 ? 19 : 26);
+      while (parts.length < target) parts.push(makeParticle(true));
+      if (parts.length > target) parts.length = target;
+    }
+    function frame(now) {
+      if (!running) return;
+      var dt = Math.min(50, Math.max(8, now - last));
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      var ox = ptr.x - 0.5, oy = ptr.y - 0.5;
+      var pos = [];
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.y -= p.vy * dt;
+        if (p.y < -0.06) { p.y = 1.06; p.x = Math.random(); }
+        var nx = p.x + Math.sin(now * p.w + p.ph) * p.sway;
+        var px = (nx + ox * 0.024 * (0.4 + p.depth)) * W;
+        var py = (p.y + oy * 0.02 * (0.4 + p.depth)) * H;
+        pos.push(px, py);
+        var tws = 0.6 + 0.4 * Math.sin(now * p.tw + p.ph * 1.7);
+        var sp = sprites[p.ci];
+        if (!sp) continue;
+        var size = p.r * 13;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha * tws));
+        ctx.drawImage(sp, px - size / 2, py - size / 2, size, size);
+      }
+      if (W >= 900 && parts.length) {
+        ctx.lineWidth = 1;
+        for (var a = 0; a < parts.length; a++) {
+          for (var b = a + 1; b < parts.length; b++) {
+            var dx = pos[a * 2] - pos[b * 2], dy = pos[a * 2 + 1] - pos[b * 2 + 1];
+            var d2 = dx * dx + dy * dy;
+            if (d2 < 12100) {
+              var al = (1 - Math.sqrt(d2) / 110) * 0.16;
+              if (al < 0.025) continue;
+              ctx.globalAlpha = al;
+              ctx.strokeStyle = palette[parts[a].ci];
+              ctx.beginPath(); ctx.moveTo(pos[a * 2], pos[a * 2 + 1]); ctx.lineTo(pos[b * 2], pos[b * 2 + 1]); ctx.stroke();
+            }
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (running) return;
+      running = true; last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+    document.addEventListener('pointermove', function (e) {
+      ptr.x = e.clientX / W; ptr.y = e.clientY / H;
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+    window.addEventListener('resize', function () {
+      clearTimeout(resize._t);
+      resize._t = setTimeout(resize, 180);
+    }, { passive: true });
+
+    buildSprites();
+    resize();
+    start();
+    try {
+      new MutationObserver(buildSprites).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    } catch (e) {}
+  }
+
+  function go() { initToTop(); initPrefetch(); initSW(); initSystemTheme(); initMusic(); initBgFx(); }
   if (document.readyState === 'complete') go();
   else window.addEventListener('load', go);
 })();
