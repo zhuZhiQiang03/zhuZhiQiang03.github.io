@@ -154,10 +154,10 @@
     if (!document.querySelector('link[href*="styles.css"]')) return;
     if (document.getElementById('bgmPlayer')) return;
     var TRACKS = [
-      { file: 'assets/music/sunset.mp3', title: '落日弥漫', sub: '落日余晖 · 抒情钢琴', mood: 0 },
+      { file: 'assets/music/sunset.mp3', title: '落日弥漫', sub: '落日余晖 · 纯钢琴', mood: 0 },
       { file: 'assets/music/galaxy.mp3', title: '星河', sub: '梦幻星河 · 钢琴与星铃', mood: 1 },
-      { file: 'assets/music/firefly.mp3', title: '萤火', sub: '夜色微光 · 钢琴与弦乐', mood: 2 },
-      { file: 'assets/music/memory.mp3', title: '旧日回响', sub: '回忆流淌 · 钢琴与弦乐', mood: 3 },
+      { file: 'assets/music/firefly.mp3', title: '萤火', sub: '夜色微光 · 纯钢琴与轻氛围', mood: 2 },
+      { file: 'assets/music/memory.mp3', title: '旧日回响', sub: '回忆流淌 · 纯钢琴与轻氛围', mood: 3 },
       { file: 'assets/music/morning.mp3', title: '晨光', sub: '温暖明亮 · 轻钢琴', mood: 0 },
       { file: 'assets/music/night.mp3', title: '静夜', sub: '安静舒缓 · 轻钢琴', mood: 1 },
       { file: 'assets/music/stream.mp3', title: '流水', sub: '流动轻柔 · 轻钢琴', mood: 2 }
