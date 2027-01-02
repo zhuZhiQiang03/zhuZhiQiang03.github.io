@@ -523,13 +523,12 @@
   let openMottoModal = null;
   let closeMottoModal = null;
   function anyModalOpen() {
-    return !$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || (!!$('#mottoModal') && !$('#mottoModal').hidden) || (!!$('#cmdk') && !$('#cmdk').hidden);
+    return !$('#qrModal').hidden || !$('#toolModal').hidden || !$('#deskModal').hidden || (!!$('#cmdk') && !$('#cmdk').hidden);
   }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return;
     let container = null;
     if (!$('#qrModal').hidden) container = $('#qrModal').querySelector('.modal-panel');
-    else if ($('#mottoModal') && !$('#mottoModal').hidden) container = $('#mottoModal').querySelector('.motto-panel');
     else if (!$('#toolModal').hidden) container = $('#toolModal').querySelector('.modal-panel');
     else if (!$('#deskModal').hidden) container = $('#deskModal').querySelector('.modal-panel');
     else if ($('#cmdk') && !$('#cmdk').hidden) container = $('#cmdk').querySelector('.cmdk-panel');
@@ -627,6 +626,7 @@
       ],
       calc: function (v) {
         if (!(v.p > 0 && v.cos1 > 0 && v.cos1 <= 1 && v.cos2 > 0 && v.cos2 <= 1)) return null;
+        if (v.cos2 <= v.cos1) return { rows: [{ label: '提示', value: '目标功率因数应高于当前功率因数', unit: '' }], warning: '请把目标功率因数设为大于当前值，例如当前 0.8、目标 0.95。' };
         const t1 = Math.tan(Math.acos(v.cos1)), t2 = Math.tan(Math.acos(v.cos2));
         const q = v.p * (t1 - t2);
         const out = { rows: [
@@ -658,19 +658,20 @@
       },
     },
     {
-      id: 'analog', icon: '📊', name: '4–20mA 模拟量换算', desc: '把 4–20mA 信号换算成 PLC 原始值和工程量，支持常见分辨率。',
-      note: 'raw 按 20mA 对应量程上限、4mA 对应 20% 起点估算：S7-200 SMART / S7-1200 常见 0–27648（4mA ≈ 5530）。工程量按 4–20mA 线性换算。',
+      id: 'analog', icon: '📊', name: '4–20mA 模拟量换算', desc: '把 4–20mA 信号换算成 PLC 原始值和工程量，支持常见模块的原始值范围。',
+      note: '工程量按 4–20mA 线性换算：工程量 = 下限 + (I−4)/16 × (上限−下限)。PLC 原始值按所选范围线性换算：raw = 原始下限 + (I−4)/16 × (原始上限−原始下限)。不同模块 4mA 对应的原始值不同，请以模块手册 / 组态为准（S7-200 SMART 常见 5530–27648）。',
       fields: [
         { key: 'ma', label: '电流信号', unit: 'mA', value: 12, step: 0.1, min: 0 },
-        { key: 'rawMax', label: '原始值上限', type: 'select', value: '27648', options: [{ value: '27648', label: '27648（S7 常见）' }, { value: '32767', label: '32767（16 位）' }, { value: '4095', label: '4095（12 位）' }] },
+        { key: 'rawRange', label: '原始值范围（4mA–20mA）', type: 'select', value: '5530-27648', options: [{ value: '5530-27648', label: '5530–27648（S7-200 SMART 常见）' }, { value: '0-27648', label: '0–27648（部分模块 4mA→0）' }, { value: '6553-32767', label: '6553–32767（16 位）' }, { value: '819-4095', label: '819–4095（12 位）' }] },
         { key: 'low', label: '工程量下限', unit: '', value: 0, step: 1 },
         { key: 'high', label: '工程量上限', unit: '', value: 100, step: 1 },
         { key: 'unit', label: '工程量单位', type: 'text', value: '', placeholder: '如 ℃ / bar' },
       ],
       calc: function (v) {
-        if (!Number.isFinite(v.ma)) return null;
-        const rawMax = Number(v.rawMax);
-        const rawMin = Math.round(rawMax * 0.2);
+        if (!Number.isFinite(v.ma) || v.ma < 0 || v.ma > 24) return null;
+        const parts = String(v.rawRange || '').split('-').map(Number);
+        const rawMin = parts[0], rawMax = parts[1];
+        if (!Number.isFinite(rawMin) || !Number.isFinite(rawMax) || rawMax <= rawMin) return null;
         const raw = rawMin + (v.ma - 4) / 16 * (rawMax - rawMin);
         const low = Number(v.low), high = Number(v.high);
         const eng = low + (v.ma - 4) / 16 * (high - low);
@@ -680,7 +681,7 @@
           { label: '对应工程量', value: Number.isFinite(eng) ? eng.toFixed(2) : '—', unit: unit },
           { label: '量程占比', value: (((v.ma - 4) / 16) * 100).toFixed(1), unit: '%' },
         ] };
-        if (v.ma < 4 || v.ma > 20) out.warning = '输入超出 4–20mA 范围；实际模块会进入断线 / 溢出诊断区。';
+        if (v.ma < 4 || v.ma > 20) out.warning = '输入超出 4–20mA 正常范围；实际模块通常会报断线 / 超量程诊断，请检查接线与量程。';
         return out;
       },
     },
@@ -780,7 +781,7 @@
     },
     {
       id: 'breaker', icon: '🧰', name: '电机配电选型速查', desc: '按电机功率、电压与启动方式，估算额定电流并给出断路器、接触器、热继电器与铜芯线建议。',
-      note: '按 Ie = P×1000/(√3×U×cosφ×η) 估算额定电流；断路器按 1.25×Ie 向上取标准档并建议 D 型或电机保护型，接触器按 AC-3 使用类别，星三角主/角接触器按约 0.58×Ie、星接触器按约 0.34×Ie，热继电器按整定电流。导线按 1.25×Ie 从常用铜芯载流量表粗选，实际必须按厂家样本、启动方式、环境温度、敷设方式与短路保护校验。',
+      note: '按 Ie = P×1000/(√3×U×cosφ×η) 估算额定电流。断路器按 1.25×Ie 向上取标准档初选，建议 D 型脱扣或电机保护型断路器（MPCB，按厂家范围整定到 Ie）；接触器按 AC-3 类别，直接启动 ≥ Ie，星三角主接触器 ≥ Ie、角接触器 ≥ 0.58×Ie、星接触器 ≥ 0.34×Ie；热继电器按整定电流（直接启动约 Ie，星三角接在角内约 0.58×Ie、接在线路约 Ie）。导线按 1.25×Ie 从常用铜芯载流量表粗选，实际必须按厂家样本、启动方式、环境温度、敷设方式与短路保护校验。',
       fields: [
         { key: 'p', label: '电机额定功率 P', unit: 'kW', value: 7.5, step: 0.1, min: 0 },
         { key: 'u', label: '额定电压 U', unit: 'V', value: 380, step: 10, min: 0 },
@@ -796,7 +797,7 @@
         var brk, cont, relay, startI, designI, warn = '';
         if (v.start === 'star-delta') {
           brk = pick(1.25 * Ie);
-          cont = '主 / 角接触器 ≥ ' + (0.58 * Ie).toFixed(1) + ' A，星接触器 ≥ ' + (0.34 * Ie).toFixed(1) + ' A';
+          cont = '主接触器 ≥ ' + Ie.toFixed(1) + ' A，角接触器 ≥ ' + (0.58 * Ie).toFixed(1) + ' A，星接触器 ≥ ' + (0.34 * Ie).toFixed(1) + ' A';
           relay = '约 ' + (0.58 * Ie).toFixed(1) + ' A（接在角内；接在线路时按 ' + Ie.toFixed(1) + ' A）';
           startI = '约 ' + (2.3 * Ie).toFixed(1) + ' A（星三角降压启动）';
           designI = Ie;
@@ -889,8 +890,8 @@
       note: 'IEC 60751：R0 = 100 Ω，A = 3.9083×10⁻³、B = −5.775×10⁻⁷、C = −4.183×10⁻¹²；t ≥ 0 用 R = R0(1 + At + Bt²)，t < 0 加 C(t−100)t³。常见核对点：0℃ = 100 Ω，100℃ = 138.51 Ω。实际接线需扣除引线电阻（两线制误差更大，优先三线制 / 四线制）。',
       fields: [
         { key: 'mode', label: '换算方向', type: 'select', value: 't2r', options: [{ value: 't2r', label: '温度 ℃ → 电阻 Ω' }, { value: 'r2t', label: '电阻 Ω → 温度 ℃' }] },
-        { key: 't', label: '温度（选温度→电阻时用）', unit: '℃', value: 100, step: 0.1, min: -200, max: 850 },
-        { key: 'r', label: '电阻（选电阻→温度时用）', unit: 'Ω', value: 138.51, step: 0.01, min: 18, max: 391 },
+        { key: 't', label: '温度', unit: '℃', value: 100, step: 0.1, min: -200, max: 850, showIf: function (v) { return v.mode === 't2r'; } },
+        { key: 'r', label: '电阻', unit: 'Ω', value: 138.51, step: 0.01, min: 18, max: 391, showIf: function (v) { return v.mode === 'r2t'; } },
       ],
       calc: function (v) {
         var R0 = 100, A = 3.9083e-3, B = -5.775e-7, C = -4.183e-12;
@@ -963,10 +964,10 @@
         var p = v.m * v.c * v.dt / (v.t * 60 * (v.eff / 100));
         var i = v.phase === 'three' ? p * 1000 / (Math.sqrt(3) * v.u) : p * 1000 / v.u;
         return { rows: [
+          { label: '所需热量 m×c×ΔT', value: (v.m * v.c * v.dt).toFixed(0), unit: 'kJ' },
           { label: '所需有效功率', value: p.toFixed(2), unit: 'kW' },
           { label: '建议配置功率（×1.1）', value: (p * 1.1).toFixed(2), unit: 'kW' },
           { label: '工作电流（估算）', value: i.toFixed(1), unit: 'A' },
-          { label: '加热元件总功率密度参考', value: (p * 1000 / Math.max(v.m, 1)).toFixed(1), unit: 'W/kg' },
         ] };
       },
     },
@@ -991,6 +992,143 @@
     'encoder': { caseText: '17 位编码器（131072 pulse/r）、上位机每转 10000 脉冲、减速比 1:1：电子齿轮比为 131072:10000 = 8192:625，1 个指令脉冲对应负载轴 0.036°。' },
     'heater': { caseText: '100 kg 水从 20℃ 升到 60℃、60 分钟、效率 85%：所需有效功率约 5.5 kW，建议配置 6 kW 左右加热管，三相 380 V 电流约 8.3 A。' }
   };
+  const TOOL_GUIDE = {
+    'motor-current': {
+      steps: [
+        '看电机铭牌：找到额定功率 P（kW）、额定电压 U（V）、功率因数 cosφ（没标时先用 0.85）；效率 η 没标时先用 90%。',
+        '把数值填进左侧输入框，单位保持 kW、V、%，不用自己换算（默认示例是一台 7.5 kW、380 V 电机）。',
+        '看结果里的额定电流 I，拿它去核对接触器、热继电器和导线的额定电流。',
+      ],
+      tip: '结果只是额定工况估算，铭牌上有额定电流时以铭牌为准。直接启动电流约为额定的 6–7 倍；星三角、软启、变频启动需另外校核启动电流和保护整定。',
+    },
+    cable: {
+      steps: [
+        '先填负载电流（A）；不知道电流时，可以先用「三相电机额定电流」工具算出来。',
+        '选导体材质（铜芯 / 铝芯）和敷设方式（明敷桥架 / 穿管暗敷）。',
+        '看建议截面积与参考载流量；如果穿管、环境温度高或多根并列，应按现场情况再放大一档并核对压降。',
+      ],
+      tip: '表内是常用参考载流量，不是规范选型结果。实际工程要按现行规范、电缆厂家载流量表以及环境温度、敷设根数、压降和保护配合综合确定。',
+    },
+    'voltage-drop': {
+      steps: [
+        '填工作电流（A）和单程线长（m）：线长是配电箱到设备之间的一根线长度，不是来回两根线的总长。',
+        '填导线截面积（mm²），选择铜 / 铝导体和单相 220V / 三相 380V。',
+        '看压降比例：一般照明 / 控制回路建议不超过约 3%，动力线路可参考 5% 以内；超了就加大线径、缩短距离或调整供电位置。',
+      ],
+      tip: '公式按集中负载、忽略导线电抗来估算，适合快速判断。长距离、大电流、变频器或谐波较多时，应按设计手册或专业软件复核。',
+    },
+    'pf-comp': {
+      steps: [
+        '填有功功率 P（kW），看设备铭牌或电表的有功功率，不是变压器容量。',
+        '填当前功率因数和目标功率因数（例如从 0.8 提高到 0.95），目标必须大于当前值。',
+        '看估算的补偿容量 Qc（kvar），可用来初步选电容柜容量和分组。',
+      ],
+      tip: '只算总补偿容量，未考虑谐波、串联电抗率、分组投切与过补偿。现场有变频器、中频炉等谐波源时，电容柜要串联电抗器并由电气设计确定。',
+    },
+    'motor-speed': {
+      steps: [
+        '填电源频率：国内工频填 50 Hz；用变频器时填实际运行频率。',
+        '选电机极数：看铭牌上的 2 极 / 4 极 / 6 极…；50 Hz 时 2 极同步约 3000、4 极约 1500 r/min。',
+        '填额定滑差（异步电机常见 1–5%，不知道先用 2%），得到估算实际转速。',
+      ],
+      tip: '同步转速是理想值，实际转速总是略低。变频器改变频率时，同步转速和实际转速近似按频率成比例变化；极数由电机绕组决定，不能靠变频改变。',
+    },
+    analog: {
+      steps: [
+        '填变送器当前输出的电流值（4–20mA 之间的任意值，如 12mA）。',
+        '选模块对应的原始值范围：S7-200 SMART 常见 5530–27648；如果模块手册写 4mA 对应 0，就选 0–27648；16 位 / 12 位模块按对应档选。',
+        '填工程量下限和上限（如 0–100，对应 0–100℃ 或 0–10bar），再填单位（可留空）。',
+        '看 PLC 原始值和对应工程量；如果电流小于 4mA 或大于 20mA，会提示超出正常范围。',
+      ],
+      tip: '工程量按 4–20mA 线性换算。实际编程时，TIA / STEP7 的 SCALE 指令量程要按模块手册填；模块断线或超量程时会进入诊断区，不一定等于 0。',
+    },
+    pulse: {
+      steps: [
+        '填丝杆导程（mm/r）：丝杆转一圈，滑台走多少毫米。',
+        '填每转脉冲数：伺服按电子齿轮折算后的指令脉冲/转，步进按驱动器细分后的脉冲/转。',
+        '填减速比（电机转几圈负载转 1 圈，直连填 1）和目标距离（mm），结果给出脉冲当量、每毫米脉冲数和需要发的脉冲总数。',
+      ],
+      tip: '脉冲数取整会带来很小误差；实际定位还要注意反向间隙、伺服刚性、加减速时间与原点回归方式。',
+    },
+    ohm: {
+      steps: [
+        '填电压 U（V）和电阻 R（Ω），例如 24V 电源带一个 48Ω 负载。',
+        '看电流 I（A）与功率 P（W）；选择电阻功率或电源容量时建议留 1.5–2 倍余量。',
+      ],
+      tip: '公式 I=U/R、P=U×I=U²/R 只适合纯电阻或直流估算。交流电机、变压器等感性负载的电流不能用电阻直接算，要按阻抗和功率因数计算。',
+    },
+    transformer: {
+      steps: [
+        '在变压器铭牌上找额定容量（kVA），填到第一个输入框。',
+        '填实际有功负载 P（kW）和负载的功率因数 cosφ（没有就用 0.85）。',
+        '看当前视在功率、负载率和剩余容量；长期运行一般建议负载率控制在 80% 以内并留扩容余量。',
+      ],
+      tip: '视在功率 S = P / cosφ，负载率 = S / 容量 × 100%。未计谐波、冲击负载、环境温度与散热条件；接近或超过 80% 时应结合温升和扩容计划详细评估。',
+    },
+    'motor-torque': {
+      steps: [
+        '填电机额定功率（kW）和额定转速（r/min，铭牌上找；4 极电机约 1440 r/min）。',
+        '看额定转矩 T（N·m），再和减速机、联轴器、丝杆或负载需要的转矩比较，通常留 1.5–2 倍安全系数。',
+      ],
+      tip: '公式 T = 9550 × P / n；同样功率下转速越低转矩越大。启动转矩、堵转转矩和冲击负载要另按电机特性与工况校核。',
+    },
+    electricity: {
+      steps: [
+        '填设备功率（kW）、每天运行小时数、每月或这批运行天数和电价（元/kWh）。',
+        '看用电量和电费；多台设备可逐台算完再加总。',
+      ],
+      tip: '未计负载率、待机功耗、功率因数罚款和阶梯电价。设备不是一直满负荷时，建议按实际平均功率估算，或用功率表 / 智能插座实测。',
+    },
+    breaker: {
+      steps: [
+        '填电机铭牌上的额定功率、电压、功率因数和效率（没标时先用默认值）。',
+        '选启动方式：直接启动、星三角启动或变频器启动，要按现场实际接线来选。',
+        '看额定电流、启动电流，以及断路器、接触器、热继电器和铜芯线的建议值。',
+      ],
+      tip: '这是初选估算，不代替厂家选型：断路器优先选电机保护型（MPCB）或 D 型脱扣并按厂家范围整定；星三角只适用于额定运行为三角形接法的电机；导线还要按穿管、环境温度和压降复核。',
+    },
+    cylinder: {
+      steps: [
+        '填气缸缸径 D 和活塞杆径 d（mm，样本上标），再填气源压力（MPa，工厂常见 0.5MPa）、效率（一般 80–90%）、行程和每分钟动作次数。',
+        '看推出 / 拉回理论出力（1 kgf ≈ 9.81 N），按负载率 50–70% 选缸径，不要按 100% 理论出力硬撑。',
+        '看每次和每分钟耗气量（自由空气），用它初选电磁阀、气管和估算空压机余量。',
+      ],
+      tip: '出力 = 气压 × 活塞有效面积 × 效率；耗气量是自由空气估算，未计余隙、接管和泄漏。高速、重载或垂直安装还要考虑缓冲、速度控制与断气防坠。',
+    },
+    'modbus-crc': {
+      steps: [
+        '按「从站地址 + 功能码 + 数据…」填十六进制字节，不要填最后 2 个 CRC 字节。例如读保持寄存器填：01 03 00 00 00 0A。',
+        '输入允许带空格、逗号、0x 前缀；点「带校验完整帧」结果即可看到最后追加的 2 个 CRC 字节。',
+        '如果提示格式有误，检查是否每个字节都是两位十六进制、是否混入了非 0–9 / A–F 的字符。',
+      ],
+      tip: 'Modbus RTU 的 CRC 低字节先发送。CRC 只能验证数据是否传输正确，从站地址、功能码、寄存器地址和数量是否正确还要对照设备寄存器表核对。',
+    },
+    pt100: {
+      steps: [
+        '先选换算方向：知道温度选「温度 → 电阻」，现场量到电阻选「电阻 → 温度」。',
+        '选择方向后只显示对应输入框：温度填 −200～850℃，电阻填约 18.52～390.48Ω。',
+        '看换算结果；常用核对点：0℃ = 100Ω，100℃ = 138.51Ω，可用来判断传感器、延伸线或模拟量模块是否正常。',
+      ],
+      tip: '按 IEC 60751 标准公式计算。现场两线制会引入导线电阻误差（导线越长误差越大），优先用三线制 / 四线制；同时检查模块量程和接线组态是否匹配。',
+    },
+    encoder: {
+      steps: [
+        '填伺服编码器分辨率（如 17 位 = 131072 pulse/r，查电机 / 驱动器手册）。',
+        '填上位机希望电机每转一圈发送多少指令脉冲（如 10000），以及电机到负载的减速比（直连填 1）。',
+        '看电子齿轮比、负载轴每转所需指令脉冲和 1 个脉冲对应的角度；再按驱动器手册把分子 / 分母写入对应参数。',
+      ],
+      tip: '不同品牌对电子齿轮比的分子分母定义可能相反（有的写编码器/指令，有的写指令/编码器），设置前一定以驱动器手册为准。减速比按「电机转数 : 负载转数」填。',
+    },
+    heater: {
+      steps: [
+        '填被加热介质质量（kg）和比热容 c（水约 4.186、油约 2.0、空气约 1.005）、需要升高的温度 ΔT、加热时间和热效率（一般 80–90%）。',
+        '填电压并选三相 / 单相；看所需热量、有效功率、建议配置功率和工作电流。',
+        '按建议配置功率选电热管总功率，并按工作电流选接触器、断路器和导线。',
+      ],
+      tip: '未计容器散热、介质挥发和升温过程中的散热变化。水加热还要考虑承压、结垢、低水位保护；大功率电热管应分组控制并配漏电、超温保护。',
+    },
+  };
+
   TOOLS.forEach(function (t) {
     const m = TOOL_META[t.id];
     if (m) { t.hot = !!m.hot; t.caseText = m.caseText || ''; }
@@ -1097,7 +1235,7 @@
         (f.max != null ? ' max="' + esc(f.max) + '"' : '') +
         (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') + '>';
     }
-    return '<div class="field"><label for="' + id + '">' + esc(f.label) + unitLabel + '</label>' +
+    return '<div class="field" data-field="' + esc(f.key) + '"><label for="' + id + '">' + esc(f.label) + unitLabel + '</label>' +
       '<div class="inp-wrap">' + input + (f.unit && f.type !== 'select' ? '<span class="unit">' + esc(f.unit) + '</span>' : '') + '</div></div>';
   }
 
@@ -1112,6 +1250,12 @@
     if (!currentTool) return;
     const vals = {};
     currentTool.fields.forEach(function (f) { vals[f.key] = readField(f); });
+    // 按条件显示 / 隐藏输入项（例如 PT100 选择温度→电阻时只显示温度输入）
+    currentTool.fields.forEach(function (f) {
+      if (!f.showIf) return;
+      const wrap = document.querySelector('#toolFields .field[data-field="' + f.key + '"]');
+      if (wrap) wrap.hidden = !f.showIf(vals);
+    });
     let out = null;
     try { out = currentTool.calc(vals); } catch (e) { out = null; }
     const box = $('#toolResult');
@@ -1132,13 +1276,18 @@
   function renderToolExplain(t) {
     const box = $('#toolExplain');
     if (!box) return;
+    const g = (TOOL_GUIDE && TOOL_GUIDE[t.id]) || {};
+    const steps = Array.isArray(g.steps) ? g.steps : [];
     const paramText = t.fields.map(function (f) {
-      if (f.type === 'select') return esc(f.label) + '：可选 ' + f.options.map(function (o) { return esc(o.label); }).join(' / ');
-      return esc(f.label) + (f.unit ? '（' + esc(f.unit) + '）' : '') + '：数值' +
-        (f.min != null ? '，不小于 ' + f.min : '') + (f.max != null ? '，不超过 ' + f.max : '');
+      if (f.type === 'select') return esc(f.label) + '：可选 ' + f.options.map(function (o) { return esc(o.label); }).join(' / ') + '（默认 ' + esc(f.value) + '）';
+      const range = (f.min != null ? '，范围 ≥ ' + f.min : '') + (f.max != null ? '，≤ ' + f.max : '');
+      return esc(f.label) + (f.unit ? '（' + esc(f.unit) + '）' : '') + '：数值' + range + (f.placeholder ? '，' + esc(f.placeholder) : '');
     }).join('；');
-    box.innerHTML = (t.caseText ? '<div class="te-block"><b>实际应用案例</b><p>' + esc(t.caseText) + '</p></div>' : '') +
-      '<div class="te-block"><b>参数说明</b><p>' + paramText + '。</p></div>';
+    box.innerHTML =
+      (steps.length ? '<div class="te-block te-how"><b>怎么用（照着填就能算）</b><ol class="te-steps">' + steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : '') +
+      (g.tip ? '<div class="te-block"><b>结果怎么理解 · 注意事项</b><p>' + esc(g.tip) + '</p></div>' : '') +
+      (t.caseText ? '<div class="te-block"><b>实际应用案例</b><p>' + esc(t.caseText) + '</p></div>' : '') +
+      '<div class="te-block"><b>参数说明（每个输入框怎么填）</b><p>' + paramText + '。不知道填什么时先用默认示例算一遍，再替换成铭牌 / 图纸 / 手册上的数。</p></div>';
   }
   function syncToolFavBtn() {
     const btn = $('#toolFav');
@@ -1159,7 +1308,7 @@
     $('#toolIcon').textContent = t.icon;
     $('#toolTitle').textContent = t.name;
     $('#toolDesc').textContent = t.desc;
-    $('#toolNote').textContent = t.note || '';
+    $('#toolNote').textContent = t.note ? ('公式与适用条件：' + t.note) : '';
     renderToolExplain(t);
     syncToolFavBtn();
     $('#toolFields').innerHTML = t.fields.map(fieldHTML).join('');
@@ -1265,10 +1414,10 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if ($('#cmdk') && !$('#cmdk').hidden) { closePalette(); return; }
-    if ($('#mottoModal') && !$('#mottoModal').hidden && closeMottoModal) { closeMottoModal(); return; }
-    if (!$('#qrModal').hidden) closeQrModal();
-    if (!$('#toolModal').hidden) closeTool();
-    if (!$('#deskModal').hidden) closeDeskModal();
+    if (!$('#qrModal').hidden) { closeQrModal(); return; }
+    if (!$('#toolModal').hidden) { closeTool(); return; }
+    if (!$('#deskModal').hidden) { closeDeskModal(); return; }
+    if ($('#mottoModal') && !$('#mottoModal').hidden && closeMottoModal) closeMottoModal();
   });
 
   // ---------- 公众号 ----------
@@ -1281,7 +1430,7 @@
     '<span class="muted">微信扫一扫 / 搜索同名公众号</span></div></div>' +
     '<button type="button" class="wechat-qr" data-qr="assets/wechat-qr.jpg" data-qr-name="微信公众号" data-qr-copy="朱同学的工控笔记" aria-label="查看公众号二维码大图"><img src="assets/wechat-qr.jpg" alt="朱同学的工控笔记微信公众号二维码" width="258" height="258" loading="lazy" decoding="async"><span>微信扫一扫关注</span></button>';
 
-  // ---------- 今日名言：每天首次打开主页弹出一次 ----------
+  // ---------- 今日名言：每天首次打开主页弹出一条轻提示（不阻断浏览，自动收起） ----------
   (function initDailyMotto() {
     const modal = $('#mottoModal');
     const textEl = $('#mottoText');
@@ -1292,6 +1441,9 @@
     if (!modal || !textEl || !list.length) return;
     const names = QD.books || {};
     const SEEN_KEY = 'zhu-motto-seen';
+    const SHOW_MS = 9000;
+    let hideTimer = null;
+    let lastFocus = null;
     function pad2(n) { return (n < 10 ? '0' : '') + n; }
     function todayKey() {
       const d = new Date();
@@ -1302,7 +1454,6 @@
       return (d.getFullYear() * 400 + (d.getMonth() + 1) * 31 + d.getDate()) % list.length;
     }
     let cur = dayIndex();
-    let lastFocus = null;
     function renderMotto() {
       const q = list[cur];
       if (!q) return;
@@ -1316,19 +1467,24 @@
     function markSeen() {
       try { localStorage.setItem(SEEN_KEY, todayKey()); } catch (e) {}
     }
+    function clearHideTimer() { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } }
+    function scheduleHide(ms) {
+      clearHideTimer();
+      hideTimer = setTimeout(function () { closeMotto(); }, ms || SHOW_MS);
+    }
     function openMotto(opts) {
       opts = opts || {};
       if (!opts.keepQuote) cur = dayIndex();
       renderMotto();
       if (opts.remember) lastFocus = document.activeElement;
       modal.hidden = false;
-      document.body.classList.add('motto-open');
-      if (opts.focus !== false) { try { $('#mottoClose').focus({ preventScroll: true }); } catch (e) {} }
+      markSeen();
+      scheduleHide(opts.duration || SHOW_MS);
     }
     function closeMotto() {
       if (modal.hidden) return;
       modal.hidden = true;
-      document.body.classList.remove('motto-open');
+      clearHideTimer();
       markSeen();
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
       lastFocus = null;
@@ -1336,15 +1492,10 @@
     openMottoModal = function () { openMotto({ remember: true }); };
     closeMottoModal = closeMotto;
     $('#mottoClose').addEventListener('click', closeMotto);
-    $('#mottoCloseBtn').addEventListener('click', closeMotto);
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal || (e.target.closest && e.target.closest('[data-motto-close]'))) closeMotto();
-    });
     $('#mottoNext').addEventListener('click', function () {
       cur = (cur + 1) % list.length;
       renderMotto();
-      const btn = $('#mottoNext');
-      if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+      scheduleHide(SHOW_MS);
     });
     $('#mottoCopy').addEventListener('click', async function () {
       const q = list[cur];
@@ -1353,11 +1504,14 @@
       const ok = await copyText(q.t + (book ? ' ——《' + book + '》' : ''));
       toast(ok ? '已复制这句名言' : '复制失败，请手动选择文字');
     });
+    // 鼠标移入或键盘焦点进入时暂停倒计时，移出后 3.5 秒收起
+    modal.addEventListener('mouseenter', clearHideTimer);
+    modal.addEventListener('mouseleave', function () { if (!modal.hidden) scheduleHide(3500); });
+    modal.addEventListener('focusin', clearHideTimer);
+    modal.addEventListener('focusout', function () { if (!modal.hidden) scheduleHide(3500); });
     let seen = '';
     try { seen = localStorage.getItem(SEEN_KEY) || ''; } catch (e) {}
-    if (seen !== todayKey()) {
-      setTimeout(function () { if (modal.hidden) openMotto({ focus: false }); }, 550);
-    }
+    if (seen !== todayKey()) setTimeout(function () { if (modal.hidden) openMotto(); }, 550);
   })();
 
   // ---------- 每日一摘（数据来自 books/content.js 的 quotes，见 quotes.js） ----------

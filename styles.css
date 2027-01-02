@@ -1811,24 +1811,30 @@ html[data-theme="light"] .col-grid .english-banner:hover{box-shadow:0 18px 38px 
 #columns .cr-banner{--cc:#dc2626}
 #columns .sk-banner{--cc:#06b6d4}
 
-/* 今日名言弹窗 */
-body.motto-open{overflow:hidden}
-.motto-layer{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:20px}
-.motto-layer[hidden]{display:none}
-.motto-backdrop{position:absolute;inset:0;background:rgba(2,6,12,.64);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeIn .18s ease}
-.motto-panel{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;padding:30px 30px 24px;border-radius:24px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line2));background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--accent) 15%,var(--panel)),var(--panel) 62%);box-shadow:var(--shadow-lg);animation:popIn .28s var(--ease)}
-.motto-panel::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
-.motto-close{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:19px;line-height:1;cursor:pointer;transition:.2s var(--ease)}
-.motto-close:hover{color:var(--text);border-color:var(--line2);transform:scale(1.06)}
-.motto-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-right:36px}
-.motto-badge{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);padding:3px 10px;border-radius:999px}
-.motto-date{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.05em}
-.motto-text{margin:0;font-size:22px;line-height:1.78;font-weight:600;letter-spacing:.01em;color:var(--text)}
-.motto-text::before{content:"\201C";color:var(--accent);font-family:Georgia,serif;font-size:28px;line-height:0;vertical-align:-6px;margin-right:2px}
-.motto-src{margin:14px 0 0;font-size:12.5px;color:var(--muted);text-align:right}
-.motto-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.motto-foot{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--dim)}
+/* 工具详情：新手步骤与注意事项 */
+.field[hidden]{display:none!important}
+.te-steps{margin:4px 0 0;padding-left:20px;display:grid;gap:5px;color:var(--muted);font-size:12.5px;line-height:1.78}
+.te-steps li::marker{color:var(--accent);font-weight:700}
+.te-how{border-color:color-mix(in srgb,var(--accent) 28%,var(--line));background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
 
+/* 今日名言：非阻断提示卡片（不必关闭即可继续浏览） */
+.motto-toast{position:fixed;right:18px;top:78px;z-index:90;width:min(372px,calc(100vw - 28px));pointer-events:none}
+.motto-toast[hidden]{display:none}
+.motto-panel{pointer-events:auto;position:relative;padding:18px 18px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line2));background:radial-gradient(120% 110% at 0% 0%,color-mix(in srgb,var(--accent) 15%,var(--panel)),var(--panel) 64%);box-shadow:0 16px 38px rgba(2,6,12,.22);animation:mottoIn .32s var(--ease)}
+html[data-theme="light"] .motto-panel{box-shadow:0 16px 34px rgba(13,35,64,.16)}
+.motto-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:18px 0 0 18px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.motto-close{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;transition:.18s}
+.motto-close:hover{color:var(--text);border-color:var(--line2)}
+.motto-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-right:26px}
+.motto-badge{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);padding:2px 9px;border-radius:999px}
+.motto-date{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.04em}
+.motto-text{margin:0;font-size:15px;line-height:1.75;font-weight:600;letter-spacing:.01em;color:var(--text)}
+.motto-text::before{content:"\201C";color:var(--accent);font-family:Georgia,serif;font-size:22px;line-height:0;vertical-align:-5px;margin-right:1px}
+.motto-src{margin:8px 0 0;font-size:12px;color:var(--muted);text-align:right}
+.motto-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.motto-actions .btn.sm{padding:5px 10px;font-size:12px;min-height:32px}
+.motto-hint{font-size:11.5px;color:var(--dim);line-height:1.6;flex:1;min-width:140px}
+@keyframes mottoIn{from{opacity:0;transform:translateY(-10px) translateX(6px)}to{opacity:1;transform:none}}
 @media (max-width:960px){
   .col-grid{grid-template-columns:1fr}
 }
@@ -1837,9 +1843,9 @@ body.motto-open{overflow:hidden}
   .col-grid .english-banner{min-height:0;padding:16px 16px 14px;gap:12px}
   .col-grid .english-banner-go{width:auto;justify-content:flex-start;padding:6px 12px}
   .col-grid .english-banner::after{font-size:34px;right:14px;top:8px}
-  .motto-layer{padding:16px}
-  .motto-panel{padding:24px 18px 18px;border-radius:20px}
-  .motto-text{font-size:18px;line-height:1.75}
-  .motto-actions .btn{flex:1;justify-content:center}
-  .motto-foot{font-size:11px}
+  .motto-toast{left:12px;right:12px;top:76px;width:auto}
+  .motto-panel{padding:14px 14px 12px;border-radius:16px}
+  .motto-text{font-size:14px;line-height:1.7}
+  .motto-actions .btn.sm{flex:none}
+  .motto-hint{flex:1 0 100%;font-size:11px}
 }

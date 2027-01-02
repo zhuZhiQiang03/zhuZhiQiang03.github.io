@@ -37,7 +37,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var t=localStorage.getItem('zhu-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#07111f':'#f3f6fa');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20270102e">
+<link rel="stylesheet" href="styles.css?v=20270102g">
 </head>
 <body>
 <a class="skip-link" href="#top">跳到主要内容</a>
@@ -231,7 +231,7 @@
       <p>工控自动化 Skill 列表、六关学习路线、英语词汇与双语阅读、数控维修调试工具、架线调试手册、视频课程、PLC 面试题库与电气名词速查，独立成页、随查随用。</p>
     </div>
     <div class="col-grid">
-      <a class="english-banner" data-no="01" id="english" href="english.html?v=20270102e">
+      <a class="english-banner" data-no="01" id="english" href="english.html?v=20270102g">
         <div class="english-banner-main">
           <span class="english-banner-mark">EN</span>
           <div><b>工控电气英语词汇库</b><p>PLC / HMI、传感器、电机、通信、机器人等 14 个分类，共 <strong>1,238</strong> 个词条；点词条发音 / 复制，支持导出 Word / CSV。</p></div>
@@ -447,10 +447,9 @@
   </div>
 </div>
 
-<div class="motto-layer" id="mottoModal" hidden>
-  <div class="motto-backdrop" data-motto-close></div>
-  <div class="motto-panel" role="dialog" aria-modal="true" aria-labelledby="mottoTitle">
-    <button class="motto-close" id="mottoClose" type="button" aria-label="关闭今日名言">×</button>
+<aside class="motto-toast" id="mottoModal" hidden role="status" aria-live="polite" aria-label="今日名言提示">
+  <div class="motto-panel">
+    <button class="motto-close" id="mottoClose" type="button" aria-label="关闭今日名言提示">×</button>
     <div class="motto-head">
       <span class="motto-badge" id="mottoTitle">今日名言</span>
       <span class="motto-date" id="mottoDate"></span>
@@ -458,12 +457,13 @@
     <blockquote class="motto-text" id="mottoText"></blockquote>
     <p class="motto-src" id="mottoSrc"></p>
     <div class="motto-actions">
-      <button class="btn primary" id="mottoCloseBtn" type="button">收下，开始浏览</button>
-      <button class="btn" id="mottoNext" type="button">换一句</button>
-      <button class="btn" id="mottoCopy" type="button">复制</button>
+      <button class="btn sm" id="mottoNext" type="button">换一句</button>
+      <button class="btn sm" id="mottoCopy" type="button">复制</button>
+      <span class="motto-hint">提示条不用关闭，继续浏览即可，约 9 秒后自动收起</span>
     </div>
-    <p class="motto-foot">每天首次打开主页自动出现一则；关闭后当天不再弹出，也可在「今日一摘」处再次打开。</p>
   </div>
+</aside>
+
 </div>
 
 <div class="modal" id="deskModal" hidden>
@@ -484,7 +484,7 @@
         <b>视频课程 · 筹备中</b>
         <span>PLC 入门 / 数控维修 / 现场排故系统课，先看课程计划与开课通知</span>
       </a>
-      <a class="desk-link" href="english.html?v=20270102e">
+      <a class="desk-link" href="english.html?v=20270102g">
         <b>英语专栏</b>
         <span>1,238 个工控电气词条；发音、复制、Word / CSV 序号中英对照导出</span>
       </a>
@@ -582,9 +582,9 @@
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20270102e"></script>
-<script src="quotes.js?v=20270102e"></script>
-<script src="app.js?v=20270102e"></script>
-<script src="site.js?v=20270102e"></script>
+<script src="data.js?v=20270102g"></script>
+<script src="quotes.js?v=20270102g"></script>
+<script src="app.js?v=20270102g"></script>
+<script src="site.js?v=20270102g"></script>
 </body>
 </html>
